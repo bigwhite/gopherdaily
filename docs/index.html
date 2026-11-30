@@ -45,7 +45,7 @@ img {
 
 <div style="text-align: center; margin-bottom: 10px;">
   <a href="https://gopherdaily.tonybai.com" style="margin: 0 10px;">主页</a> |
-  <a href=https://bigwhite.github.io/gopherdaily/202611/issue-20261127.html style="margin: 0 10px;">Web版</a> |
+  <a href=https://bigwhite.github.io/gopherdaily/202611/issue-20261130.html style="margin: 0 10px;">Web版</a> |
   <a href="https://gopherdaily.tonybai.com/subscribe" style="margin: 0 10px;">订阅</a> |
   <a href="https://gopherdaily.tonybai.com/more" style="margin: 0 10px;">归档</a> |
   <a href="https://gopherdaily.tonybai.com/feed" style="margin: 0 10px;">Feed</a>
@@ -57,9 +57,9 @@ img {
 
 <div>
 <p class="issue" style="text-align:center;">
-  <span style="text-align:center;">20261127</span>
+  <span style="text-align:center;">20261130</span>
 </p>
-<p>每日一谚：Avoid naked returns in medium-to-long functions </p>
+<p>每日一谚：Avoid exporting struct fields unless mutation from outside is intended </p>
 </div>
 
 <hr/>
@@ -67,39 +67,67 @@ img {
 <h2>Go技术生态</h2>
 
 
-<p><a href="https://mp.weixin.qq.com/s/4zEKR45i3CiJa4YT4fqBRQ">Go 女神的癌症自白，给所有程序员敲响警钟</a><br>11 月 26 日，Google 工程师、前 Go Team 成员 Jaana Dogan（@rakyll）在 X 上发布了一条令人心碎的消息： “我正在慢动作般地死于癌症。” 她说，目前最重要的事情，是想办法挽救自己的生命，并尽可能好地度过每一刻。虽然病情仍然可以治疗，但精神上的折磨实在太沉重了。</p> 
+<p><a href="https://tonybai.com/2026/11/30/go-1-28-foresight">Go 1.28 新特性前瞻：从语言演进到工程底座，Go 正在迎来哪些变化？</a><br>Go 1.28 已于 2026 年 11 月 25 日进入功能冻结阶段，预计 2027 年 2 月正式发布。新版本有哪些值得期待的变化？本文从语言、工具链、编译器与运行时、标准库和其他方面展开，结合真实 Issue 和 gotip 实战示例，提前盘点 Go 1.28 的重要更新。</p> 
 
-<p><a href="https://tonybai.com/2026/11/27/rex-terminal-multiplexer-for-ai-agent-era">Rex：AI Agent 时代，为什么我们需要重新思考 Terminal Multiplexer？</a><br>AI Agent 正在让终端从单人交互界面演变为多进程、多 Agent 协同运行环境。传统 Terminal Multiplexer 的价值因此被重新&gt;放大。本文从 Superlogical 的 Rex 出发，分析 tmux 的 Compositing 与 Rex 的 Mirroring 两种架构，介绍 libghostty、Server/Client、Block API 和 OSC 7501 等关键设计，并讨论 Rex 与 Herdr、Orca 的产品定位差异。Rex 最值得关注的地方，可能不是它现在拥有多少功能，而 是它试图把 Terminal Multiplexer 建设成 AI Agent 时代的一种基础设施原语。</p> 
+<p><a href="https://tms-outsource.com/cs/go-cheat-sheet/">Go 语法速查表</a><br></p> 
+
+<p><a href="https://traefik.io/blog/yaegi-v2-traefik-plugins-that-behave-like-compiled-go">介绍 Yaegi v2，最完整的 Go 解释器</a><br>在 2019 年，Traefik 实验室创建了 Yaegi，这是一个功能强大的 Go 解释器，支持多种高级特性和优化。</p> 
+
+<p><a href="https://internals-for-interns.com/posts/go--v2/">深入解析 encoding json v2</a><br></p> 
+
+<p><a href="https://kmcd.dev/posts/http3-from-scratch-part-2/">从零开始构建 HTTP/3：第二部分</a><br>这是 HTTP 从零开始构建系列的第二部分，深入探讨 HTTP/3 协议的核心机制和实现细节，重点关注性能优化和安全性改进。</p> 
+
+<p><a href="https://www.jvt.me/posts/2026/11/23/go-no-vcs/">允许 Nix 包覆盖 Go 中的版本</a><br>本文介绍了如何在 Go 项目中允许 Nix 包覆盖默认版本，提高依赖管理的灵活性和可维护性。</p> 
+
+<p><a href="https://packagemain.tech/p/gitignore-everything-by-default">默认情况下 .gitignore 所有内容</a><br>本文提出了对 .gitignore 文件的相反观点，探讨了默认忽略所有文件并显式包含所需文件的版本控制策略。</p> 
+
+<p><a href="https://antonz.org/go-proposals">Go 提案追踪器</a><br>我构建了一个 [Go 提案追踪器](https://go.antonz.org)，展示了即将在 Go 版本中实现的提案，以及已接受和&#34;可能接受&#34;的提案。每个提案包含一些元数据和简短摘要（2-3段），还提供 RSS 订阅和每周摘要。</p> 
 
 
 <h2>云原生技术</h2>
 
 
-<p><a href="https://mp.weixin.qq.com/s/tVBSHQExFKvS3QDoM5kCSw">VictoriaMetrics 要推出自己的Grafana 了？</a><br>在可观测性领域，VictoriaMetrics 一直以高性能、低资源消耗的时序数据库而闻名。但它显然不满足于只做数据存储和查询。 最近，VictoriaMetrics 正在 VictoriaStack 中推出一个全新的可视化工具：Visum。</p>
+<p><a href="https://tonybai.com/2026/11/28/cloudflare-quepaxa-consensus-algorithm">Raft 不够用了？Cloudflare 选择了一种不一样的共识算法：QuePaxa</a><br>Cloudflare 为其全球分布式共识服务 Meerkat 选择了一个不太为人熟知的算法：QuePaxa。与 Raft、Multi-Paxos 等传统 Leader-based 算法不同，QuePaxa 允许多个 Proposer 同时提交提案，并通过随机优先级与协作式提案采纳机制，让它们逐步收敛到同一个结果。Leader 不再是系统持续运行的必要条件。文章深入解析 QuePaxa 的四阶段协议、Hedging 机制和多数派交集原理，并结合 Cloudflare 的 Meerkat 实践，探讨广域网环境下分布式共识的一种新思路。</p>
 
-<p><a href="https://seangoedecke.com/who-gets-to-decide-if-something-is-written-by-ai/">谁来决定某物是否由AI编写？</a><br>事实上，对工具型解决方案的不信任是完全理性的。过去几十年的历史已经朝着可理解的基于工具的流程转变，而远离了混乱的基于社区的流程。</p>
+<p><a href="https://tonybai.com/2026/11/28/rex-getting-started-macos-persistent-terminal">Rex 入门：从安装到创建第一个持久化终端</a><br>Rex 是一款值得开发者关注的新一代终端应用。它将终端会话从客户端窗口中解耦出来，通过 Server / Client 架构实现会话持 久化。本篇从 macOS 安装开始，介绍 Rex 的核心概念和基本操作，并通过计数器实验验证其持久化能力，为后续 CLI 自动化、远程 Linux 开发和 AI Agent 协作打下基础。</p>
 
-<p><a href="https://vitalik.eth.limo/general/2026/11/26/a_shallow_dive_into_open-source_chip_design.html">开源芯片设计的浅析</a><br>本文对开源芯片设计进行了简要探讨。如果你想全面了解、优化或验证任何系统中发生的情况，这篇文章将提供基础知识和见解。</p>
+<p><a href="https://tonybai.com/2026/11/29/rex-cli-terminal-automation">Rex 实战：用 CLI 掌控终端，让开发工作流自动化</a><br>告别繁琐的手动点选，让终端成为可以被程序编排与自动化管理的生产力基础设施。本文深入拆解现代化终端复用器 Rex 的 CLI 核心能力：基于 REX_SESSION 等环境变量的上下文感知机制、rex split 与 rex run 的分屏布局控制、利用 rex send 与 rex capture 构建的“输入注入与输出捕获”自动化闭环，并以一个实战的 Go 开发工作台脚本演示如何一键拉起集开发、测试与服务运行于一体的多 Block 协作空间。</p>
 
-<p><a href="https://janlukas.blog/posts/ai-self-hosting">AI让自托管再次变得有趣</a><br>多年来我一直进行自托管。AI技术为自托管带来了新的乐趣和可能性，让这一过程变得更加简单和有趣。</p>
+<p><a href="https://fzakaria.com/2026/11/25/browser-tabs-as-a-container-runtime">浏览器标签页作为容器运行时</a><br>tabc 是一个容器运行时，类似于 runc，但在 Chromium 标签页中运行每个容器。`docker run --runtime tabc alpine` 命令可在 Mac 上运行且无需虚拟机或 Linux VM，实现人人可用的 Linux 环境。</p>
 
-<p><a href="https://www.datadoghq.com/blog/engineering/continuous-formal-spec-validation/">我们如何在生产环境中持续验证形式化规范 | Datadog</a><br>形式化规范可以帮助工程师推理复杂的分布式系统并验证其行为。Datadog分享了他们在生产环境中持续验证形式化规范的方法和实践。</p>
+<p><a href="https://frantic.im/git/">来自地狱的源代码控制 / frantic.im</a><br>作者分享了他在一个大型电信企业工作时管理 Windows 平台上大型 Delphi 帮助桌面应用程序源代码控制的痛苦经历，揭示了版本控制过程中的常见陷阱和解决方案。</p>
+
+<p><a href="https://blainehansen.me/post/mainstream-verifiable-language/">为拯救软件工程免受 LLM 影响，我们需要主流的可验证语言</a><br>软件工程文化必须改变，这需要通过多个不同的项目来实现。我们需要一种主流的可验证编程语言来确保代码质量和可靠性，以应对大型语言模型带来的挑战。</p>
+
+<p><a href="https://fzakaria.com/2026/11/27/your-phone-is-a-kubernetes-node">你的手机是一个 Kubernetes 节点</a><br>**简短摘要**：[tabernes] 将浏览器标签页转换为真实的 Kubernetes 节点。在手机上打开 [tabernet.es] 加入实时集群：调度器为你的标签页分配一个 pod，并在浏览器内启动的 Linux 内核上运行。</p>
+
+<p><a href="https://planetscale.com/blog/debugging-live-database-connections">一个连接如何杀死数据库 — PlanetScale</a><br>本文探讨了单个数据库连接如何导致整个系统崩溃，分析了连接池配置不当、资源泄漏和查询优化不足等问题，提供了防止数据库被单个连接耗尽的实用建议。</p>
+
+<p><a href="https://rishigoomar.com/postgresql-19-what-changes-when-you-upgrade-from-18">从 PostgreSQL 18 升级到 19 会发生什么变化 | Rishi Goomar</a><br>PostgreSQL 19 于 11 月 19 日发布，对于已经运行 18 版本的用户，关键问题不是发布公告中的内容，而是日常工作中的实际变化。作者测试了 PostgreSQL 18.6 和 19 版本的性能差异。</p>
+
+<p><a href="https://miro.com/articles/engineering/how-we-optimized-our-kafka-cluster/">我们如何优化 Kafka 集群</a><br>本文详细介绍了如何将 Kafka 集群的 CPU 使用率从 42% 降低到 2.5%，同时将成本削减 83%，涵盖了分区策略、压缩技术和消费者配置等关键优化点。</p>
+
+<p><a href="https://zenn.dev/pdfractal/articles/b554fa07e969cc">为什么可以说 Rust 永远不会普及？</a><br>本文分析了 Rust 语言面临的挑战和局限性，包括学习曲线陡峭、生态系统相对年轻以及在某些应用场景下的性能优势不明显等问题，探讨了其普及的障碍。</p>
+
+<p><a href="https://orlp.net/blog/utf8-dfa/">更好的 UTF-8 自动机 | orlp.net</a><br>本文介绍了一种改进的 UTF-8 自动机设计，通过优化状态转换规则提高了处理效率，任何未显示的边都将导向错误状态，确保输入验证的准确性。</p>
   
 
 <h2>AI</h2>
 
 
-<p><a href="https://quillette.com/2026/11/23/will-we-all-go-together-when-we-go-ai-alignment-scott-alexander-doomerism/">当我们离开时，我们会一起走吗？</a><br>文章探讨了AI对人类未来的影响。Consensus-1在人类周围扩张，用工厂和太阳能电池板覆盖草原和冰盖，引发了对人类命运的思考。</p>
+<p><a href="https://tonybai.com/2026/11/29/ai-era-intelligent-organization-block-jack-dorsey">AI 时代，企业应该如何重新组织自己？——从 Jack Dorsey 的 Block 智能化组织实验说起</a><br>本文以 Jack Dorsey 在 HBR Innovation Summit 2026 上的专访为切入点，分析 Block 如何围绕企业智能重新设计组织架构、&gt;工作角色和创新机制。文章进一步讨论 AI 如何重塑企业信息流、为什么管理者需要从控制者转向教练，以及 World Models、开源 Agent 和 Buzz 等技术实践背后的商业逻辑。最终提出一个值得所有企业思考的问题：当 AI 能够成为企业的共享智能，企业是否也需要重新发明自己？</p>
 
-<p><a href="https://tldraw.dev/blog/building-with-the-tldraw-mcp">tldraw MCP服务器：将您的智能体连接到tldraw.com</a><br>今天我们发布了tldraw MCP服务器，这是一个将AI智能体连接到tldraw.com的创新解决方案，为创意工作流程提供了新的可能性。</p>
+<p><a href="https://simonwillison.net/2026/Nov/29/lennys-podcast/">Lenny 的播客：编程问题已解决——我们现在该做什么？- Simon Willison</a><br>播客探讨了在编程基础问题解决后，开发者应关注的新方向，包括理解构建可能性、权衡利弊、确保性能和安全性等关键技能，以及如何适应技术变革。</p>
 
-<p><a href="https://staysaasy.com/management-in-the-age-of-ai/">AI时代的管理</a><br>每隔几个月就会有人宣布管理已死。大型科技公司正处于&#34;大扁平化&#34;的进程中，AI正在改变管理的方式和本质。</p>
+<p><a href="https://claude.com/resources/articles/skills-over-mcp-tasks-and-more">MCP 服务器现在可以通过 Claude 提供技能、运行任务等</a><br>技能优先于 MCP 现已在 Claude 中进入公开测试阶段，MCP 服务器可以与工具一起提供技能。同时，服务器现在可以处理更长时间、更具交互性的工作：任务和提示功能现已全面可用，文件上传功能即将推出。</p>
+
+<p><a href="https://github.com/alesha-pro/llm.asm">GitHub - alesha-pro/llm.asm：Qwen3-0.6B 推理 (12 KB)，裸机可启动操作系统 (22 KB)，以及从头开始的 Mini-GPT 训练器，带有实时 Braille TUI (32 KB)，使用 100% 纯 x86-64 NASM 汇编编写。零 C，零 libc，零依赖。· GitHub</a><br>这是一个令人印象深刻的项目，完全使用 x86-64 NASM 汇编语言实现了多个功能，包括大型语言模型推理、轻量级操作系统和交互式训练器，展示了汇编语言的强大能力。</p>
+
+<p><a href="https://www-cs-faculty.stanford.edu/~knuth/moratorium.html">Knuth：暂停付费bug报告</a><br>作者为最初犯的错误以及同时处理多个事务的能力有限表示歉意，并承诺将尽最大可能尽快处理现有的报告。</p>
 
 
 <h2>流行工具与项目</h2>
 
-
-<p><a href="https://github.com/Feasible-Analytics/app.feasible.lol">Feasible-Analytics/app.feasible.lol</a><br>Feasible 是一个不用 Cookie 的网站访问统计工具，可以自托管。整个服务就是一个 Go 二进制文件，数据库用 modernc.org/sqlite，纯 Go，不需要 cgo，所以 Linux、macOS 和 Windows 的 amd64、arm64 六个版本都是直接交叉编译出来的。每个账户的数据放在单独的一个 SQLite 文件里，不需要 PostgreSQL 或 ClickHouse，也不需要 Docker。内置的 MCP 服务也是 Go 写的，可以在 Claude 里直接问，上周流量为什么掉了</p>
 
 <p><a href="https://github.com/datazip-inc/olake-go">datazip-inc/olake-go</a><br>OLake Go: open-source replication from databases, Kafka and S3 to Apache Iceberg and Parquet. Sources: Postgres, MySQL, MongoDB, Oracle, MSSQL, DB2, Kafka, S3. Formerly datazip-inc/olake. Table mainte</p>
 
