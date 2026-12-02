@@ -1,0 +1,160 @@
+
+
+<!DOCTYPE html>
+<html>
+
+<head>
+<meta charset="UTF-8">
+<title>GopherDaily</title>
+
+<style>
+
+h1, h2 {
+  background-color: #4877d9;
+  color: white;
+  padding: 5px;
+  width: 600px;
+  margin: 0 auto;
+  text-align: center;
+  margin-bottom: 15px;
+  margin-top: 15px;
+}
+
+p {
+  text-align: left;
+  margin: 0 auto;
+  margin-top: 5px;
+  width: 600px;
+}
+
+a {
+  font-weight: bold;
+}
+
+img {
+  display: block;
+  margin: 0 auto;
+}
+
+</style>
+
+	
+</head>
+
+<body>
+
+<div style="text-align: center; margin-bottom: 10px;">
+  <a href="https://gopherdaily.tonybai.com" style="margin: 0 10px;">主页</a> |
+  <a href=https://bigwhite.github.io/gopherdaily/202612/issue-20261202.html style="margin: 0 10px;">Web版</a> |
+  <a href="https://gopherdaily.tonybai.com/subscribe" style="margin: 0 10px;">订阅</a> |
+  <a href="https://gopherdaily.tonybai.com/more" style="margin: 0 10px;">归档</a> |
+  <a href="https://gopherdaily.tonybai.com/feed" style="margin: 0 10px;">Feed</a>
+</div>
+
+<img src="http://image.tonybai.com/img/202011/gopher-daily-logo.png" width="600px"/>
+
+<h1>GopherDaily</h1>
+
+<div>
+<p class="issue" style="text-align:center;">
+  <span style="text-align:center;">20261202</span>
+</p>
+<p>每日一谚：Use pointer receivers for methods that mutate state or contain large structs. </p>
+</div>
+
+<hr/>
+
+<h2>Go技术生态</h2>
+
+
+<p><a href="https://tonybai.com/2026/12/02/marmot-go-compiler-mlir-llvm">Go 也有 LLVM 编译器了！Marmot：更小、更快，还有 Rust 风格的错误提示</a><br>Go 开发者不再必须独尊官方工具链：实验性开源项目 Marmot 带来了基于 MLIR 与 LLVM 构建的全新独立 Go 编译器。它复用 Go 官方类型检查与 SSA 前端，创新性地引入 Go Dialect 保留高级语言语义，并借助 LLVM 优化器实现算术与循环性能暴增（最高达 17.8 倍） ，同时将 Hello World 二进制体积从 MB 级缩小至 148KB。此外，Marmot 还自带轻量级 Runtime、Rust 风格友好诊断与面向 AI Agent 的原生 MCP 支持，展现了 Go 编译器架构演进的全新可能性。</p> 
+
+<p><a href="https://rakyll.org/ax/">智能体调度项目：AX</a><br>随着智能体承担更大的目标，工作不再适合在单个进程中完成。一个目标会分解为许多在隔离环境中并行运行的任务，中间层负责分解工作、分配任务、跟踪进度并合并结果。</p> 
+
+<p><a href="https://traefik.io/blog/announcing-traefik-proxy-v3-8">Traefik Proxy 3.8 Salers - 插件的新轨道</a><br>Traefik插件一直有一个承诺：编写纯Go代码，直接放入，无需重建即可扩展您的智能体。Traefik智能体v3.8使这一承诺得以实现。</p> 
+
+
+<h2>云原生技术</h2>
+
+
+<p><a href="https://www.cncf.io/blog/2026/12/01/building-secure-ai-agent-infrastructure-with-openshell/">使用OpenShell构建安全的AI智能体基础设施</a><br>OpenShell将策略执行和验证视为两个不同的方面。OpenShell策略定义了智能体可以访问其文件系统的哪些内容、如何运行进程以及通过网络可以执行哪些操作。</p>
+
+<p><a href="https://kubernetes.io/blog/2026/12/01/using-psi-to-diagnose-kubernetes-resource-contention/">超越CPU利用率：使用PSI诊断Kubernetes资源争用</a><br>本文介绍了如何使用PSI（Pressure Stall Information）来诊断Kubernetes中的资源争用问题，帮助系统管理员更好地理解和解决性能瓶颈。</p>
+
+<p><a href="https://www.pingcap.com/blog/context-compaction-why-ai-agents-forget-and-how-a-memory-table-fixes-it/">上下文压缩：AI智能体遗忘的原因及内存表的解决方案</a><br>文章探讨了AI智能体遗忘问题的原因，并提出了使用内存表（Memory Table）来优化上下文管理，从而提高智能体性能和记忆能力的解决方案。</p>
+
+<p><a href="https://p99conf.io/2026/12/02/how-async-processing-latency-book/">异步处理如何隐藏延迟并提高响应速度</a><br>编辑注：P99 CONF社区长期成员（前ScyllaDB成员）Pekka Enberg撰写了一本关于延迟的完整书籍，我们很自豪地赞助了其中三章。本文将探讨Pekka关于异步处理的章节，揭示异步处理如何隐藏延迟并提高系统响应速度。</p>
+
+<p><a href="https://www.docker.com/blog/announcing-docker-vmm-ga/">宣布Docker VMM正式发布</a><br>Docker VMM专为运行容器而构建，优化了文件共享、磁盘和内存等路径。它在每个平台上运行完全隔离的虚拟机，随着开发人员在笔记本电脑上运行AI智能体和生成代码，这种隔离边界变得更加重要。</p>
+
+<p><a href="https://medium.com/pinterest-engineering/shared-pools-individual-limits-how-pinterest-budgets-ai-tools-d2d35f4390ae?source=rss----4c5a5f6279b6---4">共享池，个人限制：Pinterest如何预算AI工具</a><br>V1版本预先为每个人预留资金，这导致了一种权衡：层级划分粗糙，经理们通常会选择更高一级的套餐以应对繁忙月份，而未使用的资金无法分配给其他人。</p>
+
+<p><a href="https://www.vinniefalco.com/p/c-needs-to-catch-up-and-fast">C&#43;&#43;需要尽快赶上</a><br>文章讨论了C&#43;&#43;语言在内存安全方面的不足，指出尽管内存安全很重要，但它无法解决所有问题，C&#43;&#43;需要尽快适应现代编程需求。</p>
+
+<p><a href="https://atproto.com/blog/the-spaces-public-beta-is-now-live">Spaces公共测试版现已上线 - AT协议</a><br>自创立以来AT协议的最大扩展现已准备好迎接新一代应用程序。</p>
+
+<p><a href="https://astral.sh/blog/ty-1.0">ty 1.0：极速Python类型检查器和语言服务器</a><br>ty 1.0是一个极快的Python类型检查器和语言服务器，已在OpenAI广泛部署，为数百万行关键Python代码提供类型检查，迁移到ty后实现了中位数24倍的速度提升和73%的峰值内存使用减少。</p>
+
+<p><a href="https://laravel.com/blog/introducing-laravel-for-rust">介绍Laravel Rust</a><br>Laravel Rust处于测试阶段，提供了符合Rust惯用法的路由、类型验证、模型、队列、持久工作流、邮件、广播和Inertia功能。</p>
+
+<p><a href="https://www.phoronix.com/news/Linux-7.5-Networking-QUIC">Linux 7.5将引入内核QUIC实现</a><br>Linux 7.5版本将引入内核QUIC实现，这将显著提升网络性能，特别是在需要低延迟和高吞吐量的应用场景中。</p>
+
+<p><a href="https://fzakaria.com/2026/11/30/tabnet-an-intranet-you-join-by-opening-a-tab">tabnet：通过打开标签页加入的内网</a><br>tabnet是一个通过打开浏览器标签页加入、关闭标签页离开的私有网络。您只需在入口处登录一次，之后网络上的每个标签页都知道您的身份。可以在tabnet.exe.xyz上试用。</p>
+
+<p><a href="https://blog.zortax.de/posts/benchmarking-gui-frameworks">Rust GUI框架基准测试</a><br>文章对不同GUI框架进行了基准测试，分析了在演示规模下各种框架的性能表现，特别关注了悬停和滚动操作在144Hz显示器上的性能差异。</p>
+
+<p><a href="https://blog.jetbrains.com/blog/2026/12/01/jetbrains-at-26-our-priorities/">JetBrains 26周年：我们的优先事项</a><br>JetBrains庆祝成立26周年，分享了公司的优先事项和发展方向，强调了持续创新和对开发者社区的承诺。</p>
+  
+
+<h2>AI</h2>
+
+
+<p><a href="https://blog.cloudflare.com/open-clairic/">更新的Clairic和Clairic-flash现已开源，来自新的Workers AI超级智能团队 | Cloudflare博客</a><br>Cloudflare的Workers AI超级智能团队发布了更新的Clairic和Clairic-flash模型，现已开源，为开发者提供了更强大的AI能力。</p>
+
+<p><a href="https://www.aboutamazon.com/amazon-ergo">介绍Amazon Ergo：快速、经济实惠的开源权重模型</a><br>我们今天推出Amazon Ergo，这是一个为实际工作设计的智能体推理模型。我们设计Ergo在企业和软件开发方面表现出色，同时是当今最快、成本最低的模型之一。</p>
+
+<p><a href="https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-agent-harnesses">图解智能体Harness</a><br>文章通过视觉方式介绍了各种智能体工具，包括Pi、OpenCode、Hermes和OpenClaw，帮助开发者理解不同智能体工具的特点和适用场景。</p>
+
+<p><a href="https://www.derekmeegan.com/writing/on-my-mind">我的一些想法</a><br>作者分享了对技术发展和个人思考的见解，探讨了在快速变化的技术环境中保持创新和专注的重要性。</p>
+
+<p><a href="https://mistral.ai/news/mistral-multimodal-embed/">Mistral多模态嵌入，又名Clipstral | Mistral</a><br>Mistral推出了多模态嵌入模型Clipstral，能够处理文本和图像数据，为各种AI应用提供更丰富的语义理解能力。</p>
+
+<p><a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/">CellGemma：预测细胞反应以帮助加速癌症研究</a><br>Google Deepmind推出了CellGemma模型，能够预测细胞对各种刺激的反应，为癌症研究提供新的工具，加速药物发现和治疗方案的开发。</p>
+
+
+<h2>流行工具与项目</h2>
+
+
+<p><a href="https://github.com/datazip-inc/olake-go">datazip-inc/olake-go</a><br>OLake Go: open-source replication from databases, Kafka and S3 to Apache Iceberg and Parquet. Sources: Postgres, MySQL, MongoDB, Oracle, MSSQL, DB2, Kafka, S3. Formerly datazip-inc/olake. Table mainte</p>
+
+<p><a href="https://github.com/vxcontrol/pentagi">vxcontrol/pentagi</a><br>Fully autonomous AI Agents system capable of performing complex penetration testing tasks</p>
+
+<p><a href="https://github.com/Tencent/LoopForge">Tencent/LoopForge</a><br>Self-hosted workflows for coding-agent delivery. Orchestrate CodeBuddy, Codex and Claude Code with scripts and human approval gates. Includes Local workflows for coding assistants.</p>
+
+<p><a href="https://github.com/agent-substrate/substrate">agent-substrate/substrate</a><br>Agent Substrate: the core system</p>
+
+<p><a href="https://github.com/getarcaneapp/arcane">getarcaneapp/arcane</a><br>Modern Docker Management, Designed for Everyone</p>
+
+<p><a href="https://github.com/multica-ai/multica">multica-ai/multica</a><br>Shared task board where people and AI coding agents work as teammates. Source-available, self-hostable.</p>
+
+<p><a href="https://github.com/opensandbox-group/OpenSandbox">opensandbox-group/OpenSandbox</a><br>Secure, Fast, and Extensible Sandbox runtime for AI agents.</p>
+
+<p><a href="https://github.com/nats-io/nats-server">nats-io/nats-server</a><br>High-Performance server for NATS.io, the cloud and edge native messaging system.</p>
+
+<p><a href="https://github.com/gastownhall/beads">gastownhall/beads</a><br>Beads - A memory upgrade for your coding agent</p>
+
+<p><a href="https://github.com/TencentCloud/CubeSandbox">TencentCloud/CubeSandbox</a><br>Instant, Concurrent, Secure &amp; Lightweight Sandbox for AI Agents.</p>
+
+
+<hr/>
+
+<div>
+<p>编辑:Tony Bai</p>
+<p>编辑主页:<a href="https://tonybai.com">tonybai.com</a></p>
+<p>GopherDaily项目:<a href="https://github.com/bigwhite/gopherdaily">github.com/bigwhite/gopherdaily</a></p>
+<p>Copyright 2019-2024 GopherDaily</p> 
+</div>
+
+</body>
+</html>
+

@@ -45,7 +45,7 @@ img {
 
 <div style="text-align: center; margin-bottom: 10px;">
   <a href="https://gopherdaily.tonybai.com" style="margin: 0 10px;">主页</a> |
-  <a href=https://bigwhite.github.io/gopherdaily/202612/issue-20261201.html style="margin: 0 10px;">Web版</a> |
+  <a href=https://bigwhite.github.io/gopherdaily/202612/issue-20261202.html style="margin: 0 10px;">Web版</a> |
   <a href="https://gopherdaily.tonybai.com/subscribe" style="margin: 0 10px;">订阅</a> |
   <a href="https://gopherdaily.tonybai.com/more" style="margin: 0 10px;">归档</a> |
   <a href="https://gopherdaily.tonybai.com/feed" style="margin: 0 10px;">Feed</a>
@@ -57,9 +57,9 @@ img {
 
 <div>
 <p class="issue" style="text-align:center;">
-  <span style="text-align:center;">20261201</span>
+  <span style="text-align:center;">20261202</span>
 </p>
-<p>每日一谚：Avoid getter prefixes (use Name() instead of GetName() </p>
+<p>每日一谚：Use pointer receivers for methods that mutate state or contain large structs. </p>
 </div>
 
 <hr/>
@@ -67,45 +67,59 @@ img {
 <h2>Go技术生态</h2>
 
 
-<p><a href="https://tonybai.com/2026/12/01/the-tao-of-coding-with-agent-harnesses">智能体时代的《编程之道》</a><br>1987 年，Geoffrey James 以老庄笔法写下《The Tao of Programming》，九卷公案成为一代程序员的接头暗号。近四十年后，当我们发布的大部分代码已出自 Codex、Claude Code、Cursor 等编码智能体之手，Vivek Chopra 为 AI 生成代码的时代重写了这部经典。全书 十一卷，每卷以“编程大师如是说”开篇：从上下文窗口的取舍、三美德的真假之辨，到先规格后代码、任务波次编排、会话的开启与收尾、验证的门与裁判、仓库即记忆、多智能体的分工与隔离、决策记录，最终停在灯火全灭的“黑暗工厂”。所有公案与实践均提炼自 Anthropic、OpenAI、Linear、Notion、GitHub、StrongDM 的一手工程实践，以及 Kent Beck、Mitchell Hashimoto、Simon Willison、Armin Ronacher 等资深程序员的公开写作。本文为该文完整中文翻译，值得每一位与智能体共事的工程师收藏细读。</p> 
+<p><a href="https://tonybai.com/2026/12/02/marmot-go-compiler-mlir-llvm">Go 也有 LLVM 编译器了！Marmot：更小、更快，还有 Rust 风格的错误提示</a><br>Go 开发者不再必须独尊官方工具链：实验性开源项目 Marmot 带来了基于 MLIR 与 LLVM 构建的全新独立 Go 编译器。它复用 Go 官方类型检查与 SSA 前端，创新性地引入 Go Dialect 保留高级语言语义，并借助 LLVM 优化器实现算术与循环性能暴增（最高达 17.8 倍） ，同时将 Hello World 二进制体积从 MB 级缩小至 148KB。此外，Marmot 还自带轻量级 Runtime、Rust 风格友好诊断与面向 AI Agent 的原生 MCP 支持，展现了 Go 编译器架构演进的全新可能性。</p> 
 
-<p><a href="https://tonybai.com/2026/12/01/rex-remote-linux-development-macos-ssh">Rex 实战：macOS 连接远程 Linux，让开发环境永不掉线</a><br>在 MacBook 上控制终端，让代码、编译与服务长久运行在远程 Linux 上，即便关闭笔记本也绝不掉线。本文手把手演示 Rex 的 远程开发实践：依托原生 SSH 建立免配网关的安全连接，通过 systemd 用户级 Socket 激活与 linger 机制实现真正的后台会话持久化，并在远程 Linux 上完整构建包含测试、HTTP 服务与心跳监控的 Go 开发工作台，彻底实现“Mac 是控制台，Linux 是工作现场”的现代化远程工作流。</p> 
+<p><a href="https://rakyll.org/ax/">智能体调度项目：AX</a><br>随着智能体承担更大的目标，工作不再适合在单个进程中完成。一个目标会分解为许多在隔离环境中并行运行的任务，中间层负责分解工作、分配任务、跟踪进度并合并结果。</p> 
 
-<p><a href="https://blog.jetbrains.com/go/2026/12/01/go-by-goland-public-preview-2/">GoLand 智能功能现已登陆 Cursor 和 VS Code</a><br>GoLand的智能功能包括代码导航、分析、重构、运行、调试、测试、签名帮助和悬停文档等特性，现已登陆Cursor和VS Code。这些功能可以帮助开发者更高效地编写、调试和维护Go代码。</p> 
+<p><a href="https://traefik.io/blog/announcing-traefik-proxy-v3-8">Traefik Proxy 3.8 Salers - 插件的新轨道</a><br>Traefik插件一直有一个承诺：编写纯Go代码，直接放入，无需重建即可扩展您的智能体。Traefik智能体v3.8使这一承诺得以实现。</p> 
 
 
 <h2>云原生技术</h2>
 
 
-<p><a href="https://tonybai.com/2026/12/01/rust-reference-string-str-ref-string-differences">Rust 中的字符串：String、str、&amp;str、&amp;String 到底有什么区别？</a><br>Rust 中的 String、str、&amp;str、&amp;String 到底有什么区别？本文从内存布局出发，讲清四种类型的本质区别，对比 C&#43;&#43;、Go、Python 的字符串设计，剖析 UTF-8 带来的三个反直觉行为，并给出函数参数、返回值、结构体字段中字符串类型的选择规则，以及 Cow 这一进阶 技巧。</p>
+<p><a href="https://www.cncf.io/blog/2026/12/01/building-secure-ai-agent-infrastructure-with-openshell/">使用OpenShell构建安全的AI智能体基础设施</a><br>OpenShell将策略执行和验证视为两个不同的方面。OpenShell策略定义了智能体可以访问其文件系统的哪些内容、如何运行进程以及通过网络可以执行哪些操作。</p>
 
-<p><a href="https://www.cncf.io/blog/2026/11/30/from-runtime-alert-to-merge-request-an-ai-agent-that-mitigates-kubernetes-threats-with-falco-and-kyverno/">从运行时警报到合并请求：使用Falco和Kyverno缓解Kubernetes威胁的AI智能体</a><br>该AI智能体能够分析Falco规则检测到的Kubernetes事件，判断是否可疑，并决定是否需要调用大型语言模型进行处理。它实现了从运行时威胁检测到自动化修复的完整流程。</p>
+<p><a href="https://kubernetes.io/blog/2026/12/01/using-psi-to-diagnose-kubernetes-resource-contention/">超越CPU利用率：使用PSI诊断Kubernetes资源争用</a><br>本文介绍了如何使用PSI（Pressure Stall Information）来诊断Kubernetes中的资源争用问题，帮助系统管理员更好地理解和解决性能瓶颈。</p>
 
-<p><a href="https://www.cncf.io/blog/2026/11/30/leaving-vsphere-behind-rebuilding-a-2500-vm-test-lab-on-kubevirt-with-kubevirtbmc/">告别vSphere：使用KubeVirtBMC在KubeVirt上重建2500个虚拟机的测试实验室</a><br>该文章描述了如何使用KubeVirtBMC将2500个虚拟机的测试实验室从vSphere迁移到KubeVirt平台。整个过程分为多个阶段，包括初始资源缩减、目标环境引导和完整迁移等步骤。</p>
+<p><a href="https://www.pingcap.com/blog/context-compaction-why-ai-agents-forget-and-how-a-memory-table-fixes-it/">上下文压缩：AI智能体遗忘的原因及内存表的解决方案</a><br>文章探讨了AI智能体遗忘问题的原因，并提出了使用内存表（Memory Table）来优化上下文管理，从而提高智能体性能和记忆能力的解决方案。</p>
 
-<p><a href="https://seangoedecke.com/you-have-to-be-disagreeable-to-use-AI-well/">要很好地使用AI，你必须持不同意见</a><br>作者认为，有效使用AI需要保持批判性思维，不能盲目接受AI的所有输出。就像魔戒中的seeing stone一样，即使AI提供准确信息，也可能通过省略关键信息来误导用户。</p>
+<p><a href="https://p99conf.io/2026/12/02/how-async-processing-latency-book/">异步处理如何隐藏延迟并提高响应速度</a><br>编辑注：P99 CONF社区长期成员（前ScyllaDB成员）Pekka Enberg撰写了一本关于延迟的完整书籍，我们很自豪地赞助了其中三章。本文将探讨Pekka关于异步处理的章节，揭示异步处理如何隐藏延迟并提高系统响应速度。</p>
 
-<p><a href="https://geohot.github.io//blog/jekyll/update/2026/12/01/get-in-losers-were-building-ai.html">进来吧 losers，我们要构建AI</a><br>作者主张强制披露AI模型的训练信息，包括训练数据、硬件、时间和所用技术。他认为这种透明度有利于提高AI安全性，尽管强制开放模型权重可能不利于市场发展。</p>
+<p><a href="https://www.docker.com/blog/announcing-docker-vmm-ga/">宣布Docker VMM正式发布</a><br>Docker VMM专为运行容器而构建，优化了文件共享、磁盘和内存等路径。它在每个平台上运行完全隔离的虚拟机，随着开发人员在笔记本电脑上运行AI智能体和生成代码，这种隔离边界变得更加重要。</p>
 
-<p><a href="https://www.cdn77.com/blog/debugging-nginx-linux-contribution">揭示Linux内核中隐藏的TCP限制</a><br>文章探讨了Linux内核中可能存在的TCP限制问题，并提供了调试Nginx与Linux系统贡献的方法。作者强调这是完全人工编写的技术分析，未使用AI生成。</p>
+<p><a href="https://medium.com/pinterest-engineering/shared-pools-individual-limits-how-pinterest-budgets-ai-tools-d2d35f4390ae?source=rss----4c5a5f6279b6---4">共享池，个人限制：Pinterest如何预算AI工具</a><br>V1版本预先为每个人预留资金，这导致了一种权衡：层级划分粗糙，经理们通常会选择更高一级的套餐以应对繁忙月份，而未使用的资金无法分配给其他人。</p>
 
-<p><a href="https://cetra3.github.io/blog/state-of-allocators-2026-finally-stabilised/">2026年分配器的状态 - 终于稳定了！</a><br>经过10年的不稳定状态，分配器终于得到了稳定。尽管Rust的never类型似乎抢了一些风头，但分配器的稳定对系统性能和内存管理具有重要意义。</p>
+<p><a href="https://www.vinniefalco.com/p/c-needs-to-catch-up-and-fast">C&#43;&#43;需要尽快赶上</a><br>文章讨论了C&#43;&#43;语言在内存安全方面的不足，指出尽管内存安全很重要，但它无法解决所有问题，C&#43;&#43;需要尽快适应现代编程需求。</p>
 
-<p><a href="https://robertboy18.github.io/TorchLean-Verified-Examples/week-09-floatlib-benchmarks/">Lean中的数值计算有多快？</a><br>文章介绍了TorchLean项目中的FloatLib新版本，并探讨了Lean语言进行数值计算的性能表现。这是该系列文章的第九部分，专注于基准测试和性能分析。</p>
+<p><a href="https://atproto.com/blog/the-spaces-public-beta-is-now-live">Spaces公共测试版现已上线 - AT协议</a><br>自创立以来AT协议的最大扩展现已准备好迎接新一代应用程序。</p>
 
-<p><a href="https://blog.cloudflare.com/pq-is-still-safe/">后量子密码学仍然安全 | Cloudflare博客</a><br>Cloudflare确认后量子密码学仍然能够抵御当前和未来的量子计算威胁。文章强调了持续投资和开发后量子加密技术的重要性。</p>
+<p><a href="https://astral.sh/blog/ty-1.0">ty 1.0：极速Python类型检查器和语言服务器</a><br>ty 1.0是一个极快的Python类型检查器和语言服务器，已在OpenAI广泛部署，为数百万行关键Python代码提供类型检查，迁移到ty后实现了中位数24倍的速度提升和73%的峰值内存使用减少。</p>
 
-<p><a href="https://www.allthingsdistributed.com/2026/11/the-story-of-14-reinvent-t-shirts.html">14件re:Invent T恤的故事 | All Things Distributed</a><br>文章讲述了AWS re:Invent大会14年来T恤设计演变的故事，反映了云计算技术的发展历程和AWS品牌形象的变迁。</p>
+<p><a href="https://laravel.com/blog/introducing-laravel-for-rust">介绍Laravel Rust</a><br>Laravel Rust处于测试阶段，提供了符合Rust惯用法的路由、类型验证、模型、队列、持久工作流、邮件、广播和Inertia功能。</p>
+
+<p><a href="https://www.phoronix.com/news/Linux-7.5-Networking-QUIC">Linux 7.5将引入内核QUIC实现</a><br>Linux 7.5版本将引入内核QUIC实现，这将显著提升网络性能，特别是在需要低延迟和高吞吐量的应用场景中。</p>
+
+<p><a href="https://fzakaria.com/2026/11/30/tabnet-an-intranet-you-join-by-opening-a-tab">tabnet：通过打开标签页加入的内网</a><br>tabnet是一个通过打开浏览器标签页加入、关闭标签页离开的私有网络。您只需在入口处登录一次，之后网络上的每个标签页都知道您的身份。可以在tabnet.exe.xyz上试用。</p>
+
+<p><a href="https://blog.zortax.de/posts/benchmarking-gui-frameworks">Rust GUI框架基准测试</a><br>文章对不同GUI框架进行了基准测试，分析了在演示规模下各种框架的性能表现，特别关注了悬停和滚动操作在144Hz显示器上的性能差异。</p>
+
+<p><a href="https://blog.jetbrains.com/blog/2026/12/01/jetbrains-at-26-our-priorities/">JetBrains 26周年：我们的优先事项</a><br>JetBrains庆祝成立26周年，分享了公司的优先事项和发展方向，强调了持续创新和对开发者社区的承诺。</p>
   
 
 <h2>AI</h2>
 
 
-<p><a href="https://mp.weixin.qq.com/s/JP4f1JT6ZrAF3Ein5ec61w">ChatGPT 四周年：世界已经回不去了</a><br>2022年12月1日，Sam Altman 在 X（当时的 Twitter）上发布了一条简短的消息，today we launched ChatGPT. 但谁也没有想到，这条看似普通的推文，竟然成为人类科技发展史上的一个重要转折点。四年后的今天，再回头看，我们已经很难想象没有 AI 的世界是什么样子。</p>
+<p><a href="https://blog.cloudflare.com/open-clairic/">更新的Clairic和Clairic-flash现已开源，来自新的Workers AI超级智能团队 | Cloudflare博客</a><br>Cloudflare的Workers AI超级智能团队发布了更新的Clairic和Clairic-flash模型，现已开源，为开发者提供了更强大的AI能力。</p>
 
-<p><a href="https://weights-as-code.pages.dev/">一种语言模型架构，其初始权重可由LLM编写为代码</a><br>文章介绍了一种具有相同骨干网络但不同冻结表的语言模型架构，两个模型都有约1.03亿个训练参数和相同的100亿训练令牌。这种架构在困惑度方面表现出色。</p>
+<p><a href="https://www.aboutamazon.com/amazon-ergo">介绍Amazon Ergo：快速、经济实惠的开源权重模型</a><br>我们今天推出Amazon Ergo，这是一个为实际工作设计的智能体推理模型。我们设计Ergo在企业和软件开发方面表现出色，同时是当今最快、成本最低的模型之一。</p>
 
-<p><a href="https://passo.uno/letter-to-a-junior-tech-writer/">给初级技术写作者的一封信 – passo.uno</a><br>作者给考虑从事技术写作职业的初级写作者提供建议，分享了对技术写作行业的见解和职业发展建议。</p>
+<p><a href="https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-agent-harnesses">图解智能体Harness</a><br>文章通过视觉方式介绍了各种智能体工具，包括Pi、OpenCode、Hermes和OpenClaw，帮助开发者理解不同智能体工具的特点和适用场景。</p>
+
+<p><a href="https://www.derekmeegan.com/writing/on-my-mind">我的一些想法</a><br>作者分享了对技术发展和个人思考的见解，探讨了在快速变化的技术环境中保持创新和专注的重要性。</p>
+
+<p><a href="https://mistral.ai/news/mistral-multimodal-embed/">Mistral多模态嵌入，又名Clipstral | Mistral</a><br>Mistral推出了多模态嵌入模型Clipstral，能够处理文本和图像数据，为各种AI应用提供更丰富的语义理解能力。</p>
+
+<p><a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/">CellGemma：预测细胞反应以帮助加速癌症研究</a><br>Google Deepmind推出了CellGemma模型，能够预测细胞对各种刺激的反应，为癌症研究提供新的工具，加速药物发现和治疗方案的开发。</p>
 
 
 <h2>流行工具与项目</h2>
@@ -128,8 +142,6 @@ img {
 <p><a href="https://github.com/nats-io/nats-server">nats-io/nats-server</a><br>High-Performance server for NATS.io, the cloud and edge native messaging system.</p>
 
 <p><a href="https://github.com/gastownhall/beads">gastownhall/beads</a><br>Beads - A memory upgrade for your coding agent</p>
-
-<p><a href="https://github.com/siftingio/sdk-go">siftingio/sdk-go</a><br>SiftingIO Go SDK，让 Go 应用读取美股及 ETF、外汇、大宗商品及加密货币数据：实时行情使用 REST 或 WebSocket，历史 OHLCV 使用 REST。客户端提供 context.Context、类型化响应、游标分页、限流响应重试和 WebSocket 自动重连，REST 部分使用标准库。具体接口和示例在 README 中列出。</p>
 
 <p><a href="https://github.com/TencentCloud/CubeSandbox">TencentCloud/CubeSandbox</a><br>Instant, Concurrent, Secure &amp; Lightweight Sandbox for AI Agents.</p>
 
