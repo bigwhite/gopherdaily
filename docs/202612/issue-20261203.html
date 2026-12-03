@@ -1,0 +1,144 @@
+
+
+<!DOCTYPE html>
+<html>
+
+<head>
+<meta charset="UTF-8">
+<title>GopherDaily</title>
+
+<style>
+
+h1, h2 {
+  background-color: #4877d9;
+  color: white;
+  padding: 5px;
+  width: 600px;
+  margin: 0 auto;
+  text-align: center;
+  margin-bottom: 15px;
+  margin-top: 15px;
+}
+
+p {
+  text-align: left;
+  margin: 0 auto;
+  margin-top: 5px;
+  width: 600px;
+}
+
+a {
+  font-weight: bold;
+}
+
+img {
+  display: block;
+  margin: 0 auto;
+}
+
+</style>
+
+	
+</head>
+
+<body>
+
+<div style="text-align: center; margin-bottom: 10px;">
+  <a href="https://gopherdaily.tonybai.com" style="margin: 0 10px;">主页</a> |
+  <a href=https://bigwhite.github.io/gopherdaily/202612/issue-20261203.html style="margin: 0 10px;">Web版</a> |
+  <a href="https://gopherdaily.tonybai.com/subscribe" style="margin: 0 10px;">订阅</a> |
+  <a href="https://gopherdaily.tonybai.com/more" style="margin: 0 10px;">归档</a> |
+  <a href="https://gopherdaily.tonybai.com/feed" style="margin: 0 10px;">Feed</a>
+</div>
+
+<img src="http://image.tonybai.com/img/202011/gopher-daily-logo.png" width="600px"/>
+
+<h1>GopherDaily</h1>
+
+<div>
+<p class="issue" style="text-align:center;">
+  <span style="text-align:center;">20261203</span>
+</p>
+<p>每日一谚：A little copying is better than a little dependency. </p>
+</div>
+
+<hr/>
+
+<h2>Go技术生态</h2>
+
+
+<p><a href="https://tonybai.com/2026/12/03/ai-era-language-shakeup-typescript-rust-java-go-2026">AI 写代码时代，编程语言大洗牌！TypeScript 称王，Rust 狂飙，Java 暴跌，Go 稳吗？</a><br>基于 guenhter.github.io/githubstats 的数据，对比 2025 年 11 月与 2026 年 11 月 GitHub 上编程语言在 Star、PR、Issue、Push、活跃仓库五个维度的占比变化。TypeScript 五项第一，Rust 全面跃升，Java、C#、JavaScript 持续下滑。Go 五项均稳居前六，其中 四项占比上升，但在排名上已被 Rust 全线反超。文章提出一个观察：AI 时代的语言竞争，正在从“人写得爽不爽”转向“AI 写得对不对、机器验 不验得了”，并据此分析 Go 的优势与隐忧。</p> 
+
+<p><a href="https://mp.weixin.qq.com/s/pZCXhuo1TNK_9z6zs2jYxA">继拥抱 Rust 后，Laravel for Go 也来了！</a><br>昨天，Laravel 创始人 Taylor Otwell 宣布推出 Laravel for Rust，引发了不少开发者关注。 没想到，仅仅一天之后，他又宣布了一个让 广大Gopher 兴奋的消息： Introducing Laravel for Go！ 没错，Laravel 正式拥抱 Go 了！</p> 
+
+<p><a href="https://mp.weixin.qq.com/s/KwqG0nSWuFR1C2NYakwiIw">AI 时代，Go 也该加速了！</a><br>最近读到一篇文章，标题很直接：《C&#43;&#43; Needs to Catch Up, and Fast》。 作者 Vinnie Falco 是 Boost.Beast、Boost.JSON 等知名 C&#43;&#43; 项目的作者。 他讲了一个颇有冲击力的故事： 他明明深爱 C&#43;&#43;，却在开发一个 AI 工具平台时，最终选择了 Rust。 原因不是 Rust 的内存安全，也不是 AI Coding Agent 更擅长写 Rust，而是：Rust 的生态让他能更快地把产品做出来。</p> 
+
+<p><a href="https://laravel.com/blog/introducing-laravel-for-go">Laravel Go 正式发布：Laravel 全栈开发体验登陆 Go 生态</a><br>Taylor Otwell 发布 Laravel Go 首个 beta：一个 100% 惯用 Go 的全栈 Web 框架，直接构建在 net/http 与 goroutine 之上，底层不包任何第三方 Web 框架，性能相比 Laravel PHP 有一个数量级的提升。内置路由、中间件、会话、认证、数据库模型、队列、邮件、工作流与测试辅助：类型化校验通过 Rules() 方法以字段指针绑定规则，拼错字段名直接编译失败；模型用 struct tag 声明关联，With() 预加载从设计上杜绝 N&#43;1 查询；迁移直接编译进二进制。特色还有跨数天的持久化工作流（跑在既有队列 worker 上，无需独立编排服务）、Go 编写的 Reverb WebSocket 服务器、完整的 Inertia.js 支持、开箱即用的 OpenTelemetry 追踪，以及随每个新应用附带的 AGENTS.md 与七项 skills，用于指导编码 Agent 写出惯用的 Laravel Go 代码。</p> 
+
+<p><a href="https://arkoren.dev/blog/comparing-laravel-go-and-arkoren">Laravel Go 与 Arkoren 对比：源码级深挖两大 Go 框架的设计取舍</a><br>两个项目同样瞄准 Go 1.27、同样直连 net/http、同样处于 pre-1.0，却代表了两种工程路线：Laravel Go 是「一体化全栈框架」——单一 go.laravel.com 模块、18 个直接依赖、共享服务从 context.Context 查找（缺注册只会运行时 panic）、自研基于队列&#43;数据库的持久化工作流运行时、私有可变特性开关存储；Arkoren 是「模块化应用工具箱」——core 零第三方依赖、启动期显式组合（依赖环在启动前被捕获）、原生 net/http 处理器签名配 RFC 9457 Problem Details、刻意止步于 SQL 不做 ORM、特性开关走 CNCF OpenFeature 标准、持久化工作流委托给 Temporal/Restate/Hatchet，且每个服务契约都有跨驱动的一致性测试套件。作者最后双向列出各自值得向对方借鉴之处。</p> 
+
+
+<h2>云原生技术</h2>
+
+
+<p><a href="https://shiftmag.dev/how-to-survive-database-failover-debezium-and-postgresql-in-production-11676/">如何在生产环境中挺过数据库故障切换：Debezium 与 PostgreSQL</a><br>一线运维复盘 Debezium &#43; PostgreSQL 16 &#43; Patroni 3.3.1 的踩坑：提升备库后 Debezium 需要一个能安全续读的逻辑复制槽，事后新建的槽起点可能越过 Kafka Connect 最后持久化的 offset，造成事件缺口。核心心法是把 PostgreSQL 复制槽与 Debezium 的 offset 视为「同一个分布式检查点」——事件重放可靠幂等消费者补救，LSN 缺口则无法挽回。Patroni 的永久逻辑槽会把槽状态复制到备库，但繁忙集群上会遇到「芝诺悖论」：备库重启追赶期间主库继续推进、catalog 前移，复制来的槽因与恢复冲突被标记 wal_status=lost。解法是在启用 Patroni 永久槽配置之前，先在各备库直接创建对齐到已验证安全检查点的同名逻辑槽。PostgreSQL 17&#43; 应改用原生故障切换槽同步并做好就绪检查。</p>
+
+<p><a href="https://www.quantinuum.com/press-releases/quantinuum-demonstrates-first-fault-tolerant-quantum-computation-enabled-by-real-time-gpu-decoding">Quantinuum 演示首个由实时 GPU 解码驱动的容错量子计算</a><br>Quantinuum 发表论文宣布业界首个由实时 GPU 解码引导的通用容错逻辑量子计算，在其 Helios 量子计算机上通过 NVIDIA NVQLink 连接 Grace Hopper 硬件完成。实验耦合了两种纠错码（包括将 8 个逻辑量子比特编入 30 个物理量子比特的 Bring&#39;s code），需在 128 条可能计算路径中做出 7 次基于测量的决策，而解码器返回纠正结果的速度快到足以指导每一步后续操作。另一项基准测试显示，GPU 解码把每操作层的有效逻辑错误率从 10.79% 降至 0.719%，约 15 倍改善。该成果延续了 Quantinuum 近期刷新世界纪录的逻辑保真度，也为其 2029 年全容错量子计算机 Apollo 的路线图再加码。</p>
+
+<p><a href="https://atproto.com/guides/spaces">AT Protocol Spaces：非公开数据的存储与同步机制</a><br>Spaces 是 AT Protocol 存储与同步非公开数据的机制：记录仅对 Space 成员可见，同时保留可迁移身份与可互操作的数据。每条记录恰好属于一个 Space；Space 提供的是访问控制而非加密，记录仍照常存储在用户自己的 PDS 上。每个 Space 有唯一的 authority（一个 DID），成员资格是二元的，细粒度权限由应用在其上自行叠加；审核标签作为普通记录写入 Space，由各应用自行决定接受哪些。同步不再经由 Relay，改用通知模型：写者的 PDS 通知 Space authority 的 PDS，再由其通知各同步服务；另有 Spaces 版 Jetstream 将这一切简化为单一客户端流。Spaces 公测版已于 12 月 1 日面向参考 PDS 上线。</p>
+
+<p><a href="https://nubskr.com/2026/11/29/nubSQL/">写时复制 B&#43; 树的乐趣：NubSQL 实现记</a><br>作者在用 Zig 编写力求极简的事务数据库 NubSQL，核心是写时复制（Copy-on-Write）B&#43; 树：节点一旦写入即不可变（受 LMDB 启发），节点间以 u32 NodeID 而非指针互相引用，由 Pager 把 NodeID 映射成数据——因此可按事务上下文对同一 NodeID 返回不同版本。好处是快照几乎零成本（只读事务直接拿最近一次已提交写事务发布的快照）、读写事务几乎互不干扰（绝不原地覆写，无需行级闩锁），甚至不需要 WAL：提交前崩溃则 Pager 元数据从未更新，半写页面直接被覆写。代价是写放大——事务内触碰的每一页都会分叉，这也是作者砍掉叶子节点 next 指针的原因，否则追加一行要连锁分叉、近乎重写整棵树。提交时讲究顺序：先确保新页落盘，再更新 Pager 元数据，最后才发布内存快照，顺序错了崩溃后就不可恢复。</p>
+
+<p><a href="https://words.filippo.io/nsa-advisory/">如何解读 NSA 的后量子密码公告</a><br>Go 加密库前维护者 Filippo Valsorda 逐条解读 NSA 敦促加速向后量子密码学迁移的新公告：字里行间透露 256 位椭圆曲线（P-256、X25519/Ed25519）很可能已被攻破或严重削弱；RSA 与 P-384 只是可接受的过渡垫档——NSA 明确建议 PKI 根证书暂用 RSA 3072 或 P-384 顶住，等 ML-DSA 部署跟上。ML-KEM 与 ML-DSA 依然可信，公告还罕见点名认可 X25519MLKEM768 混合密钥交换。泄露 reportedly 源自前沿 AI 公司，攻击大概率是经典（而非量子）路线。当务之急是立即部署后量子密钥交换、用 ML-DSA 或 RSA 3072/P-384 加固认证，并为攻击的进一步演化做好预案。</p>
+  
+
+<h2>AI</h2>
+
+
+<p><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/">Gemini 4 Live 与 Gemini 4 Live Translate 介绍</a><br>Google 发布两款面向实时音频的新模型。Gemini 4 Live 比 Gemini 3.8 Live 快 3 倍以上，初始延迟降至 0.39 秒，新增可调思考等级、自定义声音复刻，以及面向开发者的主动式视频能力；Gemini 4 Live Translate 将 70 多种语言的实时翻译等待时间几乎减半，同时提升准确率并加入自动回声消除。两款模型均提供超过 2000 种预设音色，正陆续登陆 Gemini 应用、Search、Google Translate、Google Meet、Google AI Studio，以及 12 月 10 日发布的新款智能眼镜。</p>
+
+<p><a href="https://willcrichton.net/notes/verus-lean-bitset/">Verus 与 Lean 的面向证明编程对比</a><br>作者用同一个案例（验证版 bitset）分别在 Verus 和 Lean 中各实现一遍，对比两种「面向证明编程」路径——直接对实现证明其规格成立。核心差异：Lean 走内在式验证，把定义域编码为类型参数、良构性证明内嵌于结构；Verus 走外在式，用 requires/ensures 子句与独立的规格语言。Lean 坐拥 Mathlib 的 Fin/Finset 等丰富原语和 grind、simp、bv_decide 等战术，Verus 则依赖 SMT 求解器触发器、ghost 变量与循环不变量。对于集合求并这类复杂操作，作者在 Lean 中探索了函数式、命令式与归纳式三种写法，权衡证明体量、抽象与性能。结论：Lean 的规格语言更强、内外在验证兼修，但 Rust/Verus 生态更成熟——「Verus 是面向证明编程的近期，Lean 是远期」，而无论哪条路，AI 辅助写证明都已不可或缺。</p>
+
+<p><a href="https://openai.com/index/joint-statement-post-quantum-cryptography/">关于向后量子密码学过渡的联合声明</a><br>Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI 与 Oracle 八家公司发表联合声明，力挺美国政府「敦促各组织迁移到 NIST 后量子密码学（PQC）标准算法」的指导意见，呼吁尽快完成向抗量子算法的迁移，并强调过渡应覆盖整个互联网而非局部。声明同时表示，各签署方正积极帮助各类组织和政府完成这一过渡。结合同期 NSA 公告与 Filippo Valsorda 的解读（256 位椭圆曲线恐已被攻破），可以预期后量子密钥交换的部署将在未来数月成为基础设施层面的高优先事项。</p>
+
+<p><a href="https://zmievsa.org/posts/the-bitter-lesson-ate-your-ai-factory/">苦涩的教训吃掉了你的 AI 工厂</a><br>作者重申 Sutton 的「苦涩教训」：无论在模型之上叠加多少领域知识、harness 还是工作流，都会被更大更聪明的模型碾压——我们为 AI 定义的每个工作流，都会被下一代模型作废。证据包括：Dan Luu 测试的 26 条测试指令与热门 testing skills 中，不加任何额外指令的朴素提示反而远超平均；让 Agent 执行 TDD 会让效果变差；DeepSWE 上近乎裸奔的 mini-swe-agent 不输 Claude Code 与 Codex CLI。时间线同样触目：o1 让 few-shot/CoT 提示失效，GPT-5.4 让计划模式、spec-driven 开发与 Ralph 循环失去必要，Opus 5.5 则终结了「reviewer」工作流——工作流从诞生到过时的间隔越来越短。如今对 Opus 5.5 直接用简洁提示就能胜过一切 AI 工厂，因为工厂在无谓地约束前沿模型（Qwen 等本地小模型除外，工作流对它们仍然有效）。</p>
+
+<p><a href="https://addyosmani.com/blog/cognitive-surrender/">认知投降</a><br>Addy Osmani 借 Wharton 学者 Shaw 与 Nave 的论文，区分「认知卸载」（把 how 交给 AI、仍保留独立判断）与「认知投降」（AI 输出悄然变成你的输出，你甚至没形成可供比对的独立观点）。三项实验、1372 名参与者的数据显示：只要 AI 在场，错误答案被接受的比例高达 73%，且参与者信心不降反升——人们在「借用模型的信心」。工程师最容易投降的时刻：扫一眼 600 行 diff 就点批准（是批准而非审查）、粘贴报错拿走修复却未理解根因、照单全收 Agent 的设计论证；学习新库时用 AI 生成代码的组，理解测验得分比对照组低 17%。认知投降正是「理解债」累积的机制。解药：读输出前先写下自己的预期、像审人类同事代码一样审 diff、让模型自我反驳、以运行通过的测试等证据而非「看起来对」作为完成标准、缩小 PR、刻意保留摩擦，以及每周留一段不开 AI 的纯手写校准时间。</p>
+
+
+<h2>流行工具与项目</h2>
+
+
+<p><a href="https://github.com/datazip-inc/olake-go">datazip-inc/olake-go</a><br>OLake Go: open-source replication from databases, Kafka and S3 to Apache Iceberg and Parquet. Sources: Postgres, MySQL, MongoDB, Oracle, MSSQL, DB2, Kafka, S3. Formerly datazip-inc/olake. Table mainte</p>
+
+<p><a href="https://github.com/vxcontrol/pentagi">vxcontrol/pentagi</a><br>Fully autonomous AI Agents system capable of performing complex penetration testing tasks</p>
+
+<p><a href="https://github.com/Tencent/LoopForge">Tencent/LoopForge</a><br>Self-hosted workflows for coding-agent delivery. Orchestrate CodeBuddy, Codex and Claude Code with scripts and human approval gates. Includes Local workflows for coding assistants.</p>
+
+<p><a href="https://github.com/agent-substrate/substrate">agent-substrate/substrate</a><br>Agent Substrate: the core system</p>
+
+<p><a href="https://github.com/getarcaneapp/arcane">getarcaneapp/arcane</a><br>Modern Docker Management, Designed for Everyone</p>
+
+<p><a href="https://github.com/multica-ai/multica">multica-ai/multica</a><br>Make humans and AI agents work as one team — open-source and self-hostable.</p>
+
+<p><a href="https://github.com/opensandbox-group/OpenSandbox">opensandbox-group/OpenSandbox</a><br>Secure, Fast, and Extensible Sandbox runtime for AI agents.</p>
+
+<p><a href="https://github.com/nats-io/nats-server">nats-io/nats-server</a><br>High-Performance server for NATS.io, the cloud and edge native messaging system.</p>
+
+<p><a href="https://github.com/gastownhall/beads">gastownhall/beads</a><br>Beads - A memory upgrade for your coding agent</p>
+
+<p><a href="https://github.com/TencentCloud/CubeSandbox">TencentCloud/CubeSandbox</a><br>Instant, Concurrent, Secure &amp; Lightweight Sandbox for AI Agents.</p>
+
+
+<hr/>
+
+<div>
+<p>编辑:Tony Bai</p>
+<p>编辑主页:<a href="https://tonybai.com">tonybai.com</a></p>
+<p>GopherDaily项目:<a href="https://github.com/bigwhite/gopherdaily">github.com/bigwhite/gopherdaily</a></p>
+<p>Copyright 2019-2024 GopherDaily</p> 
+</div>
+
+</body>
+</html>
+
