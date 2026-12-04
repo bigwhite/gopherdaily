@@ -1,0 +1,154 @@
+
+
+<!DOCTYPE html>
+<html>
+
+<head>
+<meta charset="UTF-8">
+<title>GopherDaily</title>
+
+<style>
+
+h1, h2 {
+  background-color: #4877d9;
+  color: white;
+  padding: 5px;
+  width: 600px;
+  margin: 0 auto;
+  text-align: center;
+  margin-bottom: 15px;
+  margin-top: 15px;
+}
+
+p {
+  text-align: left;
+  margin: 0 auto;
+  margin-top: 5px;
+  width: 600px;
+}
+
+a {
+  font-weight: bold;
+}
+
+img {
+  display: block;
+  margin: 0 auto;
+}
+
+</style>
+
+	
+</head>
+
+<body>
+
+<div style="text-align: center; margin-bottom: 10px;">
+  <a href="https://gopherdaily.tonybai.com" style="margin: 0 10px;">主页</a> |
+  <a href=https://bigwhite.github.io/gopherdaily/202612/issue-20261204.html style="margin: 0 10px;">Web版</a> |
+  <a href="https://gopherdaily.tonybai.com/subscribe" style="margin: 0 10px;">订阅</a> |
+  <a href="https://gopherdaily.tonybai.com/more" style="margin: 0 10px;">归档</a> |
+  <a href="https://gopherdaily.tonybai.com/feed" style="margin: 0 10px;">Feed</a>
+</div>
+
+<img src="http://image.tonybai.com/img/202011/gopher-daily-logo.png" width="600px"/>
+
+<h1>GopherDaily</h1>
+
+<div>
+<p class="issue" style="text-align:center;">
+  <span style="text-align:center;">20261204</span>
+</p>
+<p>每日一谚：Keep interfaces small; 1 to 3 methods is ideal </p>
+</div>
+
+<hr/>
+
+<h2>Go技术生态</h2>
+
+
+<p><a href="https://tonybai.com/2026/12/04/ai-era-system-research-thinking">AI 时代，程序员终于可以做真正的系统研究了</a><br>AI Coding Agent 的爆发极大降低了代码实现与原型构建的门槛，但也让传统 CRUD 的价值迅速稀释。本文结合作者对 Google &gt;知名工程师 Rakyll 观点及三部系统思维经典著作的思考，探讨工程师如何借助 AI 平权红利，从单纯的需求交付者蜕变为通过构建系统、设计&gt;实验、验证假设来探索未知的系统研究者，并给出一套可参考落地的 AI-Assisted System Research 工作流。</p> 
+
+<p><a href="https://tailscale.com/blog/pqc-key-exchange">Tailscale v1.106中的后量子密钥交换</a><br>Tailscale v1.106引入了新的后量子密码学(PQC)保护，可防范`先收集后解密`攻击。</p> 
+
+<p><a href="https://mp.weixin.qq.com/s/KwqG0nSWuFR1C2NYakwiIw">AI 时代，Go 也该加速了！</a><br>Rust 正在快速完善自己的 AI 开发生态、异步基础设施和工具链。越来越多 AI Agent、开发工具和基础设施项目选择 Rust。 如果 Go 生态的演进速度跟不上，今天属于 Go 的一部分市场，明天可能就被 Rust 拿走了。 我希望 Go Team 能意识到：AI 时代的竞争，已经不只是语言特性之争，更是整个开发生态的交付效率之争。 Go 需要更快的语言演进，更完善的标准库，更好的异步与并发基础设施，以及面向 AI Agent 的开发工具和生态支持。</p> 
+
+
+<h2>云原生技术</h2>
+
+
+<p><a href="https://www.cncf.io/blog/2026/12/03/rebuilding-2500-vm-test-lab-on-kubevirt/">在KubeVirt上重建2,500个虚拟机的测试实验室：使用KubeVirtBMC保持IPMI配置</a><br>文章介绍了如何在KubeVirt上重建大规模虚拟机测试实验室，同时使用KubeVirtBMC保持IPMI配置功能。这种方法简化了大规模虚拟机基础设施的管理。</p>
+
+<p><a href="https://seangoedecke.com/ai-mathematics-does-not-rely-on-brute-force/">AI数学不依赖暴力计算</a><br>AI数学研究并非依赖暴力计算，而是探索远超人类可检查范围的候选思想。这种方法使AI能够发现人类难以企及的数学解决方案。</p>
+
+<p><a href="https://engineering.salesforce.com/embracing-ai-how-writing-less-code-accelerated-engineering-by-10x/">拥抱AI：如何通过减少代码编写将工程效率提升10倍</a><br>采用AI后，某些调查的速度提升了约10倍。工程师现在能更快地从诊断问题转向评估解决方案，从而将精力集中在需要更广泛架构判断的工作上。</p>
+
+<p><a href="https://www.superlogical.com/updates/rex-available-to-everyone">Rex现在向所有人开放 — Superlogical</a><br>Superlogical宣布Rex向所有人开放，移除了等待名单。用户无需邀请或账户即可下载使用Rex，这是一款集成了Claude Code、Vite和部署功能的工具。</p>
+
+<p><a href="https://blog.cloudflare.com/project-quantum-leap/">Cloudflare将在2027年全面实现后量子安全 | Cloudflare博客</a><br>Cloudflare宣布将在2027年全面实现后量子密码学安全，以应对未来量子计算可能带来的安全威胁。</p>
+
+<p><a href="https://harmful.cat-v.org/software/">所有软件都很糟糕</a><br>正如Al viro所言，斯特金是乐观主义者，实际上超过90%的代码都是糟糕的。软件设计有两种方式：一种是使其简单到明显没有缺陷，另一种是使其复杂到没有明显的缺陷。</p>
+
+<p><a href="https://unmitigatedrisk.com/2026/12/why-the-nsa-wants-you-to-hurry/">为什么NSA希望你加快行动</a><br>NSA敦促国家安全系统所有者、运营者和供应商加快采用后量子密码学。这一建议反映了量子计算对现有加密构成的紧迫威胁。</p>
+
+<p><a href="https://factory.com/news/migrate-post-quantum">如何使用Factory审计并将系统迁移到后量子密码学 | Factory</a><br>Factory提供了一套工具来帮助组织审计和迁移到后量子密码学系统。这一工具对于应对美国政府建议的密码学现代化至关重要。</p>
+
+<p><a href="https://www.allthingsdistributed.com/2026/12/continuous-reinvention-volumes-that-fit.html">持续创新：合适的存储卷</a><br>文章探讨了存储卷的持续创新，许多存储管理员为预期增长配置了存储卷，但在等待增长期间却为闲置的千兆字节付费。新的存储解决方案正在改变这一现状。</p>
+
+<p><a href="https://luigimasdea.com/blog/thesis">为计算存储构建裸机eBPF到RISC-V JIT编译器</a><br>在NVMe SSD上运行大型数据集的选择性分析查询时，瓶颈通常不是主机CPU本身。大部分时间和精力消耗在从闪存通道提取原始块、通过PCIe推送到主机RAM以及扫描被丢弃的记录上。</p>
+
+<p><a href="https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html">后量子WireGuard、WireGuard v2、持续的AI发现等</a><br>WireGuard开发者讨论了后量子安全版本、WireGuard v2开发以及AI在数学发现中可能对密码学安全产生的影响。这些进展反映了密码学领域的快速变化。</p>
+  
+
+<h2>AI</h2>
+
+
+<p><a href="https://axel-labs.com/research/deepseek-v4-1-flash-on-one-rtx-4090">单张RTX 4090上运行未经修改的7480亿参数DeepSeek-V4.1-Flash模型 · Axel Labs</a><br>Axel Labs成功在单台机器上运行了完整的7480亿参数DeepSeek-V4.1-Flash模型，该机器仅配备一张24GB显存的RTX 4090和一个AMD EPYC 9534 CPU插槽。Axel引擎优化了模型运行，显著降低了内存需求。</p>
+
+<p><a href="https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html">开源权重模型落后多少？ | Sebastian Raschka，博士</a><br>随着密码学领域的最新发展，作者研究了开源权重模型与专有前沿模型之间的差距。数据显示，从2024年5月到2026年12月，开源模型在多个指标上逐渐缩小了与专有模型的差距。</p>
+
+<p><a href="https://ruxytrace.com/research/thought-transfer/">将人类思想转移到Qwen中</a><br>研究人员探索了将人类思想转移到AI模型Qwen中的方法。这项研究超越了传统的AI模型间信号传递，实现了更直接的人机思维交互。</p>
+
+<p><a href="https://openai.com/index/how-we-measure-alignment/">我们如何衡量对齐 | OpenAI</a><br>OpenAI详细介绍了其衡量AI模型对齐的方法。对齐衡量是确保模型在各种情况下都能按预期行为的关键，也是AI安全研究的重要组成部分。</p>
+
+
+<h2>流行工具与项目</h2>
+
+
+<p><a href="https://gobpfgo.com/">gobpfgo：用Go编写eBPF程序（纯Go libbpf）</a><br>Gobpfgo是一个无需cgo和unsafe的Go库，用于加载、附加和管理eBPF程序。该教程从第一个tracepoint程序开始，每章介绍一个BPF基础知识，然后每篇指南介绍一个Go API包。</p>
+
+<p><a href="https://github.com/dominikbraun/openlune">GitHub - dominikbraun/openlune: AI开发环境即代码。一次性声明指令、代理、技能和MCP服务器，并在您的AI客户端中部署它们。</a><br>Openlune是一个将AI开发环境代码化的工具，允许用户声明指令、代理、技能和MCP服务器，并在多个AI客户端中部署它们。该项目已有120次提交，持续更新中。</p>
+
+<p><a href="https://github.com/datazip-inc/olake-go">datazip-inc/olake-go</a><br>OLake Go: open-source replication from databases, Kafka and S3 to Apache Iceberg and Parquet. Sources: Postgres, MySQL, MongoDB, Oracle, MSSQL, DB2, Kafka, S3. Formerly datazip-inc/olake. Table mainte</p>
+
+<p><a href="https://github.com/vxcontrol/pentagi">vxcontrol/pentagi</a><br>Fully autonomous AI Agents system capable of performing complex penetration testing tasks</p>
+
+<p><a href="https://github.com/Tencent/LoopForge">Tencent/LoopForge</a><br>Self-hosted workflows for coding-agent delivery. Orchestrate CodeBuddy, Codex and Claude Code with scripts and human approval gates. Includes Local workflows for coding assistants.</p>
+
+<p><a href="https://github.com/agent-substrate/substrate">agent-substrate/substrate</a><br>Agent Substrate: the core system</p>
+
+<p><a href="https://github.com/getarcaneapp/arcane">getarcaneapp/arcane</a><br>Modern Docker Management, Designed for Everyone</p>
+
+<p><a href="https://github.com/multica-ai/multica">multica-ai/multica</a><br>Shared task board where people and AI coding agents work as teammates. Source-available, self-hostable.</p>
+
+<p><a href="https://github.com/opensandbox-group/OpenSandbox">opensandbox-group/OpenSandbox</a><br>Secure, Fast, and Extensible Sandbox runtime for AI agents.</p>
+
+<p><a href="https://github.com/nats-io/nats-server">nats-io/nats-server</a><br>High-Performance server for NATS.io, the cloud and edge native messaging system.</p>
+
+<p><a href="https://github.com/gastownhall/beads">gastownhall/beads</a><br>Beads - A memory upgrade for your coding agent</p>
+
+<p><a href="https://github.com/jiwoochris/artex-global">jiwoochris/artex-global</a><br>Global edition of ARTEX — an LLM multi-agent autonomous penetration-testing framework. English default, switchable to Korean/Chinese/Spanish/Japanese. For authorized, defensive and detection use onl</p>
+
+
+<hr/>
+
+<div>
+<p>编辑:Tony Bai</p>
+<p>编辑主页:<a href="https://tonybai.com">tonybai.com</a></p>
+<p>GopherDaily项目:<a href="https://github.com/bigwhite/gopherdaily">github.com/bigwhite/gopherdaily</a></p>
+<p>Copyright 2019-2024 GopherDaily</p> 
+</div>
+
+</body>
+</html>
+
