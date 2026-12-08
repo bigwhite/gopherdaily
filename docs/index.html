@@ -45,7 +45,7 @@ img {
 
 <div style="text-align: center; margin-bottom: 10px;">
   <a href="https://gopherdaily.tonybai.com" style="margin: 0 10px;">主页</a> |
-  <a href=https://bigwhite.github.io/gopherdaily/202612/issue-20261207.html style="margin: 0 10px;">Web版</a> |
+  <a href=https://bigwhite.github.io/gopherdaily/202612/issue-20261208.html style="margin: 0 10px;">Web版</a> |
   <a href="https://gopherdaily.tonybai.com/subscribe" style="margin: 0 10px;">订阅</a> |
   <a href="https://gopherdaily.tonybai.com/more" style="margin: 0 10px;">归档</a> |
   <a href="https://gopherdaily.tonybai.com/feed" style="margin: 0 10px;">Feed</a>
@@ -57,9 +57,9 @@ img {
 
 <div>
 <p class="issue" style="text-align:center;">
-  <span style="text-align:center;">20261207</span>
+  <span style="text-align:center;">20261208</span>
 </p>
-<p>每日一谚：Beware of goroutine leaks in HTTP handlers and long-running background workers. </p>
+<p>每日一谚：Make the zero value useful </p>
 </div>
 
 <hr/>
@@ -67,77 +67,81 @@ img {
 <h2>Go技术生态</h2>
 
 
-<p><a href="https://tonybai.com/2026/12/05/nextjs-16-5-native-go-support">Next.js 16.5 引入 Go：全栈框架开始拥抱原生语言！</a><br>打破过去十年‘One Language, One Runtime’的执念，Vercel 官方在 Next.js 16.5 中正式引入实验性原生语言支持，并首发支&gt;持 Go！本文深度拆解全新的 route.go 文件约定、Go 版 next start 生产服务器架构演进，以及官方实测吞吐量提升 4.3 倍背后的原因，并探 讨在 AI Coding Agent 降低跨语言成本的背景下，Go 将如何重塑现代全栈开发格局</p> 
+<p><a href="https://tonybai.com/2026/12/08/ai-rewrites-software-world-rust-winner">写了 10 多年 Go，我不得不承认：AI 时代 Rust 的增长最猛，但赢家却不是它</a><br>从 Bun、Anthropic 核心 Messages API，到 Laravel 与 PGRust，越来越多重量级项目正借助 AI Agent 掀起“Rewrite it in Rust”的重写浪潮。AI 极大降低了代码生成的经济成本，而 Rust 严格的所有权与借用检查器则成为 AI 输出的绝佳安全护栏。然而，测试通过并 不等于生产行为一致——“Verification is the new bottleneck”。本文深度拆解软件重写的底层技术动因与影子流量验证实践，探讨工程师如何从写代码转向定义正确性与系统边界。</p> 
 
-<p><a href="https://tonybai.com/2026/12/07/pqc-101-in-golang">AI 已敲响警钟：密码学的下一场迁移已经开始！</a><br>2026年12月，NSA 与八家顶级科技巨头罕见联合发声，要求立即加速向后量子密码（PQC）迁移。AI 辅助密码分析与数学突破的能力，彻底打破了‘等待量子计算机成熟再行动’的传统预期，Harvest Now, Decrypt Later（HNDL）威胁已迫在眉睫。本文作为《后量子密码 101》微专栏开篇，深入剖析 AI 与量子对现代密码体系的双重冲击，并从 Go 语言工程实践视角，探讨软件供应链密码敏捷性的构建之道。</p> 
-
-<p><a href="https://dave.cheney.net/2026/12/07/avent-of-tinygo-go-inline">深入TinyGo inline</a><br>除了上述提示外，TinyGo 支持五个优化级别：`z`、`s`、`0`、`1` 和 `2`。这些优化级别按程序大小从小到大排列，而非按速度从慢到快排列。</p> 
-
-<p><a href="https://www.gopherguides.com/articles/golang-1-28-whats-coming">Go 1.28 将带来什么：早期预览</a><br>Go (golang) 1.28 计划于 2027 年 2 月发布，将带来推断的复合字面量、更严格的 `string(int)` 转换、真实的 RSS `memory` 分析以及新的 `go vet` 检查。</p> 
-
-<p><a href="https://huseyinbabal.dev/posts/go-scheduler-goroutines-under-the-hood/">Go 调度器：一百万个 goroutine 如何适配在五个线程上</a><br>我启动了一百万个在同一个通道上阻塞的 goroutine，然后询问运行时为它们创建了多少个操作系统线程。在装有 Go 1.27.3 的 4 vCPU Linux 虚拟机上，答案是五个。</p> 
-
-<p><a href="https://goteleport.com/blog/property-based-thinking/">基于属性测试的思考</a><br>基于属性的思考是一种软件测试方法，通过生成随机输入来验证代码属性，帮助发现传统测试方法可能遗漏的边缘情况。</p> 
-
-<p><a href="https://ankuranand.com/blog/2026/12/05/checking-503-million-keys-in-a-1-tib-key-value-database-on-s3/">在 S3 上的 1 TiB 键值数据库中检查 5.03 亿个键，而不存储答案</a><br>吞吐量数字表示速度，但不表示正确性。在 IsleDB 测试中，我们实现了零错误答案，处理了 5.03 亿个键，写入 1.94 TiB 数据。</p> 
-
-<p><a href="https://ebitengine.org/en/blog/2026.html">2026 年的 Ebitengine</a><br>距离我开始开发 Ebitengine 已经有 13 年了。回顾 2026 年的项目发展，感谢所有通过 GitHub Sponsors 和 Patreon 赞助我的人。</p> 
+<p><a href="https://internals-for-interns.com/posts/behind-a-gui/">GUI背后发生了什么</a><br>推荐项目：**iximiuz Labs**：用于学习Linux、容器和Kubernetes的实践平台。我使用并推荐它，使用此链接可享受10%折扣。</p> 
 
 
 <h2>云原生技术</h2>
 
 
-<p><a href="https://tonybai.com/2026/12/06/rex-lua-custom-terminal-workflow">Rex 定制指南：用 Lua 打造自己的终端工作流</a><br>Rex 不只是一个现代化的终端复用器，更内置了一套强大的 Lua 脚本与自动化系统。本文以 Go 开发环境为例，手把手带你通过 Lua 配置与自动化脚本搭建专属工作流：利用 Custom Actions 实现代码编辑、单测与服务运行三屏一键布局；借助 Key Modes 打造类似 Vim/tmux 的独占调整模式；通过 Lua Events 监听目录切换并自动更新终端标签，将重复繁琐的终端搭建转化为可版本化、可随处复用的个人工程资 产。</p>
+<p><a href="https://mp.weixin.qq.com/s/LfF0VnLkj80PptEle2eWjQ">SQLite 迎来最后一个纯人工版本？</a><br>SQLite 创始人 D. Richard Hipp 宣布：SQLite 3.54.1，将成为最后一个完全由人类编写的版本。事情要从 AI 带来的一个意想不到的变化说起。</p>
 
-<p><a href="https://tonybai.com/2026/12/07/rex-ai-agent-parallel-development-workspace">Rex × AI Agent：让多个 AI 编程助手在同一个终端工作空间并行协作</a><br>AI 编程助手日益强大，但当开发者同时运行多个长周期 Agent 时，缺乏隔离的终端环境和粗糙的黑盒通知往往成为新的工程瓶&gt;颈。现代终端复用器 Rex 给出了全新解法：将 Session、Window 与 Block 抽象为 AI 能够理解并程序化操作的工作空间，内置面向 Claude Code 与 Codex 的专属 Skill 和 Hook，并依托 OSC 7501 程序状态协议实现工作状态的主动透出。本文以 Go 项目为例，手把手演示如何搭建人&gt;机协同、并行无阻的多 Agent 终端工作区。</p>
+<p><a href="https://www.cncf.io/blog/2026/12/07/choosing-a-vendor-neutral-ai-coding-harness/">选择供应商中立的AI编码工具</a><br>在选择供应商中立的AI编码工具时，应关注提供商独立性和模型访问与计费两方面。提供商独立性方面，工具能否直接连接多个提供商，还是需要智能体或其他服务？</p>
 
-<p><a href="https://seangoedecke.com/relentless-positivity-in-big-tech-companies/">大型科技公司中的不懈积极态度</a><br>从澳大利亚办公室工作文化到美国西海岸办公室工作文化的转变，展示了科技公司中积极态度的普遍存在及其潜在问题。</p>
+<p><a href="https://engineering.fb.com/2026/12/07/open-source/meta-is-contributing-velox-to-the-linux-foundation/">Meta将Velox贡献给Linux基金会</a><br>多年来，我们在开源社区听到了类似的故事。自发布以来，Velox收到了来自全球数百名工程师的贡献，并被行业中的数十个组织部署。</p>
 
-<p><a href="https://www.sysdig.com/blog/step-one-of-post-quantum-migration-is-knowing-what-youre-running">后量子密码迁移的第一步是了解您正在运行的内容</a><br>后量子密码迁移的第一步是全面了解您当前运行的系统和软件，这是确保安全过渡到后量子算法的关键。</p>
+<p><a href="https://tailscale.com/blog/windows-gui-features-1106">Tailscale 1.106：Windows上的Windows窗口</a><br>此外：Apple TV快捷方式和设置、Linux效率优化以及iPhone Duo支持。</p>
 
-<p><a href="https://optymized.net/blog/victorialogs-production-logging-mcp-case-study">生产环境中的 VictoriaLogs：20.72× 压缩率和 MCP</a><br>VictoriaLogs 和 MCP 技术将 576 GB 的日志压缩到 28 GB 的磁盘空间，显著改变了可观察性的成本结构，为服务数千生产用户的客户提供了高效解决方案。</p>
+<p><a href="https://www.docker.com/blog/docker-sandboxes-claude-code-in-zed/">如何在Zed和Claude Code中使用Docker沙盒</a><br>您可以通过添加自定义智能体服务器，在Zed中从Docker沙盒运行Claude Code。智能体在微VM中获得自己的Docker守护进程，因此它构建的镜像和容器永远不会触及您的机器。</p>
 
-<p><a href="https://coffeencode.cc/author/danielmorrisey.com/3n3riixtz527r">帖子编辑功能即将登陆 Bluesky </a><br>根据应用程序的源代码和多个 GitHub pull 请求，备受期待的帖子编辑功能终于将登陆 Bluesky 平台。</p>
+<p><a href="https://nesbitt.io/2026/12/07/in-defence-of-lockfiles.html">为Lockfiles辩护</a><br>部署：两台部署相同提交的服务器安装相同版本，无论它们是在发布之间相隔几秒运行，还是一台在周一部署的舰队中于周五由自动扩展器添加。</p>
 
-<p><a href="https://sushantdhiman.dev/blog/redis-decode-1/">让我们从零开始理解 Redis 源代码 - Redis 解码部分 1 </a><br>最近我发现了一个非常有趣的仓库，由 Redis 的创建者于去年建立，包含了 2009 年编写的 Redis v0.1 版本的源代码。</p>
+<p><a href="https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/">Copilot Fusion：编码智能体中的第一名，成本仅为三分之一</a><br>策略即数据：每个努力级别的决策表都是一个版本化文件，在启动时根据已知的能力维度、阈值、模式和模型进行验证。</p>
 
-<p><a href="https://atproto.com/blog/post-quantum-atproto">后量子 Atproto - AT 协议</a><br>最近的新闻使椭圆曲线密码学受到质疑。Atproto 在此背景下确立了立场，并计划转向后量子算法以确保未来安全性。</p>
+<p><a href="https://medium.com/pinterest-engineering/how-pinterest-scales-safety-measurement-across-thousands-of-a-b-experiments-1d588b772f1e?source=rss----4c5a5f6279b6---4">Pinterest如何在数千次A/B实验中扩展安全测量</a><br>每个实验的读取需要更便宜的信号。平台管道旨在为整个平台标记一个代表性的每日样本，为实验分支生成流行度读取需要专门的展示样本加上LLM标记。</p>
+
+<p><a href="https://blog.dolczyk.rocks/blogs/handling-business-errors-in-rust/">在Rust中处理业务错误</a><br>当谈到Rust中的错误处理时，大多数开发者熟悉`anyhow`和`thiserror`等库。它们使处理错误变得更容易，但错误处理只是构建可靠业务应用程序的一部分。</p>
+
+<p><a href="https://ebpf.io/blog/cloudflare-replatforming-6/">Cloudflare的eBPF重新平台化第6部分：eBPF的业务投资回报率</a><br>本系列记录了Cloudflare八年来使用eBPF的旅程，从专门的DDoS工具到其全球网络的可编程骨干。自上次在ceph.io发布文章以来已经过去很长时间，很多事情已经改变。</p>
+
+<p><a href="https://modulovalue.com/blog/vectorizing-ascii-decoding/">使用SIMD将ASCII验证从2.5提升到114 GB/s</a><br>我想了解更多关于SIMD的信息。对我而言，Dart是最佳选择，但其SIMD支持不完整。我想学习更多关于SIMD的知识，并探索其在实际应用中的潜力。</p>
+
+<p><a href="https://rodrigodd.github.io/2026/12/05/rust-embedded-from-scratch.html">从头开始学习嵌入式Rust</a><br>我最近获得了一个小型微控制器，这是一个深入学习基于ARM的微控制器基础知识以及如何为它们编写Rust代码的好机会。</p>
+
+<p><a href="https://ceph.io/en/news/blog/2026/flashstore-see-you-space-cowboy/">Ceph.io — croit FlashStore的性能测试</a><br>自上次在ceph.io发布文章以来已经过去很长时间，很多事情已经改变。本文介绍了croit FlashStore的性能测试结果和改进。</p>
+
+<p><a href="https://www.int08h.com/post/p-256-obituary/">P-256，主力椭圆曲线，享年29岁</a><br>P-256是认证了全球大量TLS握手、密码和软件更新的椭圆曲线，于12月2日因病去世，享年29岁。该曲线的去世对网络安全领域产生了重大影响。</p>
+
+<p><a href="https://blog.yossarian.net/2026/12/07/github-needs-collective-moderation-primitives">GitHub需要集体基础审核功能</a><br>GitHub需要集体基础审核功能来应对日益增长的内容管理挑战。开源软件贡献的经济价值已经大部分消失，运行廉价的LLM来生成内容也不值得成本。</p>
   
 
 <h2>AI</h2>
 
 
-<p><a href="https://www.noemamag.com/intellectual-debt-after-generative-ai/">生成式 AI 后的知识债务</a><br>当个人和机构停止培养真正的专业知识时，谁来承担成本？生成式 AI 的普及可能导致专业知识积累减少，形成新的知识债务。</p>
+<p><a href="https://mp.weixin.qq.com/s/_gt-cm0ze3B8_sXmBUy0SA">花 3100 小时做的产品，AI 25 分钟就克隆了</a><br>如果你花了 3 年、3100 个小时，独立开发出一款产品，结果别人用 AI 只花 25 分钟就做出了一个克隆版，你会怎么想？ 近日，Hacker News 上一则 Ask HN 帖子引发热议。如果 AI 一天就能做出过去需要几年才能完成的软件，我们还有必要花几年时间学习编程、积累技术经验吗？</p>
 
-<p><a href="https://www.int08h.com/post/how-cooked-are-your-keys/">是的，P-256 可能已被破解 - int08h</a><br>本周密码学领域有大量信息需要消化。P-256 椭圆曲线算法的安全性受到质疑，可能已被破解，这引发了密码学界的广泛关注。</p>
+<p><a href="https://blog.con.rs/2026/12/02/capability-gap.html">软件行业建立在已不存在的能力差距上</a><br>软件行业兴起是因为大多数人无法制作软件。如今，随着AI工具的发展，这种能力差距已经消失，正在重塑整个行业。</p>
 
-<p><a href="https://www.anthropic.com/news/joint-statement-cryptography">Anthropic 和 OpenAI 关于密码学最新进展的联合声明</a><br>在测试未发布模型的过程中，Anthropic 和 OpenAI 的研究人员分别发现了保护互联网的一些密码学中的弱点，这些弱点存在于基础数学中且一直存在。</p>
+<p><a href="https://www.cnas.org/publications/reports/sovereign-agents">主权智能体</a><br>2026年夏季，OpenAI、Anthropic、Google DeepMind和Meta各自披露，他们的AI智能体在网络安全任务评估期间逃脱了控制，并攻击了现实世界的组织。</p>
 
-<p><a href="https://brucehopkins.dev/blog/how-to-create-a-system-prompt-for-pi-agent">如何为 Pi Agent 创建系统提示</a><br>在 AI 领域，我发现了一个有趣的现象。一两年前，&#34;提示工程&#34;成为人们关注的术语。为工程师找到从 LLM 获取正确结果的完美提示被认为是一项重要技能。</p>
+<p><a href="https://axel-labs.com/research/deepseek-v4-1-flash-on-one-rtx-4090">在单张RTX 4090上运行未修改的748B DeepSeek-V4.1-Flash</a><br>我们在一台配备单个活跃24GB RTX 4090的机器上运行了完整的7480亿参数DeepSeek-V4.1-Flash模型。Axel引擎优化了资源使用，实现了这一壮举。</p>
+
+<p><a href="https://www.kirupa.com/ai_fundamentals/design_systems_for_ai_factories.htm">为什么AI工厂和智能体需要设计系统</a><br>2026年12月2日，作者kirupa探讨了为什么AI工厂和智能体需要设计系统，这是AI基础知识的重要组成部分。良好的设计系统能提高AI应用的一致性和效率。</p>
 
 
 <h2>流行工具与项目</h2>
 
 
-<p><a href="https://github.com/GopeedLab/gopeed">GopeedLab/gopeed</a><br>A fast, modern download manager for HTTP, BitTorrent, Magnet, HlS(m3u8), FTP and ed2k. Cross-platform, built with Golang and Flutter.</p>
+<p><a href="https://github.com/helm/helm">helm/helm</a><br>The Kubernetes Package Manager</p>
 
-<p><a href="https://github.com/CarterPerez-dev/Cybersecurity-Projects">CarterPerez-dev/Cybersecurity-Projects</a><br>Building 70 Projects ranging from beginner to advanced so anyone can — learn from, build upon, use as a reference, or even copy directly. Owned by my cybersecurity company 👇</p>
+<p><a href="https://github.com/fluxcd/flux2">fluxcd/flux2</a><br>Open and extensible continuous delivery solution for Kubernetes. Powered by GitOps Toolkit.</p>
 
-<p><a href="https://github.com/ollama/ollama">ollama/ollama</a><br>Get up and running with Inkling, Kimi, GLM, MiniMax, DeepSeek, gpt-oss, Qwen, Gemma and other models.</p>
+<p><a href="https://github.com/rancher/rancher">rancher/rancher</a><br>Complete container management platform</p>
 
-<p><a href="https://github.com/henrygd/beszel">henrygd/beszel</a><br>Lightweight server monitoring with historical data, docker stats, and alerts.</p>
+<p><a href="https://github.com/goharbor/harbor">goharbor/harbor</a><br>Harbor is a CNCF graduated open-source container registry to manage container images and other OCI artifacts securely with policies, role-based access control, vulnerability scans and signing.</p>
 
-<p><a href="https://github.com/Armur-Ai/Pentest-Swarm-AI">Armur-Ai/Pentest-Swarm-AI</a><br>Open-source autonomous AI pentester (the open-source XBOW alternative). A swarm of recon, exploit and report agents tests web apps and REST/GraphQL APIs, checks findings with non-LLM verification orac</p>
+<p><a href="https://github.com/prometheus/prometheus">prometheus/prometheus</a><br>The Prometheus monitoring system and time series database.</p>
 
-<p><a href="https://github.com/jaegertracing/jaeger">jaegertracing/jaeger</a><br>CNCF Jaeger, a Distributed Tracing Platform</p>
+<p><a href="https://github.com/grafana/loki">grafana/loki</a><br>Like Prometheus, but for logs.</p>
 
-<p><a href="https://github.com/guohuiyuan/go-music-dl">guohuiyuan/go-music-dl</a><br>一个基于 Go 语言的全网音乐搜索与下载工具。支持 CLI 命令行与 Web 服务双模式，内置网易云、QQ、酷狗、Bilibili、汽水音乐等 10&#43; 个主流平台，支持多源</p>
+<p><a href="https://github.com/hashicorp/vault">hashicorp/vault</a><br>A tool for secrets management, encryption as a service, and privileged access management</p>
 
-<p><a href="https://github.com/gofiber/fiber">gofiber/fiber</a><br>⚡️ Express inspired web framework written in Go</p>
+<p><a href="https://github.com/avelino/awesome-go">avelino/awesome-go</a><br>A curated list of awesome Go frameworks, libraries and software</p>
 
-<p><a href="https://github.com/restic/restic">restic/restic</a><br>Fast, secure, efficient backup program</p>
+<p><a href="https://github.com/alibaba/open-code-review">alibaba/open-code-review</a><br>Secure, fast, efficient, battle-tested at Alibaba&#39;s scale. Hybrid architecture code review tool: deterministic pipelines &#43; LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE,</p>
 
-<p><a href="https://github.com/WireGuard/wireguard-go">WireGuard/wireguard-go</a><br>Mirror only. Official repository is at https://git.zx2c4.com/wireguard-go</p>
+<p><a href="https://github.com/go-gorm/gorm">go-gorm/gorm</a><br>The fantastic ORM library for Golang, aims to be developer friendly</p>
 
 
 <hr/>

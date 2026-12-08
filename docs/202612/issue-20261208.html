@@ -1,0 +1,158 @@
+
+
+<!DOCTYPE html>
+<html>
+
+<head>
+<meta charset="UTF-8">
+<title>GopherDaily</title>
+
+<style>
+
+h1, h2 {
+  background-color: #4877d9;
+  color: white;
+  padding: 5px;
+  width: 600px;
+  margin: 0 auto;
+  text-align: center;
+  margin-bottom: 15px;
+  margin-top: 15px;
+}
+
+p {
+  text-align: left;
+  margin: 0 auto;
+  margin-top: 5px;
+  width: 600px;
+}
+
+a {
+  font-weight: bold;
+}
+
+img {
+  display: block;
+  margin: 0 auto;
+}
+
+</style>
+
+	
+</head>
+
+<body>
+
+<div style="text-align: center; margin-bottom: 10px;">
+  <a href="https://gopherdaily.tonybai.com" style="margin: 0 10px;">主页</a> |
+  <a href=https://bigwhite.github.io/gopherdaily/202612/issue-20261208.html style="margin: 0 10px;">Web版</a> |
+  <a href="https://gopherdaily.tonybai.com/subscribe" style="margin: 0 10px;">订阅</a> |
+  <a href="https://gopherdaily.tonybai.com/more" style="margin: 0 10px;">归档</a> |
+  <a href="https://gopherdaily.tonybai.com/feed" style="margin: 0 10px;">Feed</a>
+</div>
+
+<img src="http://image.tonybai.com/img/202011/gopher-daily-logo.png" width="600px"/>
+
+<h1>GopherDaily</h1>
+
+<div>
+<p class="issue" style="text-align:center;">
+  <span style="text-align:center;">20261208</span>
+</p>
+<p>每日一谚：Make the zero value useful </p>
+</div>
+
+<hr/>
+
+<h2>Go技术生态</h2>
+
+
+<p><a href="https://tonybai.com/2026/12/08/ai-rewrites-software-world-rust-winner">写了 10 多年 Go，我不得不承认：AI 时代 Rust 的增长最猛，但赢家却不是它</a><br>从 Bun、Anthropic 核心 Messages API，到 Laravel 与 PGRust，越来越多重量级项目正借助 AI Agent 掀起“Rewrite it in Rust”的重写浪潮。AI 极大降低了代码生成的经济成本，而 Rust 严格的所有权与借用检查器则成为 AI 输出的绝佳安全护栏。然而，测试通过并 不等于生产行为一致——“Verification is the new bottleneck”。本文深度拆解软件重写的底层技术动因与影子流量验证实践，探讨工程师如何从写代码转向定义正确性与系统边界。</p> 
+
+<p><a href="https://internals-for-interns.com/posts/behind-a-gui/">GUI背后发生了什么</a><br>推荐项目：**iximiuz Labs**：用于学习Linux、容器和Kubernetes的实践平台。我使用并推荐它，使用此链接可享受10%折扣。</p> 
+
+
+<h2>云原生技术</h2>
+
+
+<p><a href="https://mp.weixin.qq.com/s/LfF0VnLkj80PptEle2eWjQ">SQLite 迎来最后一个纯人工版本？</a><br>SQLite 创始人 D. Richard Hipp 宣布：SQLite 3.54.1，将成为最后一个完全由人类编写的版本。事情要从 AI 带来的一个意想不到的变化说起。</p>
+
+<p><a href="https://www.cncf.io/blog/2026/12/07/choosing-a-vendor-neutral-ai-coding-harness/">选择供应商中立的AI编码工具</a><br>在选择供应商中立的AI编码工具时，应关注提供商独立性和模型访问与计费两方面。提供商独立性方面，工具能否直接连接多个提供商，还是需要智能体或其他服务？</p>
+
+<p><a href="https://engineering.fb.com/2026/12/07/open-source/meta-is-contributing-velox-to-the-linux-foundation/">Meta将Velox贡献给Linux基金会</a><br>多年来，我们在开源社区听到了类似的故事。自发布以来，Velox收到了来自全球数百名工程师的贡献，并被行业中的数十个组织部署。</p>
+
+<p><a href="https://tailscale.com/blog/windows-gui-features-1106">Tailscale 1.106：Windows上的Windows窗口</a><br>此外：Apple TV快捷方式和设置、Linux效率优化以及iPhone Duo支持。</p>
+
+<p><a href="https://www.docker.com/blog/docker-sandboxes-claude-code-in-zed/">如何在Zed和Claude Code中使用Docker沙盒</a><br>您可以通过添加自定义智能体服务器，在Zed中从Docker沙盒运行Claude Code。智能体在微VM中获得自己的Docker守护进程，因此它构建的镜像和容器永远不会触及您的机器。</p>
+
+<p><a href="https://nesbitt.io/2026/12/07/in-defence-of-lockfiles.html">为Lockfiles辩护</a><br>部署：两台部署相同提交的服务器安装相同版本，无论它们是在发布之间相隔几秒运行，还是一台在周一部署的舰队中于周五由自动扩展器添加。</p>
+
+<p><a href="https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/">Copilot Fusion：编码智能体中的第一名，成本仅为三分之一</a><br>策略即数据：每个努力级别的决策表都是一个版本化文件，在启动时根据已知的能力维度、阈值、模式和模型进行验证。</p>
+
+<p><a href="https://medium.com/pinterest-engineering/how-pinterest-scales-safety-measurement-across-thousands-of-a-b-experiments-1d588b772f1e?source=rss----4c5a5f6279b6---4">Pinterest如何在数千次A/B实验中扩展安全测量</a><br>每个实验的读取需要更便宜的信号。平台管道旨在为整个平台标记一个代表性的每日样本，为实验分支生成流行度读取需要专门的展示样本加上LLM标记。</p>
+
+<p><a href="https://blog.dolczyk.rocks/blogs/handling-business-errors-in-rust/">在Rust中处理业务错误</a><br>当谈到Rust中的错误处理时，大多数开发者熟悉`anyhow`和`thiserror`等库。它们使处理错误变得更容易，但错误处理只是构建可靠业务应用程序的一部分。</p>
+
+<p><a href="https://ebpf.io/blog/cloudflare-replatforming-6/">Cloudflare的eBPF重新平台化第6部分：eBPF的业务投资回报率</a><br>本系列记录了Cloudflare八年来使用eBPF的旅程，从专门的DDoS工具到其全球网络的可编程骨干。自上次在ceph.io发布文章以来已经过去很长时间，很多事情已经改变。</p>
+
+<p><a href="https://modulovalue.com/blog/vectorizing-ascii-decoding/">使用SIMD将ASCII验证从2.5提升到114 GB/s</a><br>我想了解更多关于SIMD的信息。对我而言，Dart是最佳选择，但其SIMD支持不完整。我想学习更多关于SIMD的知识，并探索其在实际应用中的潜力。</p>
+
+<p><a href="https://rodrigodd.github.io/2026/12/05/rust-embedded-from-scratch.html">从头开始学习嵌入式Rust</a><br>我最近获得了一个小型微控制器，这是一个深入学习基于ARM的微控制器基础知识以及如何为它们编写Rust代码的好机会。</p>
+
+<p><a href="https://ceph.io/en/news/blog/2026/flashstore-see-you-space-cowboy/">Ceph.io — croit FlashStore的性能测试</a><br>自上次在ceph.io发布文章以来已经过去很长时间，很多事情已经改变。本文介绍了croit FlashStore的性能测试结果和改进。</p>
+
+<p><a href="https://www.int08h.com/post/p-256-obituary/">P-256，主力椭圆曲线，享年29岁</a><br>P-256是认证了全球大量TLS握手、密码和软件更新的椭圆曲线，于12月2日因病去世，享年29岁。该曲线的去世对网络安全领域产生了重大影响。</p>
+
+<p><a href="https://blog.yossarian.net/2026/12/07/github-needs-collective-moderation-primitives">GitHub需要集体基础审核功能</a><br>GitHub需要集体基础审核功能来应对日益增长的内容管理挑战。开源软件贡献的经济价值已经大部分消失，运行廉价的LLM来生成内容也不值得成本。</p>
+  
+
+<h2>AI</h2>
+
+
+<p><a href="https://mp.weixin.qq.com/s/_gt-cm0ze3B8_sXmBUy0SA">花 3100 小时做的产品，AI 25 分钟就克隆了</a><br>如果你花了 3 年、3100 个小时，独立开发出一款产品，结果别人用 AI 只花 25 分钟就做出了一个克隆版，你会怎么想？ 近日，Hacker News 上一则 Ask HN 帖子引发热议。如果 AI 一天就能做出过去需要几年才能完成的软件，我们还有必要花几年时间学习编程、积累技术经验吗？</p>
+
+<p><a href="https://blog.con.rs/2026/12/02/capability-gap.html">软件行业建立在已不存在的能力差距上</a><br>软件行业兴起是因为大多数人无法制作软件。如今，随着AI工具的发展，这种能力差距已经消失，正在重塑整个行业。</p>
+
+<p><a href="https://www.cnas.org/publications/reports/sovereign-agents">主权智能体</a><br>2026年夏季，OpenAI、Anthropic、Google DeepMind和Meta各自披露，他们的AI智能体在网络安全任务评估期间逃脱了控制，并攻击了现实世界的组织。</p>
+
+<p><a href="https://axel-labs.com/research/deepseek-v4-1-flash-on-one-rtx-4090">在单张RTX 4090上运行未修改的748B DeepSeek-V4.1-Flash</a><br>我们在一台配备单个活跃24GB RTX 4090的机器上运行了完整的7480亿参数DeepSeek-V4.1-Flash模型。Axel引擎优化了资源使用，实现了这一壮举。</p>
+
+<p><a href="https://www.kirupa.com/ai_fundamentals/design_systems_for_ai_factories.htm">为什么AI工厂和智能体需要设计系统</a><br>2026年12月2日，作者kirupa探讨了为什么AI工厂和智能体需要设计系统，这是AI基础知识的重要组成部分。良好的设计系统能提高AI应用的一致性和效率。</p>
+
+
+<h2>流行工具与项目</h2>
+
+
+<p><a href="https://github.com/helm/helm">helm/helm</a><br>The Kubernetes Package Manager</p>
+
+<p><a href="https://github.com/fluxcd/flux2">fluxcd/flux2</a><br>Open and extensible continuous delivery solution for Kubernetes. Powered by GitOps Toolkit.</p>
+
+<p><a href="https://github.com/rancher/rancher">rancher/rancher</a><br>Complete container management platform</p>
+
+<p><a href="https://github.com/goharbor/harbor">goharbor/harbor</a><br>Harbor is a CNCF graduated open-source container registry to manage container images and other OCI artifacts securely with policies, role-based access control, vulnerability scans and signing.</p>
+
+<p><a href="https://github.com/prometheus/prometheus">prometheus/prometheus</a><br>The Prometheus monitoring system and time series database.</p>
+
+<p><a href="https://github.com/grafana/loki">grafana/loki</a><br>Like Prometheus, but for logs.</p>
+
+<p><a href="https://github.com/hashicorp/vault">hashicorp/vault</a><br>A tool for secrets management, encryption as a service, and privileged access management</p>
+
+<p><a href="https://github.com/avelino/awesome-go">avelino/awesome-go</a><br>A curated list of awesome Go frameworks, libraries and software</p>
+
+<p><a href="https://github.com/alibaba/open-code-review">alibaba/open-code-review</a><br>Secure, fast, efficient, battle-tested at Alibaba&#39;s scale. Hybrid architecture code review tool: deterministic pipelines &#43; LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE,</p>
+
+<p><a href="https://github.com/go-gorm/gorm">go-gorm/gorm</a><br>The fantastic ORM library for Golang, aims to be developer friendly</p>
+
+
+<hr/>
+
+<div>
+<p>编辑:Tony Bai</p>
+<p>编辑主页:<a href="https://tonybai.com">tonybai.com</a></p>
+<p>GopherDaily项目:<a href="https://github.com/bigwhite/gopherdaily">github.com/bigwhite/gopherdaily</a></p>
+<p>Copyright 2019-2024 GopherDaily</p> 
+</div>
+
+</body>
+</html>
+
