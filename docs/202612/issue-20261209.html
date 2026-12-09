@@ -1,0 +1,144 @@
+
+
+<!DOCTYPE html>
+<html>
+
+<head>
+<meta charset="UTF-8">
+<title>GopherDaily</title>
+
+<style>
+
+h1, h2 {
+  background-color: #4877d9;
+  color: white;
+  padding: 5px;
+  width: 600px;
+  margin: 0 auto;
+  text-align: center;
+  margin-bottom: 15px;
+  margin-top: 15px;
+}
+
+p {
+  text-align: left;
+  margin: 0 auto;
+  margin-top: 5px;
+  width: 600px;
+}
+
+a {
+  font-weight: bold;
+}
+
+img {
+  display: block;
+  margin: 0 auto;
+}
+
+</style>
+
+	
+</head>
+
+<body>
+
+<div style="text-align: center; margin-bottom: 10px;">
+  <a href="https://gopherdaily.tonybai.com" style="margin: 0 10px;">主页</a> |
+  <a href=https://bigwhite.github.io/gopherdaily/202612/issue-20261209.html style="margin: 0 10px;">Web版</a> |
+  <a href="https://gopherdaily.tonybai.com/subscribe" style="margin: 0 10px;">订阅</a> |
+  <a href="https://gopherdaily.tonybai.com/more" style="margin: 0 10px;">归档</a> |
+  <a href="https://gopherdaily.tonybai.com/feed" style="margin: 0 10px;">Feed</a>
+</div>
+
+<img src="http://image.tonybai.com/img/202011/gopher-daily-logo.png" width="600px"/>
+
+<h1>GopherDaily</h1>
+
+<div>
+<p class="issue" style="text-align:center;">
+  <span style="text-align:center;">20261209</span>
+</p>
+<p>每日一谚：Avoid using pointers to slices, maps, or channels. </p>
+</div>
+
+<hr/>
+
+<h2>Go技术生态</h2>
+
+
+<p><a href="https://tonybai.com/2026/12/09/go-cgo-vs-purego-performance">Go 调用 C，purego 比 cgo 慢 9.7 倍，却赢在这三个地方</a><br>不用 C 编译器就能调用 C 代码的 purego，在运行时性能上真的能超越传统 cgo 吗？本文在完全相同的硬件与 C 源码基准下展 开全面实测：单次调用下 cgo 耗时仅 33.9ns 且零堆分配，而 purego 注册路径因反射机制耗时达 328ns 并产生堆分配，致使高频调用下峰值 RSS 放大近 1.9 倍。文章深度剖析了两者在 CPU 剖析、批量调用摊薄、交叉编译摩擦及二进制体积上的多维权衡，用实证数据破除纯技术狂热&gt;，给出最务实的工程选型路线。</p> 
+
+<p><a href="https://mp.weixin.qq.com/s/4jHk_Qf1lrCpPgGK-fhlvw">90天、2万PR：AI 用Rust重写了Shopify核心</a><br>Shopify 最近公布了一项相当惊人的工程实践：用 Rust 重写其核心 Storefront Renderer，并且借助 AI Agent 完成了大规模代码迁移。这可不是重写一个小工具，而是替换支撑全球数百万商家在线商店的核心渲染系统。</p> 
+
+<p><a href="https://blog.jetbrains.com/go/2026/12/09/goland-debugger-skill/">GoLand的调试器技能：断点处的AI智能体</a><br>GoLand的调试器提供了一系列工具来控制程序运行和检查暂停状态，包括获取运行配置、启动调试会话、控制会话和运行到指定行等功能。</p> 
+
+
+<h2>云原生技术</h2>
+
+
+<p><a href="https://kubernetes.io/blog/2026/12/08/kueue-karpenter-capacitybuffers/">Kueue现在与Karpenter协同工作：通过CapacityBuffers实现容量感知准入</a><br>Kueue现在会在工作负载的Pods创建后删除其CapacityBuffer。有上限的CapacityBuffers允许自动缩放器将工作负载自身的Pods计入缓冲区，使Kueue能够更长时间地保留缓冲区。</p>
+
+<p><a href="https://www.pingcap.com/blog/tidb-scaile-2026-keynote-tidb-x-ai-agents/">为什么智能体平台需要数百万数据库，以及TiDB X如何服务它们</a><br>智能体平台创建了TiDB Cloud Starter上运行的三百多万个数据库实例中的99%以上，而六个月前的数量仅为数万个。</p>
+
+<p><a href="https://www.docker.com/blog/docker-sandboxes-aider/">如何将Docker沙箱与Aider一起使用</a><br>文章介绍了在Docker沙箱环境中使用Aider的方法，展示了沙箱如何隔离主机文件系统，确保安全的环境隔离。</p>
+
+<p><a href="https://blog.github.com/security/secure-your-repository-in-two-minutes-gh-secure/">使用gh secure在两分钟内保护您的仓库</a><br>GitHub Security Lab的`gh secure`扩展通过两个命令即可完成仓库安全设置：安装扩展并运行gh secure，它会引导您配置分支保护、私有漏洞报告、带推送保护的密钥扫描、Dependabot警报和安全设置。</p>
+
+<p><a href="https://webrtchacks.com/post-quantum-cryptography-webrtc/">WebRTC的后量子加密 | webrtcHacks</a><br>NSA于12月1日通知美国国家安全系统运营商立即转向后量子加密，这对WebRTC的安全架构提出了新的要求和挑战。</p>
+  
+
+<h2>AI</h2>
+
+
+<p><a href="https://mp.weixin.qq.com/s/FFhI6Z6aSrKWkTDk71OVaw">“我燃尽了”：AI 越强，程序员越累</a><br>AI 让写代码变快了，程序员却越来越累了。今天读到HN上的一则 关注度极高的帖子《I&#39;m burned out》。发帖者说，自己既为 AI、Agentic Coding 和前沿模型带来的能力感到兴奋，又经历了职业生涯中最严重的一次 burnout。</p>
+
+<p><a href="https://tonybai.com/2026/12/09/openrouter-state-of-ai-2026-agentic-usage">从 19% 到 79%：OpenRouter 2026 年度报告揭示 AI 的主要用户已不是人类</a><br>OpenRouter 发布的《State of AI 2026》报告披露了一个里程碑式的数据：平台上 Agent 消耗的 Token 比例在一年内从 19% &gt;飙升至 79%，AI 的主要使用者已经悄然从人类转变为自主 Agent。本文深度拆解 3.13 千万亿 Token 背后的行为数据，揭示高频工具调用与重&gt;复上下文如何重塑 Token 经济学，剖析 Prompt Caching（缓存率达 91%）、开源权重崛起如何推动 Token 成本暴跌 84%，并探讨多模型路由与 零数据保留（ZDR）在企业级落地中的新挑战。</p>
+
+<p><a href="https://simonwillison.net/2026/Dec/9/dbshare-town/">dbshare.town通过AT协议和Bluesky发布SQLite数据库</a><br>dbshare.town允许用户通过AT协议和Bluesky社交网络发布和共享SQLite数据库，实现了数据库的分布式访问。</p>
+
+<p><a href="https://simonwillison.net/2026/Dec/8/earshot/">Earshot：在设备上运行的语音转文本</a><br>Earshot是一个在设备上运行的语音转文本工具，Robert Wittams使用Opus 5.5帮助将模型移植到ONNX并量化为4位，将模型大小减少到约290MB。</p>
+
+<p><a href="https://www.artificialintelligencemadesimple.com/p/how-much-energy-and-water-does-one">一个AI提示实际消耗多少能源和水？</a><br>文章分析了从发电厂到GPU内存带宽等因素，解释了为什么公布的能源消耗数据相差100倍，以及1000个token的真实成本和影响碳足迹的关键因素。</p>
+
+<p><a href="https://tldraw.dev/blog/high-trust-networks">为高信任网络构建软件</a><br>tldraw是一个为React设计的无限画布SDK，专为高信任网络环境构建，提供了灵活的协作绘图功能。</p>
+
+<p><a href="https://factory.com/news/frontier-harness">Droid 1.0：构建前沿测试工具 | Factory</a><br>Droid 1.0是一个前沿测试工具，用于构建和测试复杂的AI系统，提供了强大的测试框架和评估能力。</p>
+
+
+<h2>流行工具与项目</h2>
+
+
+<p><a href="https://github.com/rancher/rancher">rancher/rancher</a><br>Complete container management platform</p>
+
+<p><a href="https://github.com/grafana/loki">grafana/loki</a><br>Like Prometheus, but for logs.</p>
+
+<p><a href="https://github.com/alibaba/open-code-review">alibaba/open-code-review</a><br>Secure, fast, efficient, battle-tested at Alibaba&#39;s scale. Hybrid architecture code review tool: deterministic pipelines &#43; LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE,</p>
+
+<p><a href="https://github.com/prometheus/prometheus">prometheus/prometheus</a><br>The Prometheus monitoring system and time series database.</p>
+
+<p><a href="https://github.com/goharbor/harbor">goharbor/harbor</a><br>Harbor is a CNCF graduated open-source container registry to manage container images and other OCI artifacts securely with policies, role-based access control, vulnerability scans and signing.</p>
+
+<p><a href="https://github.com/milvus-io/milvus">milvus-io/milvus</a><br>Milvus is a high-performance, cloud-native vector database built for scalable vector ANN search</p>
+
+<p><a href="https://github.com/maximhq/bifrost">maximhq/bifrost</a><br>Open-source, high-performance AI gateway that works as your LLM gateway, MCP gateway and agent gateway. One OpenAI-compatible API for 10,000&#43; models, with failover, load balancing, semantic caching, v</p>
+
+<p><a href="https://github.com/fluxcd/flux2">fluxcd/flux2</a><br>Open and extensible continuous delivery solution for Kubernetes. Powered by GitOps Toolkit.</p>
+
+<p><a href="https://github.com/livekit/livekit">livekit/livekit</a><br>End-to-end realtime stack for connecting humans and AI</p>
+
+<p><a href="https://github.com/helm/helm">helm/helm</a><br>The Kubernetes Package Manager</p>
+
+
+<hr/>
+
+<div>
+<p>编辑:Tony Bai</p>
+<p>编辑主页:<a href="https://tonybai.com">tonybai.com</a></p>
+<p>GopherDaily项目:<a href="https://github.com/bigwhite/gopherdaily">github.com/bigwhite/gopherdaily</a></p>
+<p>Copyright 2019-2024 GopherDaily</p> 
+</div>
+
+</body>
+</html>
+
