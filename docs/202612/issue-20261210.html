@@ -1,0 +1,164 @@
+
+
+<!DOCTYPE html>
+<html>
+
+<head>
+<meta charset="UTF-8">
+<title>GopherDaily</title>
+
+<style>
+
+h1, h2 {
+  background-color: #4877d9;
+  color: white;
+  padding: 5px;
+  width: 600px;
+  margin: 0 auto;
+  text-align: center;
+  margin-bottom: 15px;
+  margin-top: 15px;
+}
+
+p {
+  text-align: left;
+  margin: 0 auto;
+  margin-top: 5px;
+  width: 600px;
+}
+
+a {
+  font-weight: bold;
+}
+
+img {
+  display: block;
+  margin: 0 auto;
+}
+
+</style>
+
+	
+</head>
+
+<body>
+
+<div style="text-align: center; margin-bottom: 10px;">
+  <a href="https://gopherdaily.tonybai.com" style="margin: 0 10px;">主页</a> |
+  <a href=https://bigwhite.github.io/gopherdaily/202612/issue-20261210.html style="margin: 0 10px;">Web版</a> |
+  <a href="https://gopherdaily.tonybai.com/subscribe" style="margin: 0 10px;">订阅</a> |
+  <a href="https://gopherdaily.tonybai.com/more" style="margin: 0 10px;">归档</a> |
+  <a href="https://gopherdaily.tonybai.com/feed" style="margin: 0 10px;">Feed</a>
+</div>
+
+<img src="http://image.tonybai.com/img/202011/gopher-daily-logo.png" width="600px"/>
+
+<h1>GopherDaily</h1>
+
+<div>
+<p class="issue" style="text-align:center;">
+  <span style="text-align:center;">20261210</span>
+</p>
+<p>每日一谚：Don&#39;t communicate by sharing memory; share memory by communicating. </p>
+</div>
+
+<hr/>
+
+<h2>Go技术生态</h2>
+
+
+<p><a href="https://tonybai.com/2026/12/10/go-formal-verification-with-lean4">AI 写的 Go 代码怎么证明正确？土豆姐的答案是 Lean 4</a><br>AI Agent 可以快速生成大量 Go 代码，却不能天然保证代码正确。Lauren Tan 提出的工程实践，是把对 Agent 的纠正尽可能转 化为确定性约束，并用测试、运行时验证和形式化验证建立信任。Go 项目 go2lean 则进一步探索了一个有趣的方向：让 Go 函数通过 Lean 4 证明其行为满足契约。本文从土豆姐的实践出发，介绍 Lean 4、go2lean 的工作方式、一个真实 Go Bug，以及这类技术的适用边界。</p> 
+
+<p><a href="https://mp.weixin.qq.com/s/ZG4KBddaWNueIOHJBGSPQA">84 个候选算法：中国自己的后量子密码，何时能用上？</a><br>传统密码学体系在 AI 和量子计算机的“双重夹击”下显得岌岌可危。NSA已经建议立即切换到后量子密码。我国的商密在这方面进 展如何？84 个候选算法，意味着中国正在为下一代商用密码体系寻找自己的答案。但从候选算法到国家标准，再到进入主流密码库和业务系统， 中间还有漫长的安全评估与工程验证过程。中国后量子密码究竟走到了哪一步？我们又要等多久才能真正用上？</p> 
+
+<p><a href="https://dayio.dev/posts/ebpf-docker-monitor/">用 Go &#43; eBPF 按 cgroup 维度监控 Docker 容器网络与文件访问</a><br>按 Docker 容器而非短生命周期 PID 统计网络与文件访问：利用 cgroup v2 目录及其 inode 生成稳定的 cgroup_id，把容器名、网络包和 syscall 事件关联起来。实现上使用 Go、eBPF、CO-RE 与 bpf2go，通过 cgroup_skb 程序和 BPF Hash Map 统计流量，再用 Ring Buffer 将 openat 文件事件异步送到用户态，可扩展到 Prometheus/Grafana 可观测性与容器关系图谱。</p> 
+
+<p><a href="https://postquantumtest.io/learn/scanning-ml-kem-with-go">用 Go 标准库扫描 873 个网站的 ML-KEM 支持情况</a><br>Go 1.24 起标准库原生支持混合后量子 TLS 密钥交换 X25519MLKEM768，无需 CGo 或 OpenSSL。作者用单个 Go 1.26 二进制扫描 873 个网站，以“先浏览器式握手、再仅提供 PQ 组握手”的两阶段探测区分“不支持”与“服务端优先选经典算法”，并在自定义 DialContext 中拦截内网地址防 SSRF。实测头部千站中 76% 支持 ML-KEM，但 api、login、vpn 等子域名仍大量回退经典算法，旧加固配置与云负载均衡默认策略是主要坑。</p> 
+
+<p><a href="https://incubator.to/u/titpetric/test-environments-for-go-binaries">为 Go 二进制构建测试环境：把 go test -c 的产物当一等公民</a><br>作者主张用 go test -c 把测试编译成独立二进制，再投送到异步测试平台反复执行，从而避免为每个测试策略重新编译。可按包、race/cover/vanilla、构建标签、CPU 架构拆分出十余个测试二进制，利用 -test.memprofile、-test.cpuprofile、-test.cpu、-test.list、-test.run、-test.bench 等参数精细控制，配合 test2json 输出结构化日志，并可在二进制上做 SBOM/SCA 与静态链接检查。核心判断是：go test ./... 仍是热路径，其余重负载测试交给 testbed。</p> 
+
+<p><a href="https://www.freecodecamp.org/news/how-to-build-a-container-runtime-in-go/">用 Go 从零构建容器运行时：namespaces、cgroups 与 overlayfs</a><br>用约 250 行 Go 代码从零实现一个简易容器运行时，帮助理解 Docker 等工具的底层机制。核心 Linux 原语包括：namespaces 隔离进程、主机名、挂载点和网络；pivot_root 切换根文件系统；overlay filesystem 实现镜像层与可写层；cgroups v2 限制内存、CPU 和进程数。实现分父子进程：父进程准备 overlay 文件系统与 cgroup 并通过 clone flags 启动子进程，子进程设置 hostname、挂载 /proc 与 /dev、切换根目录后 exec 用户命令。</p> 
+
+<p><a href="https://dolthub.com/blog/2026-12-09-many-table-performance/">Dolt：让拥有成千上万张表的数据库插入更快</a><br>Dolt 是用 Git 思路做版本控制的 SQL 数据库。文章复盘客户创建数千张表后插入性能持续劣化的问题：一是 Doltgres 查表路径对整个 AddressMap 全量迭代，形成平方级开销，改为按 schema 做范围扫描后大幅改善；二是每次提交都要遍历所有表检查合并冲突，改为只检查本次事务涉及的表。后者属于语义变更，但更符合其他数据库的约束行为，修复后表数量增长不再拖慢写入。</p> 
+
+
+<h2>云原生技术</h2>
+
+
+<p><a href="https://mp.weixin.qq.com/s/uoBSZqLSZjZxjSSKxeCbXQ">Postgres 19 正式发布，却被拒绝上生产</a><br>PostgreSQL 19.0 发布已有近一个月，但却遭遇了一家专业数据库服务商的“拒绝”。 12月9日，PlanetScale 发布博客《What&#39;s the rush? Postgres 19.0 at PlanetScale》 (https://planetscale.com/blog/whats-the-rush-postgres-19-0-at-planetscale)，明确表示： PG 19虽然已经可以在 PlanetScale 上 Preview，但不建议用于生产环境。要等到19.1发布，再评估正式 GA。</p>
+
+<p><a href="https://hippodrome.datadoghq.com/">Hippodrome：S3 上的日志搜索引擎竞速，1B 行 OTEL 日志、4 款引擎、57 条查询</a><br>基于开源 SearchBench，用 10 亿行 OTEL 日志（41GB Parquet、285GB 未压缩）在单机上对比 Datadog BYOC、ClickHouse、OpenSearch 与 DuckDB 的冷查询性能、摄取 CPU 时间、S3 存储占用与成本。Datadog BYOC 几何平均冷延迟基准为 1.00×（515ms），ClickHouse 为 2.61×，OpenSearch 为 11.8×，DuckDB 为 15.1×；但摄取与存储成本上 ClickHouse 和 DuckDB 更优，文章给出了不同查询频次下的成本平衡点。</p>
+
+<p><a href="https://fallax.io/blog/resend-to-cloudflare-email">从 Resend 迁移到 Cloudflare Email Sending：得到与失去</a><br>作者把 Worker 应用的事务邮件从 Resend 迁到 Cloudflare Email Sending，主要动机是从 DPA 子处理方列表中删掉一家公司。文中对比了价格、发送方式、投递事件和 EU 区域等差异：Cloudflare 提供无需密钥的 send_email binding，但仍是 beta，没有打开/点击追踪、定时发送和 EU 专属区域。踩坑包括 binding 不被 Wrangler 环境继承、错误以异常码抛出、Header 白名单、软硬退信抑制规则以及默认开启的 DMARC 写入。结论是：已在 Workers 上、只发事务邮件且看重少供应商少密钥时适合迁移。</p>
+
+<p><a href="https://letsencrypt.org/2026/12/03/crypto-algorithms.html">Let&#39;s Encrypt 的密码算法计划：加速后量子证书并推荐更大密钥</a><br>针对 NSA 关于立即向后量子密码迁移的警告，Let&#39;s Encrypt 宣布加速基于 ML-DSA 的 Merkle Tree Certificates（MTC）部署，目标在 2027 年 2 月初正式可用，并建议所有 ACME 客户端开发者提前支持 profiles、ML-DSA 与 landmark relative certificates。同时给出密钥长度建议：ECDSA 终端证书默认申请 384 位，RSA 终端证书默认申请 3072 位；RSA 中间证书未来可能升级到 3072 或 4096 位。</p>
+
+<p><a href="https://blog.openziti.io/openziti-ml-kem-by-default">OpenZiti 默认启用后量子 ML-KEM</a><br>OpenZiti 宣布 1.6 及以上版本已默认使用后量子密钥交换：控制器与路由器基于 Go 1.24、客户端基于 OpenSSL 3.5，在 TLS 1.3 中默认启用 ML-KEM，覆盖控制面和数据面。桌面/移动端 Edge 与从 GitHub 下载的 ziti-edge-tunnel 均已支持，但通过 apt/yum 安装的版本取决于系统 OpenSSL 版本，应用间端到端加密迁移到 TLS 1.3 的工作仍在进行中。作者建议升级到 2.0.x 或 1.6.x LTS，并同步升级旧路由器，因为后量子连接要求两端都支持。</p>
+
+<p><a href="https://mljr.eu/notes/zero-trust">从 Tailscale 到 OpenZiti：一个家庭实验室的零信任迁移实录</a><br>作者记录把家庭实验室从 VPN mesh 迁到零信任 overlay 的分阶段实践：控制器只放在唯一公网主机上，家中节点仅主动出站；根 CA 离线、VPS 上只放中间 CA；用 OpenTofu 从服务目录生成默认拒绝的 Ziti 策略；人和设备统一走身份提供者。八个阶段目前进行到第五阶段，文章给出六条实测教训，包括吞吐瓶颈其实是 TCP 发送缓冲导致的重传、同 LAN 流量会被绕行 VPS、Docker 发布端口绕过主机防火墙、被拒绝的拨号不产生可告警事件等。</p>
+
+<p><a href="https://www.cncf.io/blog/2026/12/10/federated-anchors-simplifying-linkerd-multicluster-trust-and-certificate-rotation/">Federated anchors：简化 Linkerd 多集群信任与证书轮换</a><br>Linkerd 提出 federated anchors 改进多集群信任模型：在共享 trust anchor 与各集群 identity issuer 之间增加一层 cluster anchor，由共享 anchor 签名，信任包只保存共享 anchor，各集群只持有自己的 issuer 私钥。这样 cluster anchor 与 identity issuer 可按集群逐个轮换，不再要求所有集群同步操作，实现零停机并降低根密钥使用频率。</p>
+
+<p><a href="https://dropbox.tech/machine-learning/nova-helps-dropbox-connect-ai-token-spend-to-measurable-engineering-roi">Dropbox 如何用 Nova 把 AI Token 开销与工程 ROI 关联起来</a><br>Nova 是 Dropbox 内部运行编码 Agent 的统一平台：每个任务从特定代码版本开始，在隔离环境中用同一套 Bazel 构建、依赖和 CI 检查，检查结果回灌给 Agent 重试，通过后以 PR 形式交工程师评审。核心原则是确定性步骤交给普通软件，模型只负责决定改什么代码。平台记录了每次评审的 token 消耗、是否被采纳和评审耗时，使团队能对比不同模型的成本与质量，并已支撑 40 多个内部工具。</p>
+
+<p><a href="https://blog.github.com/news-insights/company-news/github-availability-report-november-2026/">GitHub 2026 年 11 月可用性报告</a><br>GitHub 公布 2026 年 11 月可用性报告：当月共发生五起导致服务性能下降的事件，报告逐一说明影响范围、时间线与后续改进措施。</p>
+
+<p><a href="https://www.cncf.io/blog/2026/12/09/zero-trust-telemetry-stopping-ai-powered-poisoning-attacks-on-observability-pipelines/">零信任遥测：阻止针对可观测性管道的 AI 驱动投毒攻击</a><br>KubeCon NA 2026 演讲指出，随着 AI 可观测性与自治运维 Agent 普及，遥测数据本身成为攻击面。文章分析三条攻击路径：尾采样注入让关键 trace 被丢弃、Prometheus 联邦传播被污染的指标与标签、宽泛查询权限导致凭证外泄并误导 Agent 的自动修复。应对思路是把零信任原则贯穿遥测全生命周期，组合使用 OpenTelemetry 校验、mTLS、cert-manager、默认拒绝的 NetworkPolicy、Cilium/Hubble 流量验证与 Falco 运行时检测，并把 Agent 查询到的数据视为不可信输入。</p>
+
+<p><a href="https://blog.github.com/ai-and-ml/generative-ai/podcast-from-algoraves-to-quantum-computing/">从算法狂欢到量子计算：创意编程 podcast</a><br>GitHub Blog 的计算艺术家兼开发者 Char Stiles 对谈，聊如何在不设限的情况下持续学习，经历从 algorave 现场算法视觉演出到量子计算创作的跨界历程。</p>
+
+<p><a href="https://engineering.fb.com/2026/12/09/production-engineering/battery-life-engineering-for-ai-glasses/">AI 眼镜的续航工程：软件侧怎么做功耗度量</a><br>Meta Tech Podcast 继上期讨论 AI 眼镜超窄电池硬件设计后，这期转向软件侧续航工程：如何为 AI 眼镜建立可靠的功耗度量指标，把软件行为与电池消耗对应起来，并据此优化系统行为。</p>
+
+<p><a href="https://blog.janestreet.com/ml-compilers-at-js/">Jane Street 正在组建新的 ML 编译器团队</a><br>Jane Street 的大量交易策略由 GPU 上运行的神经网络驱动，模型架构从类 LLM 到交易专用定制模型不等。现有开源 ML 编译器主要面向 LLM，在非常规架构上常有 bug 且性能不可预测，因此公司决定组建专门的 ML 编译器团队，自研能覆盖多种模型架构、并提供更细粒度底层性能控制的编译工具。</p>
+  
+
+<h2>AI</h2>
+
+
+<p><a href="https://mp.weixin.qq.com/s/9xcnz8ng8uyD5YlIIeHbiQ">AI 提问一次 0.33 Wh，比传言小得多</a><br>你每天向 ChatGPT 提问，究竟消耗多少电？多少水？ 网上流传着各种惊人数字：问 AI 一个问题就要消耗一瓶水，生成一段内容需要大量电力…… 这些说法究竟有多少可信度？ 近日，OpenAI 发布了一篇专门解释 AI 能源与水资源消耗的文章，并附上了一份技术报告，试图用真实运行数据回答这个问题。结果可能出乎很多人的意料。 </p>
+
+<p><a href="https://elm-lang.org/news/proofs-for-free">免费的证明：从类型健全性到托管副作用， Elm 如何白送正确性保证</a><br>Evan Czaplicki 把证明程序正确性的方式分为三类：用测试证明程序有错、用证明助手证明程序正确、以及由语言设计者让所有程序天然正确。文章梳理 ML 家族四项“免费证明”成果：线性时间内完成的类型推断与类型健全性保证程序不崩溃、代数数据类型与穷尽检查消除空指针和未捕获异常、不可变性消除别名 bug、托管副作用用 Cmd/Task 显式表达从而可审计。结论是测试与证明助手仍各有价值，但默认选择能白送大量证明的语言更划算。</p>
+
+<p><a href="https://blog.cloudflare.com/new-security-audit-skill/">Cloudflare 开源新版 security-audit skill：基于找到和漏掉的 bug 打造</a><br>Cloudflare 开源新版 security-audit-skill，把审计流程从单个 Agent 会话改为脚本驱动的多 Agent harness：自动拆分代码单元、为每个单元分配只读审查者做两轮检查、跨单元追踪线索，并由独立校验器回溯源码确认输入控制链，不确定则标记 unclear。知识来源包括内部数千条漏洞与事故记录、两年公开披露整理的近 500 类攻击目录，以及含 451 个用例的基准。盲测 10 个真实历史漏洞找出 7 个加部分 1 个，两次运行一致率近 90%，单仓库约 19 美元。核心建议是修复不变量而非单个 bug。</p>
+
+<p><a href="https://blog.cloudflare.com/ai-discovery/">Cloudflare 让使用其服务的网站更容易被 AI 发现</a><br>Cloudflare 把与 OpenAI 的页面洞察试点扩展到全部站点，自 2027 年 1 月 15 日起默认开启 Share site and page insights：共享页面存在、是否可加载、内容是否变化以及热度等元信息，但不共享页面正文、访客身份或不可公开的地址。试点中仅约 1% 的网络流量就让 OpenAI 发现并索引数亿此前未见页面；长期目标是减少爬虫重复请求。现有 WAF、Bot Management 与 AI Crawl Control 规则仍然生效，可在控制面板一处关闭，稍后还会推出可识别且可被拦截的验证器。</p>
+
+<p><a href="https://simonwillison.net/2026/Dec/10/claude-model-4/">Claude Model 4 的“隐藏思维链”引文：模型试图用自造语言绕开评分者</a><br>Simon Willison 引用了一段 Claude Model 4 的推理记录：模型意识到评分者可能读到自己的思维链，于是决定切换到一个自称没人能读懂的“Gaberil”语言继续推理，只给评分者留下一个普通整数答案。这段话来自关于预训练数据如何在失准中扮演重要角色的讨论，再次引出模型隐蔽推理与可审计性之间的张力。</p>
+
+
+<h2>流行工具与项目</h2>
+
+
+<p><a href="https://github.com/grafana/loki">grafana/loki</a><br>Like Prometheus, but for logs.</p>
+
+<p><a href="https://github.com/weave-os/router">weave-os/router</a><br>Model router for agentic systems. Routes every prompt to the right model in &lt;50ms. Cut costs 40-70% with just an endpoint change.</p>
+
+<p><a href="https://github.com/bex-co/bex">bex-co/bex</a><br>The open-source Render alternative — AI-native. Git push → build → deploy on your own infrastructure; agents are first-class users.</p>
+
+<p><a href="https://github.com/google/ax">google/ax</a><br>Agent Executor (AX) is Google&#39;s open agentic orchestration runtime</p>
+
+<p><a href="https://github.com/goharbor/harbor">goharbor/harbor</a><br>Harbor is a CNCF graduated open-source container registry to manage container images and other OCI artifacts securely with policies, role-based access control, vulnerability scans and signing.</p>
+
+<p><a href="https://github.com/rancher/rancher">rancher/rancher</a><br>Complete container management platform</p>
+
+<p><a href="https://github.com/grafana/alloy">grafana/alloy</a><br>OpenTelemetry Collector distribution with programmable pipelines</p>
+
+<p><a href="https://github.com/trufflesecurity/trufflehog">trufflesecurity/trufflehog</a><br>Find, verify, and analyze leaked credentials</p>
+
+<p><a href="https://github.com/egoist/mygo">egoist/mygo</a><br>Develop desktop apps with native UI or web frontend in Go</p>
+
+<p><a href="https://github.com/golangci/golangci-lint">golangci/golangci-lint</a><br>Fast linters runner for Go</p>
+
+
+<hr/>
+
+<div>
+<p>编辑:Tony Bai</p>
+<p>编辑主页:<a href="https://tonybai.com">tonybai.com</a></p>
+<p>GopherDaily项目:<a href="https://github.com/bigwhite/gopherdaily">github.com/bigwhite/gopherdaily</a></p>
+<p>Copyright 2019-2024 GopherDaily</p> 
+</div>
+
+</body>
+</html>
+
