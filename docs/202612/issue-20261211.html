@@ -1,0 +1,144 @@
+
+
+<!DOCTYPE html>
+<html>
+
+<head>
+<meta charset="UTF-8">
+<title>GopherDaily</title>
+
+<style>
+
+h1, h2 {
+  background-color: #4877d9;
+  color: white;
+  padding: 5px;
+  width: 600px;
+  margin: 0 auto;
+  text-align: center;
+  margin-bottom: 15px;
+  margin-top: 15px;
+}
+
+p {
+  text-align: left;
+  margin: 0 auto;
+  margin-top: 5px;
+  width: 600px;
+}
+
+a {
+  font-weight: bold;
+}
+
+img {
+  display: block;
+  margin: 0 auto;
+}
+
+</style>
+
+	
+</head>
+
+<body>
+
+<div style="text-align: center; margin-bottom: 10px;">
+  <a href="https://gopherdaily.tonybai.com" style="margin: 0 10px;">主页</a> |
+  <a href=https://bigwhite.github.io/gopherdaily/202612/issue-20261211.html style="margin: 0 10px;">Web版</a> |
+  <a href="https://gopherdaily.tonybai.com/subscribe" style="margin: 0 10px;">订阅</a> |
+  <a href="https://gopherdaily.tonybai.com/more" style="margin: 0 10px;">归档</a> |
+  <a href="https://gopherdaily.tonybai.com/feed" style="margin: 0 10px;">Feed</a>
+</div>
+
+<img src="http://image.tonybai.com/img/202011/gopher-daily-logo.png" width="600px"/>
+
+<h1>GopherDaily</h1>
+
+<div>
+<p class="issue" style="text-align:center;">
+  <span style="text-align:center;">20261211</span>
+</p>
+<p>每日一谚：Errors are values. </p>
+</div>
+
+<hr/>
+
+<h2>Go技术生态</h2>
+
+
+<p><a href="https://tonybai.com/2026/12/11/mygo-go-gui-framework-internals">514 倍！MyGo 1.0 用 Signals 重写 Go 的 GUI 引擎</a><br>一个现代桌面 GUI 框架背后究竟隐藏着多复杂的图形与状态体系？随着 MyGo 1.0 Beta 的发布，这款 Go 桌面框架彻底重构了&gt;底层 UI 引擎：告别传统的逐帧重建，引入类似 SolidJS 2 的 Signals 细粒度响应式模型，在静止场景下实现了最高 514 倍的性能跃升。本文 从像素绘制、GPU 渲染到底层事件循环深入拆解，全面剖析 MyGo 如何通过 purego 避免 cgo 束缚调用 Metal/Vulkan 原生后端，并无缝支撑 Native UI 与 WebView 双模式开发。</p> 
+
+<p><a href="https://tonybai.com/2026/12/11/go-proposal-3117-map-element-field-assignment">map 里改个字段，Go 争了 14 年</a><br>在 Go 中直接修改 map 内部结构体的字段一直会被编译器拒绝，必须通过“取出-修改-写回”的繁琐方式变通。这一看似别扭的限 制背后，深植着哈希表动态扩容与元素不可寻址的设计取舍。2012 年由 Go 语言之父 Robert Griesemer 提交的 Issue #3117 提案，在沉寂争&gt;论了 14 年后，于 2026 年底重回正式评审的 Active 列表。本文深度拆解该提案背后的求值顺序、panic 边界陷阱以及全新的 settable operand 概念，探寻 Go 语言在微小语法与体系一致性之间的权衡之道。</p> 
+
+<p><a href="https://seclists.org/oss-sec/2026/q4/1032">Go 1.27.5 与 1.26.12 发布：修复 6 个安全漏洞，含 HTTPS 代理请求泄露</a><br>Go 团队发布 1.27.5 与 1.26.12 两个维护版本，包含 6 个安全修复：net/http 中 HTTPS 代理连接被错误归入目标主机连接池，可能导致经代理发送的 HTTPS 请求内容被代理看到（CVE-2026-97053）；IDNA 处理超长无效主机名导致 CPU 耗尽（CVE-2026-97044）；encoding/json 旧错误语义下恶意输入可构造大量错误值耗尽内存（CVE-2026-97050）；mime/multipart 短字段名钉住超长 Content-Disposition 头（CVE-2026-97049）；媒体类型解析中大量 RFC 2231 连续参数造成过度分配（CVE-2026-97048）；ReverseProxy 转发大量 trailer 时 CPU 消耗过高（CVE-2026-97047）。建议尽快升级。</p> 
+
+
+<h2>云原生技术</h2>
+
+
+<p><a href="https://ceph.io/en/news/blog/2026/seastore-vs-bluestore-random-io/">Ceph SeaStore 与 BlueStore 随机 IO 实测：读 IOPS 领先 83.9%，p99.9 尾延迟低 40.9 倍</a><br>Ceph 团队用同一构建的 BlueStore 与 Crimson SeaStore 跑相同的 4KiB 随机 IO 负载（两节点、4 个 OSD）：随机读在 QD 32 时 SeaStore 达 449,558 IOPS，比 BlueStore 的约 245k 高 83.9%，p99.9 尾延迟低 40.9 倍（12.8ms 对 522ms）；随机写吞吐两者相当（84–88k IOPS），SeaStore 在高并发下中位延迟约快 2.5 倍，但在中等队列深度 p99 更差。SeaStore 在 96.7% reactor 利用率下达到每繁忙核 19,378 IOPS，说明读性能受核数而非设计天花板限制。作者坦承这是单次运行、集群规模小且预热不足。</p>
+
+<p><a href="https://home.expurple.me/posts/the-more-dependencies-the-better/">依赖越多越好：真正该算的是代码总量和信任的维护者数量</a><br>作者反驳「依赖越多越糟」的常见说法：真正的问题是代码总量，而不是包数量或依赖树深度。Rust 生态大量使用可选依赖与 feature flags，把库拆成小包反而让它们能被按需裁剪、避免拉取无用代码；1000 个小 crate 的代码量可能比其他生态的一个单体库还少。文章提出两个判断口径的调整：把「臃肿」讨论转向总代码行数，把「供应链」讨论转向真正信任的维护者数量；并强调 crate 是代码单元而非治理单元，多 crate 不必意味着多仓库。</p>
+
+<p><a href="https://pdiffley.dev/blog/rust_tokio_vs_std_mutex">Tokio Mutex 与 std Mutex：选型关键不是性能，而是能否跨 await</a><br>文章比较 tokio::sync::Mutex 与 std::sync::Mutex：前者是异步锁，lock() 返回 future，等待时把线程交还 Tokio；后者是同步锁，lock() 直接阻塞线程。基准测试中锁定 10,000 次 std Mutex 平均 3ns、Tokio Mutex 平均 18ns，约慢 6 倍，但绝对差异对普通 Web 服务几乎无影响。作者认为选型关键不是性能而是安全性：std Mutex 不能跨 .await 持有，默认更合适，可避免无意中把慢网络请求串行化；只有确实需要跨 await 控制并发（如请求合并）时才用 Tokio Mutex。</p>
+
+<p><a href="https://japgolly.github.io/blog/posts/2026/testing-webapps/">用 DOM zipper 测试 Web 应用：Test State 对比 Selenium、Playwright 与 Cypress</a><br>作者延续上一篇关于有状态集成测试的讨论，介绍如何用 Scala Test State 的 DOM zipper 测试 Web 应用，而不是直接用 Selenium、Playwright 或 Cypress。DOM zipper 是聚焦页面某个元素的不可变数据结构，链式选择会严格校验匹配数量，不符合预期时默认抛异常并重试整个观察，让失效的选择器尽早暴露。文章比较了 Selenium 与 Playwright 的性能和并行能力，介绍测试 DSL、不变量、截图与 trace，并分析 Playwright/Cypress 做对了什么以及测试状态与普通测试的本质差异。</p>
+
+<p><a href="https://writethatblog.substack.com/p/why-write-engineering-blog-posts">为什么要写工程博客</a><br>文章讨论工程师为什么要写技术博客：写作把知识整理成可检验的文字，能加深理解、记录解决方案并沉淀为可复用的参考；持续公开输出还能展示专业能力、吸引机会，并建立一个自己可控的长期空间。作者认为很多人之所以坚持写下去，是因为享受教学、分享观点以及与读者建立连接。</p>
+
+<p><a href="https://seangoedecke.com/software-factories-should-have-a-low-output-volume/">软件工厂应该低产出：一天一个小而好的 PR 胜过海量代码</a><br>作者质疑「软件工厂应当海量产出代码」的共识：高影响特性往往只需约两千行代码，多数 bug 修复更少甚至靠删除代码完成；好产品胜在功能精简与打磨，而不是数量。他主张软件工厂在内部大量尝试、迭代，最终只产出一个小而精的 PR，属于「用 AI 更慢地写出更好的代码」一派。大型重写和部分绿地项目是例外，但对成熟项目而言，找到「正确的软件」比「更多软件」更有价值，把目标定在产出量上是灾难性错误。</p>
+
+<p><a href="https://engineering.fb.com/2026/12/10/security/oblivious-http-ohttp-raising-the-bar-for-privacy-at-meta/">Meta 用 Oblivious HTTP 提升 WhatsApp 与 Messenger 的隐私</a><br>Meta 在 WhatsApp 与 Messenger 的部分功能中使用 Oblivious HTTP（OHTTP），把用户身份与请求内容分离，使包括 Meta 和第三方在内的任何一方都难以同时看到「是谁」和「请求了什么」，从而为产品增加一层隐私保护。</p>
+
+<p><a href="https://www.cncf.io/blog/2026/12/11/how-to-trace-multi-stage-ai-agent-workflows-with-opentelemetry/">用 OpenTelemetry 追踪多阶段 AI Agent 工作流</a><br>Atlassian 的教程用 OpenTelemetry、Collector 与 Jaeger 追踪 plan–execute–review 多阶段 Agent 工作流。每次重试都新建 span，用 agentic.stage.attempt 区分同名的 execute 阶段，review 驳回记录为 bounce 事件；trace 分为工作流、阶段尝试、工具调用三层，便于定位重复工作与耗时。文章强调不要把 prompt、生成代码、路径和异常信息写进 span 属性，并把导出失败单独接入监控，附带可运行的开源示例。</p>
+
+<p><a href="https://www.cncf.io/blog/2026/12/10/more-than-fake-nodes-who-uses-kwok-and-how/">不止是假节点：KWOK 的使用者与典型用法</a><br>KWOK（Kubernetes WithOut Kubelet）是 Kubernetes SIG 项目，可在不运行 kubelet 的情况下模拟节点和 Pod，用于大规模、低成本测试。Adobe、Apple、NVIDIA、Microsoft、AWS、Red Hat、DaoCloud、腾讯、IBM 等公司都在使用。典型用法包括模拟数千节点验证调度器、自动扩缩容和准入策略，复现生产快照做 CI 回归测试，模拟 GPU、故障注入、指标与 HPA/VPA，以及降低控制面和 UI 负载测试成本。</p>
+  
+
+<h2>AI</h2>
+
+
+<p><a href="https://shiftmag.dev/chad-fowlers-plan-for-software-no-code-review-13694/">Chad Fowler 的软件计划：没有代码评审，代码像服务器一样用完即弃</a><br>Chad Fowler 在 AI DevCon 提出「再生式软件」：系统持续再生组件但保持身份不变，类比他在 Wunderlist 处理 Heartbleed 时直接丢弃 85 台服务器而非打补丁。他主张代码也应可丢弃——不写代码评审、不由人写 prompt，CI 通过就发布；承载系统的是意图、架构、评估和溯源四样东西。他当年要求每个服务代码控制在一页 A4 内，任何人都能用熟悉语言重写。开源实验 Phoenix 可把自然语言规格转成代码并追踪每行规格对应的实现。他强调边界清晰的组件是前提，Agent 是工具而非队友，并直言「系统是资产，代码是负债」。</p>
+
+<p><a href="https://wasp.sh/blog/2026/12/03/should-you-read-ai-code">理解代码比以往更重要：你是在选择「够用」还是「卓越」</a><br>Wasp 联合创始人 Matija Sosic 认为，是否阅读 AI 生成的代码是个选择而非对错：原型和「够用」的产品完全可以不深究，但想做卓越产品就不能放下画笔。他观察到「懂得越多，需要读的越少」——早期应大量阅读和思考，成熟代码库中新特性多是既有模式变体，才可放心跳过；而全新代码库的决策会长期留存，值得先打牢基础。他还提出「想少读代码就少写代码」：善用抽象（语言、框架、库）把认证、路由等通用部分收拢，让真正独特的业务逻辑才值得细看。</p>
+
+<p><a href="https://hubspot.engineering/blog/giving-agents-a-real-computer/">给 Agent 一台真正的计算机：HubSpot 的开发容器实践</a><br>HubSpot 为编码 Agent 提供云开发容器，运行在 Cloud Hypervisor 虚拟机中，闲置时把磁盘与内存状态存入 S3、需要时几秒内唤醒，解决本地优先开发无法支撑 Agent 规模的问题。Agent harness 留在虚拟机之外，只把工具调用送进沙箱，因此对话与容器可以多对多，Agent 可并行试多个修复或切换模型。网络出向全部经 Stargate 透明代理默认拒绝，真实凭证由代理在出口注入，容器内只有占位符；从 Kubernetes pod 迁到自管虚拟机，是为了同时获得快速廉价休眠和 VM 级隔离。</p>
+
+
+<h2>流行工具与项目</h2>
+
+
+<p><a href="https://github.com/weave-os/router">weave-os/router</a><br>Model router for agentic systems. Routes every prompt to the right model in &lt;50ms. Cut costs 40-70% with just an endpoint change.</p>
+
+<p><a href="https://github.com/sundowndev/phoneinfoga">sundowndev/phoneinfoga</a><br>Information gathering framework for phone numbers</p>
+
+<p><a href="https://github.com/yetone/magpie">yetone/magpie</a><br>Pool every plan you pay for — Claude, ChatGPT, Copilot, GLM Coding Plan, Kimi Code and more — and use them in any agent: Claude Code, Codex, Claude Desktop… When one runs out, the next takes over.</p>
+
+<p><a href="https://github.com/HelixDB/helix-foundry">HelixDB/helix-foundry</a><br>Connect your company&#39;s data, let an agent draft an ontology over it, and load it into HelixDB as one graph you can explore and ask questions of. Hosted at foundry.helix-db.com, or run it on your own machine.</p>
+
+<p><a href="https://github.com/Gentleman-Programming/engram">Gentleman-Programming/engram</a><br>Persistent memory system for AI coding agents. Agent-agnostic Go binary with SQLite &#43; FTS5, MCP server, HTTP API, CLI, and TUI.</p>
+
+<p><a href="https://github.com/RuoJi6/ARTEX">RuoJi6/ARTEX</a><br>Autumn-27/ARTEX 原始仓库开发者，现继续维护开源版本。Original repo developer of Autumn-27/ARTEX, now continuing the open-source version.</p>
+
+<p><a href="https://github.com/BaaRai/ARTEX">BaaRai/ARTEX</a><br>ARTEX: AI autonomous penetration testing system. Self-hosted, model-agnostic, evidence-backed findings. Community continuation of Autumn-27/ARTEX, AGPL-3.0.</p>
+
+<p><a href="https://github.com/betterleaks/betterleaks">betterleaks/betterleaks</a><br>Find leaked secrets everywhere.</p>
+
+<p><a href="https://github.com/temporalio/temporal">temporalio/temporal</a><br>Temporal service</p>
+
+<p><a href="https://github.com/multica-ai/multica">multica-ai/multica</a><br>The team workspace for coding agents. Connect Antigravity, Claude Code, Codex, and more to one shared board. Self-hostable.</p>
+
+
+<hr/>
+
+<div>
+<p>编辑:Tony Bai</p>
+<p>编辑主页:<a href="https://tonybai.com">tonybai.com</a></p>
+<p>GopherDaily项目:<a href="https://github.com/bigwhite/gopherdaily">github.com/bigwhite/gopherdaily</a></p>
+<p>Copyright 2019-2024 GopherDaily</p> 
+</div>
+
+</body>
+</html>
+
