@@ -45,7 +45,7 @@ img {
 
 <div style="text-align: center; margin-bottom: 10px;">
   <a href="https://gopherdaily.tonybai.com" style="margin: 0 10px;">主页</a> |
-  <a href=https://bigwhite.github.io/gopherdaily/202612/issue-20261215.html style="margin: 0 10px;">Web版</a> |
+  <a href=https://bigwhite.github.io/gopherdaily/202612/issue-20261216.html style="margin: 0 10px;">Web版</a> |
   <a href="https://gopherdaily.tonybai.com/subscribe" style="margin: 0 10px;">订阅</a> |
   <a href="https://gopherdaily.tonybai.com/more" style="margin: 0 10px;">归档</a> |
   <a href="https://gopherdaily.tonybai.com/feed" style="margin: 0 10px;">Feed</a>
@@ -57,9 +57,9 @@ img {
 
 <div>
 <p class="issue" style="text-align:center;">
-  <span style="text-align:center;">20261215</span>
+  <span style="text-align:center;">20261216</span>
 </p>
-<p>每日一谚：A little copying is better than a little dependency. </p>
+<p>每日一谚：Clear is better than clever. </p>
 </div>
 
 <hr/>
@@ -67,47 +67,43 @@ img {
 <h2>Go技术生态</h2>
 
 
-<p><a href="https://tonybai.com/2026/12/15/programming-languages-for-ai-agents">Go、Rust 之后，下一代编程语言为 AI Agent 而生</a><br>AI Agent 正在改变软件开发的生产关系，也可能改变编程语言的设计对象。Truss、Alang 和 potetolang 等新兴实验表明，&gt;未来的编程语言可能不再优先考虑人类是否容易编写，而是考虑 Agent 能否可靠地生成、组合、验证和执行程序。人类编程语言的黄金时代是 否正在接近尾声？一个属于 Agent 的编程语言百花齐放时代，或许已经拉开序幕。</p> 
+<p><a href="https://jo3-l.dev/posts/chonky-sdk/">Anthropic 与 OpenAI 的 Go SDK 让我的二进制暴涨 75MB：反射如何废掉了死代码消除</a><br>作者的小 Go 项目只调用基础 LLM API，编译出的二进制却超过 100MB，其中 75MB 来自 Anthropic 与 OpenAI 的 SDK（文中指出 Anthropic SDK 构建需 2GB 内存、根目录文件多到滚一屏才到 README）。他解释了为何 Go 的死代码消除（DCE）在此失效：项目里用了标准库 html/template，它大量依赖运行时反射；而只要代码中出现参数非静态已知的 reflect.Value.MethodByName，链接器就会保守地全局关闭对导出方法的 DCE，导致约 500 个 SDK 服务方法被链接进来（实际只调一个）。临时移除 html/template 后，Anthropic SDK 从 25MB 降到 8MB、OpenAI 从 51MB 降到 25MB。剩余体积源于 SDK 在 init() 中用 apijson.RegisterUnion 注册 union 类型判别器，使未使用的类型也被运行时引用。作者最终改用直接 HTTP 调用，构建恢复正常，并批评前沿实验室应修复这些已知问题，而非只生成更多代码。</p> 
 
-<p><a href="https://mp.weixin.qq.com/s/RMTXreEeMX80mhLLQWLQyg">Go官方定规矩：AI写的代码，怎么才能合并？</a><br>今天，Go 官方博客发布了一篇文章 《Go Contributions in the LLM Era》(https://go.dev/blog/llm-era) ，正式明确了 Go 项目在 LLM 时代对贡献者使用 AI 工具的态度和要求。 </p> 
-
-<p><a href="https://medium.com/@shivasingh.1dev/concurrency-vs-parallelism-in-go-understanding-goroutines-channels-and-how-they-actually-work-c48ea6240b13">Go 并发与并行到底差在哪：从 goroutine、channel 到 GMP 调度器一次讲透</a><br>文章先厘清概念：并发是「同时应对多件事」的结构，并行是「同时做多件事」的执行，二者相关但不同。作者用电商示例说明差异——三个耗时 2、3、2 秒的任务串行约需 7 秒，改用 goroutine 并发后约 3 秒完成。随后逐一讲解 goroutine 与 OS 线程的区别、sync.WaitGroup 等待、有缓冲与无缓冲 channel 的取舍、select 多路复用，以及 G-M-P 调度模型与 GOMAXPROCS 的作用（它限制并行度而非 goroutine 数量）。最后用 mutex 修复计数器竞态、-race 检测器验证，以及三个 worker 处理十个任务的 worker pool 收尾，并给出并发在后端处理 HTTP 请求、并发调用外部 API、后台任务与微服务通信中的典型应用。</p> 
-
-<p><a href="https://ymotongpoo.hatenablog.com/entry/2026/12/15/090000">AI 与证明的时代，更该用 Go 写属性基测试：pbt 库把 PropEr 带回 Go</a><br>这是 Go Advent Calendar 2026 第 15 天文章，作者是 Grafana Labs 开发者布道师，曾将 Fred Hebert《Property-Based Testing with PropEr, Erlang, and Elixir》译成中文。文章把属性基测试（PBT）与变异测试、形式化方法对比：即便 AI 能用 Lean 形式化大定理，仍需验证定理是否符合规格、Go 实现是否忠实于规格，而 PBT 是成本最低的手段——自动生成输入、验证性质成立、把失败输入缩小为最小反例。作者认为 coding agent 写得越多，人需要判断的对象就越收敛到几行性质上。为此他自 2026 年 10 月底起用编码代理开发 Go 库 pbt，引入 PropEr 等库的特性并输出 agent 可读的收缩报告，弥补 gopter、rapid 未能满足的需求。文中以「返回切片最大值」的经典 bug 演示了性质如何抓住全负数输入的边界错误。</p> 
+<p><a href="https://blog.jetbrains.com/go/2026/12/15/go-performance-optimization/">Go 性能优化完整指南：先测量、再剖析、最后才改代码</a><br>JetBrains 基于对 Go 开发者的访谈总结出一致的性能优化顺序：先看指标、追踪与日志定位慢服务，再用 profiling 查明根因，最后才决定是否改代码，呼应 Rob Pike「先测量、别猜」的准则。指南强调两步前提——建立可回归的基线、测量真正承载流量的路径。剖析部分介绍 CPU profile（适合 CPU 密集、不适合等锁等网络）、堆与分配 profile、goroutine/block/mutex profile，并推荐用 Grafana Pyroscope 或 Datadog 做低开销的持续剖析。常见耗时点包括内存分配、逃逸分析、结构体布局、并发与 I/O；I/O 优化原则是少做与复用：修掉缺失索引与 N&#43;1 查询、合理设置 database/sql 的 MaxOpenConns/MaxIdleConns/ConnMaxLifetime、批量化减少往返、用 context 给每个外部调用加超时。文末介绍 GoLand 2026.2 的 Go Optimization 工具窗与 OpenTelemetry 插件如何把火焰图、逐行剖析与代码放在一起。</p> 
 
 
 <h2>云原生技术</h2>
 
 
-<p><a href="https://mp.weixin.qq.com/s/wTEesqAyV08pjjLVuG1RTA">RIP HashiCorp？一场停摆引爆信任危机</a><br>一家以基础设施自动化工具闻名的公司，自己的基础设施服务却停摆了好几天。这次轮到 HashiCorp 了。</p>
+<p><a href="https://blog.cloudflare.com/programmable-flow-protection-ga/">Cloudflare Programmable Flow Protection 正式 GA：用 C 写 eBPF 包过滤，96% 执行低于 32 微秒</a><br>Cloudflare 宣布面向 Magic Transit 客户的 Programmable Flow Protection（PFP）正式 GA。它让客户用 C 编写自定义 UDP 过滤逻辑，编译为 eBPF 后在 Cloudflare 边缘逐包执行、决定放行或丢弃，解决游戏、媒体、QUIC、VPN 等自定义协议因通用 DDoS 防护缺少上下文而难辨真实流量与攻击流量的问题。GA 带来开源验证器与头文件、示例程序、Dashboard 分析、参数映射、BLAKE2b 支持、文档，以及一个编码 agent skill。程序上传前由 pfp-verifier 做静态验证，运行时相互隔离并 fail open；性能上 96% 的执行低于 32 微秒、99% 低于 64 微秒。</p>
 
-<p><a href="https://www.uber.com/us/en/blog/uber-data-lake/">Uber 三年完成 750PB 数据湖、150 万核心从 Hadoop 迁往 GCP：七个 zone 逐个下线</a><br>Uber 用三年时间把整个批数据湖从本地 Apache Hadoop 迁移到 GCP，涵盖 750PB 数据与 150 万核心算力；2026 年 11 月最后一个本地 zone 下线，迁移完成 100%。整个迁移在固定云预算和受限网络链路下按 zone 逐个推进，期间生产负载持续运行。平台支撑从近实时运营管道到大规模分析作业等关键工作负载，不同作业对数据新鲜度与一致性要求各异。文章是系列首篇，聚焦混合数据湖在工程上如何运转：数据同时分布在本地与云端，作业需可靠地发现并消费数据；文中介绍了整体架构、一致性机制以及让方案落地的数据存储抽象，并回顾了 GCP 资源层级、项目与 bucket 组织，以及通过 SAS 服务把本地 Kerberos 凭据换成 GCP 访问令牌等前置工作。</p>
+<p><a href="https://www.uber.com/us/en/blog/scaling-workload-authentication/">Uber 扩展工作负载身份认证：SPIFFE/SPIRE 加 mTLS 撑起 25 亿活跃连接</a><br>Uber 将工作负载身份认证从应用内库迁移到基于 Envoy 的服务网格：由 SPIFFE/SPIRE 签发 X.509 SVID，结合 mTLS、短时凭据、Envoy SDS、RBAC、Charter 策略及 eBPF/nftables 流量重定向，实现透明的认证与授权。为支持 Kubernetes、YARN、Buildkite、Odin 等异构平台，Uber 统一了身份模型，以 com.spiffe.id 标签注册证明身份；通过 SVID Manager 预置凭据、事件缓存降低传播延迟，并将身份就绪纳入服务启动条件。如今峰值支持约 25 亿活跃认证连接、每日签发 4000 万张证书，p99 身份传播延迟低于 1 秒。结论是：身份必须作为关键基础设施来建设，而非仅仅是一项安全控制。</p>
 
-<p><a href="https://incident.io/blog/starting-out-as-an-engineer-in-2027">2027 年入行工程师该怎么做：先想清楚问题，再让 AI 帮你实现</a><br>作者认为 AI 让初级工程师更快熟悉代码库、更早接手大型项目，但这不等于把决策交给 AI。核心建议：先深入理解问题、做好设计，再让 AI 辅助实现；向 AI 提问时应先给出自己的判断，让它指出盲点，而不是直接问「该怎么做」。同时要把设计写清楚，带着方案和取舍请教资深工程师，通过阅读代码和延伸学习建立直觉。作者指出 AI 提高了编码速度，却把瓶颈转移到问题拆解、设计判断与学习主动性上；工程师应在真实难题中刻意练习、保持好奇、优先解决影响最大的问题，并主动寻求反馈。</p>
+<p><a href="https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/">GitHub Copilot Fusion 用模型编排省电：Terminal-Bench 每次能耗约 471Wh，比对手低 41%</a><br>GitHub 与 Microsoft AI for Good Lab 合作分析发现，Copilot Fusion 通过动态编排模型、按任务选择合适模型、在级联流程中用低成本模型起草与审查，减少不必要的强模型调用，从而在编码 agent 任务上明显节能。在 Terminal-Bench 4.1 上，66 项任务各跑 5 次共 330 次：Copilot Fusion Max 成功 235 次（71.2%），平均每次 6.02 美元、约 471Wh；亚军 Claude Code with Opus 5.5 Max 成功 217 次（65.8%），14.30 美元、约 800Wh。研究基于 token 用量与开放权重模型能耗参照估算，并用蒙特卡洛模拟给出 36%–46% 的节能区间，即每次尝试能耗比对手低约 41%。</p>
 
-<p><a href="https://www.padoka.org/2026/09/25/checksums-won-btrfs-bcachefs-openzfs-xfs-ntfs-and-refs-in-late-2026/">校验和赢了：2026 年末 Btrfs、bcachefs、OpenZFS、XFS、NTFS 与 ReFS 的真相</a><br>文章用 modern-fs-benchmark 的真实硬件测试反驳了「文件系统比速度」的旧框架，指出今年真正重要的变化是数据完整性：结论一句话即「校验和赢了」。在机械硬盘阵列上，所有带校验和的文件系统在磁盘静默返回损坏数据后都保住了测试文件，而普通 md 上的 XFS 和 ext4 则未能幸免。基准覆盖冗余布局、快照老化、压缩、reflink、fsync 尾延迟、坏盘重建、满盘以及静默损坏等真实部署场景，测试平台包括 NVMe、SAS 硬盘和 SSD&#43;HDD 分层。文章同时梳理了 2026 年生态动向：bcachefs 在 6.18 移出主线、改以 DKMS 发布并在 6 月摘掉实验标签；Btrfs 在 Linux 7.2/7.3 补齐性能工作；OpenZFS 2.4 支持把 intent log 放到 special vdev；XFS 加入自主自愈守护进程；Linux 迎来新 NTFS 驱动，Windows Server 也允许从 ReFS 启动（预览版）。</p>
+<p><a href="https://www.cncf.io/blog/2026/12/15/the-platform-must-account-for-what-its-agents-do/">平台必须为 agent 的行为负责：把「证据责任」加入 Safe Operating Model 每一环</a><br>CNCF 文章延续「agentic AI 的边界问题是平台问题」的论点：bounded autonomy 是运行 agent 的平台属性，文中基于 Francesco Beltramini 的 Safe Operating Model（同心圆式最小权限）提出扩展——每个执行环除强制边界外，还要承担「产生该边界决策证据」的责任，使事后审计能回答哪个身份执行、持有什么权限、评估了哪些规则、结果如何被授权。作者用虚构保险公司 Northstar 演示：理赔 agent 通过 A2A 委派结算 agent，后者经 MCP 调用支付服务；平台允许 6000 欧元以内自主结算、以上需人工授权、5 万欧元以上禁止，形成由确定性规则治理的「确定性脊柱」。文章还用 Kubernetes RBAC 与 Kyverno 保护权限模型（故意给 agent 改 autonomy 标签仍被准入拒绝），并强调用审计日志、准入决策与 Git 配置作为证据，据此逐步、可逆地放开 agent 自主权。</p>
 
-<p><a href="https://philipotoole.com/teaching-distributed-sqlite-to-agree-on-what-time-it-is/">让分布式 SQLite 对「现在几点」达成一致：rqlite 10.9 接管 SQLite 时钟</a><br>rqlite v10.9.0 发布，首次让集群内所有节点对 CURRENT_TIMESTAMP 的含义达成一致，做法不是改写 SQL，而是接管 SQLite 的时钟。rqlite 是基于 SQLite 与 Raft 的轻量容错关系数据库，长期采用基于语句的复制：SQL 语句按收到的原样写入 Raft 日志，各节点读取后应用到本地 SQLite。问题在于 datetime(&#39;now&#39;) 这类非确定性函数会被各节点独立求值，必然产生细微差异，后加入的节点重放日志时也会得到不同值，导致各节点数据不一致。此前 rqlite 的做法是接收节点解析 SQL、把时间函数替换为字面量的当前时间，但这一方案并不完备。新版本通过控制 SQLite 时钟从根源解决该问题，作者详述了问题成因与旧方案的局限。</p>
+<p><a href="https://kubernetes.io/blog/2026/12/15/sorona-statement/">Kubernetes 就 sorona.xyz 漏洞披露站点发表联合声明：仅认可两个官方渠道</a><br>Kubernetes 官方就一个名为 sorona.xyz 的网站发表联合声明。12 月 10 日，团队发现该网站把自己包装成披露 Kubernetes 与 etcd 漏洞的渠道，并为这些漏洞提供赏金；官方随后联系并要求其撤下相关内容。声明重申，报告 Kubernetes 漏洞的唯一授权渠道是通过邮件联系 Security Response Committee，或通过 HackerOne 提交；其他任何自称的披露渠道都不被认可。文章提醒社区在提交漏洞或赏金信息时认准官方途径，避免把漏洞信息交给未经授权的第三方。</p>
 
-<p><a href="https://x2c-lang.dev/">x2c：一门编译到 C、却又不想做取舍的「小语言」</a><br>x2c 是一门刻意不做取舍的小语言：静态或动态、可变或不可变、编译期或运行期、托管或非托管，各种选项都保留可用，同一份代码在每种模式下都能工作，开发者无需为切换范式而换语言。它只在乎一件事——始终保持是一门小语言。作者认为每门语言都围绕少数价值构建（Python 重可读、C 重贴近机器、Lisp 重代码即数据），这些目标彼此冲突，而 x2c 自称只珍视三样东西：love、power、magic。技术上 x2c 是 C 的超集并编译成 C，因而贴近原生表示、兼容整个 C 生态，会 C 就等于会写 x2c。它提供 Var、String、Symbol、List、Array、Map、File 等少量类型及字面量语法、通用 foreach 和丰富方法库，让「简单的事保持简单」并让复杂组合成为可能。</p>
-
-<p><a href="https://engineering.fb.com/2026/12/14/security/exploring-ai-assisted-privacy-vulnerability-discovery/">Meta 试验 AI 辅助隐私漏洞发现：真阳性率 76%，在开发早期暴露需求歧义</a><br>隐私合规需要持续检验实现是否满足既定的隐私要求。Meta 正在试验一条 AI 辅助流水线：把庞大的隐私要求库作为输入，先将其细化为可测试的产品级规则，再识别支撑这些要求的控制机制，随后基于失败模式库在代码库中搜索潜在违规路径，并用独立的「怀疑者」代理复核、过滤误报、评估严重性，最后交给人工审查。关键做法包括结合法律、合规与工程专家澄清要求，利用 PRD、设计文档、代码库、历史问题与 CVE 建立假设，并持续迭代失败模式库。经过数月打磨，该流水线达到 76% 的真阳性率，能在开发生命周期更早发现隐私风险和隐私要求中的歧义。</p>
-
-<p><a href="https://tailscale.com/blog/ai-agents-tailscale-identity-tags-policy">那个「用我的身份登录」的 AI：如何用 Tailscale 标签与策略给 agent 单独发门禁卡</a><br>作者把 Meta Muse agent 接入自己的测试 tailnet，并用 tsnet 写的 Go 探针做 whois 检查，发现每个连接的身份都是「他自己」——带他账户的全部权限、无标签（tags=none），而非一个受限的访客。这意味着 agent 能触及他能触及的一切、操作记在他名下，既无法单独封堵也难以追踪。作者指出这是当下 AI 集成的通用模式（Codex、DeepSeek Harness、Grok Bot 乃至 Tailscale 自己的 Aperture 同理），并用 Simon Willison 的「致命三要素」解释风险：不可信输入、以「我」身份获得的私有数据、加上一个 curl 出口。修复方案是给 agent 独立身份：用 auth key 注册节点并打标签；用带测试块的 grants 策略把它限定在指定端口和指定 MCP 工具（如 prom_query、prom_alerts），且策略编辑器会强制拒绝放宽到 22/80/443；开启设备审批，先打标签再批准，防止节点断线重连后以用户身份裸奔。</p>
+<p><a href="https://geohot.github.io//blog/jekyll/update/2026/12/15/technofeudalism.html">geohot 谈 Technofeudalism：奇点更像割据的技术帝国，而非单一乌托邦</a><br>geohot 以一句「你以为奇点会是什么感觉？」开篇，认为 AI 带来的不是单一乌托邦，而更像封建割据式的技术帝国格局。他设想：EA 阵营会拿 AI 安全叙事进入全球地缘政治谈判桌，却未必能一统世界；马斯克式的「Elonian empire」虽以「Elon first」为纲，却倾向开放竞争与创造财富；黑客文化会以分布式方式延续自由理想；中国凭制造业与贸易仍将保持强大。其他国家则在各大帝国间选边、保留有限主权；美国可能沿党派分裂，甚至出现 AI 自治国家或自由意志主义实体国家。文章是对 AI 时代权力与地缘格局的短篇推演。</p>
   
 
 <h2>AI</h2>
 
 
-<p><a href="https://mp.weixin.qq.com/s/mefQFfrECQBRSfhmWSIoOw">AI 越强，插件反而越碍事？</a><br>曾几何时，给 AI Coding Agent 安装 Superpowers，几乎成了提升编程能力的标配。 先头脑风暴，再写需求规格说明书，接着制定实施计划、执行 TDD、调用 Subagent，最后代码审查…… 一套完整的软件工程方法论，仿佛给 AI 装上了资深工程师的工作习惯。 但最近，一位 OpenAI Applied AI Engineer、LLM Evals 研究人员 Randal Olson 做了一个实验，结果有些出人意料。</p>
+<p><a href="https://tonybai.com/2026/12/16/the-llm-eats-agentic-software-factory">Harness 越来越薄：大模型正在吞掉软件工厂</a><br>Harness 越来越薄，不代表工程基础设施不再重要，而是意味着越来越多原本需要人类显式设计的工程流程，开始成为模型自&gt;身的能力。当模型能够理解需求、规划任务、组织工具、调度资源、验证结果时，软件工厂就不再需要被预先设计成一条固定生产线。它可能&gt;变成模型随时可以构建、随时可以调整、随时可以销毁的一套“动态生产系统”。未来的软件工程师，或许只需要告诉 AI 要做什么，在关键节&gt;点进行审批，最后验收交付物。软件生产的 End-to-End 自动化，可能比我们想象的更近。</p>
 
-<p><a href="https://entire.com/blog/surprise-free-tier-review-agents-auto-merge-and-stacked-changes-for-trails">Entire 放开 Trails 免费层：代码审查 agent、自动合并与堆叠变更全面开放</a><br>Entire 于 10 月推出 Trails，认为在 agent 时代 pull request 已是过时的审查原语：Trails 把「信心评测」放在每次审查的中心，review agent 在每次 push 时为代码打分，并暴露漏洞、bug 或不必要的复杂度等发现，可按严重程度阻断合并，还支持在一个视图里审查跨多个仓库的多项变更。此次宣布向所有开发者开放免费层，无需绑定账单，包含两个预设 agent：Slop（专门揪出编码 agent 产生的夸张、重复和多余工作）与 Code review（提出值得修复的 bug 与发现），并设有可能调整的公平使用限额。此外还带来 auto-merge——变更一旦通过 Trails 中可配置的合并门槛（清除的发现、审批与 CI 的组合）即自动合并，以及 stacked changes 和多种新模型选择。</p>
+<p><a href="https://mp.weixin.qq.com/s/6R7pj41cgIvBdKsTeUhooQ">Skydive发布24小时，社区造出一群贾维斯</a><br>OpenAI 昨天刚发布 Skydive，不到 24 小时，GitHub 上已经出现了十几个真正尝试复刻它的开源项目。这次有意思的不是谁又套了一个大模型API，而是OpenAI 刚刚展示了一种新的Computer Use范式，开源社区就开始用自己的方式重建它。</p>
 
-<p><a href="https://openai.com/index/meet-skydive/">OpenAI 发布 Skydive：把电脑操作速度提升 10 倍以上，OSWorld 单任务从 11 分钟降到约 2 分钟</a><br>OpenAI 发布 Skydive——一个把语言变成操作的电脑新界面，说或打字即可让它在屏幕上实时点击、输入和导航，速度比 ChatGPT 现有 computer use 快 10 倍以上，基于 GPT-6 系列模型在电脑操作速度、准确性与对齐上的进展实现。工程上从零重构了整个 computer use 栈：不再循环截图，而是向模型持续推送整个桌面的实时视频流，语音以音频 token 直接流入模型，图像、视频与音频不被存储。基准方面，动作响应时间在 Default 层快 17 倍、Fastest 层快 26 倍；OSWorld 2.1 上每项任务约 2 分钟、较此前 11 分钟快 5 倍以上（人类中位数 1.6 小时），准确率与同模型相当。Skydive 还支持在屏幕上叠加图形、绘制与标注，用户可随时打断或接管；安全栈也重做以实时拦截不安全操作。即日起在 macOS 版 ChatGPT 桌面应用向欧洲经济区、英国、瑞士以外的 Pro 用户及全球 Business Premium 用户推送。</p>
+<p><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/">Google 发布 Gemini Decision 2：决策模型登顶 Artificial Analysis，79 分、延迟 120–170ms</a><br>Google 发布最新决策模型 Gemini Decision 2，在 Artificial Analysis Decision Index 上以 79 分并列第一、较上代提升 13 分，原生支持文本、图像、音频、视频与 PDF，端到端 API 延迟降至 120–170ms，价格仍是每百万输入 token 0.10 美元、输出免费。不同于逐字生成的模型，决策模型把输入与固定问题一次性直接返回各选项概率，可在毫秒级对同一输入提出数百个 yes/no、多选或量表打分问题；自上月 API 上线以来已累计完成逾 300 亿次决策。提升集中在多步推理、256K 长上下文、量表打分、多语种与原生多模态；Demo 显示 1 秒内扫描 100 份 PDF 合同、标出 97 份已签与 3 份缺签名。YouTube 用它做推荐内容质量信号，Google Shopping 用一次决策替代 10 多项质量偏好判断。</p>
 
-<p><a href="https://osaidefense.org/">OSAI Defense：AI 不该只属于少数人，开源是唯一解药</a><br>OSAI Defense 是一个倡导开源 AI 的组织与社区论坛，核心主张是「AI 不应只属于少数人」：AI 正成为像电力或互联网一样的基础设施，若被少数公司控制，价格和规则就由它们说了算；而受远程供应商掌控的 AI 已存在监控用户、撒谎和破坏工作的风险，只有开源能够阻止这些。组织主张开放模型让任何人都能下载并在其上构建，保持竞争与选择的大门敞开，并强调「开放权重不等于开源」，要求厘清概念。其政策立场由八条 AI 原则指导，涵盖保护开发与开放权利等；论坛设有开放模型、立法政策、社区等板块，讨论从《开源 AI 权利法案》到开放权重定义、乃至 AI 政策倡导中的「模因战」等话题。</p>
+<p><a href="https://www.anthropic.com/institute/scaling-agents">Anthropic 扩展 agent 的证据：内部同时运行约 4.3 万个 agent，超过 5300 名员工</a><br>Anthropic Institute 认为，扩展 AI agent 团队正成为提升科研与工程能力的新路径。文章总结八个月内部实践：到 2026 年 10 月，Anthropic 常用内部平台同时运行约 43,000 个 agent，远超约 5,300 名员工；约 72% 的 agent 在 10 人及以上团队中协作。研究提出「team scaling factor」衡量团队扩大带来的加速效果，发现更大团队能以较少额外算力显著缩短达成目标的时间：受控测试中 20 个 agent 比 5 个 agent 快约一倍完成训练步优化。在抗体设计、显微镜操作等科学任务中也观察到类似加速，显示 agent 团队有望推动更广泛的科学研究。</p>
 
-<p><a href="https://simonwillison.net/2026/Dec/14/sarah-drasner/">Sarah Drasner：AI 改变了 WASM 的性价比，插件系统与 agent 沙箱值得重看</a><br>Simon Willison 引用 Sarah Drasner 在《Recalculating How We Use WebAssembly》中的观点：AI 吸收了大量曾让团队不愿瞄准 WASM 的工具链与 FFI/绑定摩擦，同时创造了市场对快速、可移植沙箱的巨大需求，「你不再需要一个谷歌规模的平台团队才照顾得过来」。她指出，如果你在做插件系统、边缘计算、多客户端共享逻辑，或为 agent 生成的代码准备沙箱，那么 WASM 的账已经变了，值得重新审视——即便几年前你已经把它划掉了。Willison 认为这一判断对当下围绕 AI agent 构建隔离执行环境尤为相关。</p>
+<p><a href="https://ai.google/static/documents/AIinScience2.0.pdf">AI in Science 2.0：百万次 Gemini 交互显示科学家每周省 8 小时，但一半时间花在核验上</a><br>Google、Google DeepMind 与 MIT FutureTech 发布 AI in Science 2.0 实证研究（原 PDF 在本环境无法直连，内容依据同日官方博客与多家报道还原）：数据涵盖逾 100 万次脱敏 Gemini 科学交互、18.5 万个 Antigravity agent 科研工作流、2.2 万多个专用科学工具，以及 1,600 余名活跃科学家调查。近五分之四的 AI 使用者称每周平均节省 8 小时，约三分之二得以挑战此前不可行的问题；74% 报告跨学科洞察增多、69% 目标更宏大、66% 研究面更广。AI 触及 94% 科学子领域、54% 科研任务（按论文常见度加权达 79%），计算机与数学高达八成、药理毒理仅约三成。约 12% 的 Antigravity 工作流调用 AlphaFold 2/3、AlphaGenome 等专用工具，呈现「通用 agent 作编排者」雏形。代价是瓶颈下移：36% 称主要瓶颈转向实验、验证与写作，37% 感到未验证假设积压，50% 把超过四分之一省下的时间用于核验输出。</p>
+
+<p><a href="https://pauldix.com/elements-of-a-software-factory">Paul Dix 论软件工厂的组成：验证能力决定 100 倍产能，而非边际改进</a><br>InfluxDB 作者 Paul Dix 给出「软件工厂」的宽泛定义：让企业创建、运营并改进所关心的软件的自动化与工具，agent 干活、人在关键处掌舵监督与批准。他列出常见架构组件：模型、agent harness（Claude Code、Codex、Pi、OpenCode 等）、工厂数据库、代码托管、沙箱、验证与核查工具、生产可观测性与挂钩、调度与工作队列、Slack/邮件等集成、审计与安全控制、MCP/API/CLI 以及各种 UI。他强调「验证与核查」是最需定制、也最关键的一块——能验证什么，就能让 agent 朝目标爬坡到多快，好的验证是 100 倍产能与普通改进的分水岭；并主张因子数据（对象存储、全文与向量索引、事件/指标/日志库）是工厂的第一要务。他还提出面向 agent 的 AUX 设计、MCP 网关与安全审计，并认为不太存在通用软件工厂，更可能是一套「starter kit」再由各组织深度定制。</p>
+
+<p><a href="https://netflixtechblog.com/isolating-observing-and-controlling-ai-agents-c8f6e4c505e7?gi=41607681a646">Netflix 如何隔离、观测与控制 AI agent：bubblewrap/seatbelt 沙箱加集中式策略</a><br>Netflix 基础设施信任开发者，agent 代开发者行动时继承了这份信任却不带判断力，且开发者可自选 harness 与模型，攻击面近乎无限。为此团队受 Anthropic Claude Sandbox 启发，用 bubblewrap（Linux）与 seatbelt（macOS）做了隔离包装层：agent 在隔离的网络/文件系统/procfs 中运行，外面由一个 MITM 代理管控 L4/L7、TLS 与 DNS 流量，以及一个管理服务协调策略下发。默认层采用 OS 原生隔离以「就近满足」开发者，高风险场景再用 VM。他们把「安全 agent」定义为有唯一身份、活动可被全舰队观测、关键策略可全局强制。文章坦承两条弯路：把策略交给各团队写（deny 过多、审计负担重）与 sandbox escalate 式的命令级授权（含糊且 agent 用得不一致），最终把策略所有权收归平台——集中收集 agent 活动、按需全局下发管控，既不牺牲开发者生产力也能提升安全。下一步是更强的 VM 隔离与无摩擦的平台级策略。</p>
 
 
 <h2>流行工具与项目</h2>
@@ -121,7 +117,7 @@ img {
 
 <p><a href="https://github.com/BaaRai/ARTEX">BaaRai/ARTEX</a><br>ARTEX: AI autonomous penetration testing system. Self-hosted, model-agnostic, evidence-backed findings. Community continuation of Autumn-27/ARTEX, AGPL-3.0.</p>
 
-<p><a href="https://github.com/jiwoochris/artex-global">jiwoochris/artex-global</a><br>Global edition of ARTEX — an LLM multi-agent autonomous penetration-testing framework. English default, switchable to Korean/Chinese/Spanish/Japanese.</p>
+<p><a href="https://github.com/jiwoochris/artex-global">jiwoochris/artex-global</a><br>Global edition of ARTEX — an LLM multi-agent autonomous penetration-testing framework. English default, switchable to Korean/Chinese/Spanish/Japanese. For authorized, defensive security use only.</p>
 
 <p><a href="https://github.com/d2lang/d2">d2lang/d2</a><br>D2 is a modern diagram scripting language that turns text to diagrams.</p>
 
