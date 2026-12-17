@@ -45,7 +45,7 @@ img {
 
 <div style="text-align: center; margin-bottom: 10px;">
   <a href="https://gopherdaily.tonybai.com" style="margin: 0 10px;">主页</a> |
-  <a href=https://bigwhite.github.io/gopherdaily/202612/issue-20261216.html style="margin: 0 10px;">Web版</a> |
+  <a href=https://bigwhite.github.io/gopherdaily/202612/issue-20261217.html style="margin: 0 10px;">Web版</a> |
   <a href="https://gopherdaily.tonybai.com/subscribe" style="margin: 0 10px;">订阅</a> |
   <a href="https://gopherdaily.tonybai.com/more" style="margin: 0 10px;">归档</a> |
   <a href="https://gopherdaily.tonybai.com/feed" style="margin: 0 10px;">Feed</a>
@@ -57,9 +57,9 @@ img {
 
 <div>
 <p class="issue" style="text-align:center;">
-  <span style="text-align:center;">20261216</span>
+  <span style="text-align:center;">20261217</span>
 </p>
-<p>每日一谚：Clear is better than clever. </p>
+<p>每日一谚：The principal value of a good idea is that it can be tested. </p>
 </div>
 
 <hr/>
@@ -67,67 +67,61 @@ img {
 <h2>Go技术生态</h2>
 
 
-<p><a href="https://jo3-l.dev/posts/chonky-sdk/">Anthropic 与 OpenAI 的 Go SDK 让我的二进制暴涨 75MB：反射如何废掉了死代码消除</a><br>作者的小 Go 项目只调用基础 LLM API，编译出的二进制却超过 100MB，其中 75MB 来自 Anthropic 与 OpenAI 的 SDK（文中指出 Anthropic SDK 构建需 2GB 内存、根目录文件多到滚一屏才到 README）。他解释了为何 Go 的死代码消除（DCE）在此失效：项目里用了标准库 html/template，它大量依赖运行时反射；而只要代码中出现参数非静态已知的 reflect.Value.MethodByName，链接器就会保守地全局关闭对导出方法的 DCE，导致约 500 个 SDK 服务方法被链接进来（实际只调一个）。临时移除 html/template 后，Anthropic SDK 从 25MB 降到 8MB、OpenAI 从 51MB 降到 25MB。剩余体积源于 SDK 在 init() 中用 apijson.RegisterUnion 注册 union 类型判别器，使未使用的类型也被运行时引用。作者最终改用直接 HTTP 调用，构建恢复正常，并批评前沿实验室应修复这些已知问题，而非只生成更多代码。</p> 
+<p><a href="https://mp.weixin.qq.com/s/B_hLmZtsJyG67PfzdFfifQ">Go vs Rust 2026：底层对决，该选谁？</a><br>近日，PlanetScale 工程博客发表了 Ahmed Darwich 的《Go vs Rust: What happens under the hood》（https://planetscale.com/blog/go-vs-rust）。文章从编译器、二进制文件、内存管理和并发四个层面，拆解了两种语言在“表面之下”的真正区别：Go 把大量工作放到运行时，用垃圾回收器和 goroutine 调度器换取更简单的内存管理与轻松的并发，同时以跳过重型优化换取快速构建；Rust 则把这些工作提前到编译期，用借用检查器、所有权和 LLVM 优化换取可预测的性能与内存安全。</p> 
 
-<p><a href="https://blog.jetbrains.com/go/2026/12/15/go-performance-optimization/">Go 性能优化完整指南：先测量、再剖析、最后才改代码</a><br>JetBrains 基于对 Go 开发者的访谈总结出一致的性能优化顺序：先看指标、追踪与日志定位慢服务，再用 profiling 查明根因，最后才决定是否改代码，呼应 Rob Pike「先测量、别猜」的准则。指南强调两步前提——建立可回归的基线、测量真正承载流量的路径。剖析部分介绍 CPU profile（适合 CPU 密集、不适合等锁等网络）、堆与分配 profile、goroutine/block/mutex profile，并推荐用 Grafana Pyroscope 或 Datadog 做低开销的持续剖析。常见耗时点包括内存分配、逃逸分析、结构体布局、并发与 I/O；I/O 优化原则是少做与复用：修掉缺失索引与 N&#43;1 查询、合理设置 database/sql 的 MaxOpenConns/MaxIdleConns/ConnMaxLifetime、批量化减少往返、用 context 给每个外部调用加超时。文末介绍 GoLand 2026.2 的 Go Optimization 工具窗与 OpenTelemetry 插件如何把火焰图、逐行剖析与代码放在一起。</p> 
+<p><a href="https://dolthub.com/blog/2026-12-16-open-source-vibes/">AI 辅助 PR 成灾：写代码变便宜后，DoltHub 关闭的 PR 比合并的还多</a><br>DoltHub 撰文讨论「写代码比读代码更便宜」后开源世界的反转：编码 agent 让提交 PR 几乎零成本，但审查成本没有下降。Linux Foundation 对 234 名贡献者的调查显示，大型项目约三分之一的新增变更是低质或 AI 生成的，十分之一的项目全面禁止 AI 代码（Zig、Godot、Gentoo 等）。DoltHub 把 PR 分为三类：报 bug 并附修复、先开 issue 再提 PR、以及 AI 驱动的「路过式」PR；后者常让 agent 直接挑最新的 issue 修，人为抬高了问题优先级。附录数据显示累计 425 个 PR 只有 186 个被合并（44%）、236 个需接管，12 月上半月 79 个 PR 仅合并 29%（29%），其中 77% 是路过式。作者建议贡献者先开 issue 再提 PR。</p> 
+
+<p><a href="https://tonybai.com/2026/12/17/ai-coding-era-property-based-testing">AI 写代码的时代，为什么古老的属性测试突然火了？</a><br>AI 写代码的爆发式普及引发了新的工程危机：当 AI 编写实现与测试时共享相同的认知盲区，传统的单元测试很容易集体失效 。诞生于 2000 年前后的属性测试（PBT）由此迎来爆发式复兴——从 Anthropic 利用 Claude 自动挖出近千个 Python 缺陷，到 Datadog Ephyra 挖出 SQLite 与 PostgreSQL 潜伏数十年的陈年 Bug。本文深度拆解属性测试的三大支柱（属性、生成器、Shrinking 缩减），实战演练 Go（Rapid）与 Rust（Proptest）的落地模式，探讨“AI 提假设，机器找反例”如何重塑软件工程的验证闭环。</p> 
+
+<p><a href="https://eli.thegreenplace.net/2026/a-lean-introduction-to-dependent-types/">用 Lean 4 入门依赖类型：把长度、边界与维度写进类型，让越界访问不可表示</a><br>Eli Bendersky 的入门文章用 Lean 4 介绍依赖类型——类型可以依赖值，从而把长度、边界、维度等约束写进类型并由编译器检查。文章从 zip 两侧列表长度不一致的隐患出发，定义带长度的 Vect，展示 zipWith、replicate、duplicate 如何用类型保证长度关系；随后用带证明的 getAt 说明越界访问可以变成不可表示的状态，把运行时错误提前到编译期。之后介绍 Lean 内置的 Vector、Matrix 维度约束，以及让函数返回的零空间（nullspace）携带正确长度等进阶例子。最后简述 Curry-Howard 对应与证明擦除，说明证明可在编译后抹去、不带来运行时开销。作者称本文只是浅尝，意在给出依赖类型为何有用的动机。</p> 
 
 
 <h2>云原生技术</h2>
 
 
-<p><a href="https://blog.cloudflare.com/programmable-flow-protection-ga/">Cloudflare Programmable Flow Protection 正式 GA：用 C 写 eBPF 包过滤，96% 执行低于 32 微秒</a><br>Cloudflare 宣布面向 Magic Transit 客户的 Programmable Flow Protection（PFP）正式 GA。它让客户用 C 编写自定义 UDP 过滤逻辑，编译为 eBPF 后在 Cloudflare 边缘逐包执行、决定放行或丢弃，解决游戏、媒体、QUIC、VPN 等自定义协议因通用 DDoS 防护缺少上下文而难辨真实流量与攻击流量的问题。GA 带来开源验证器与头文件、示例程序、Dashboard 分析、参数映射、BLAKE2b 支持、文档，以及一个编码 agent skill。程序上传前由 pfp-verifier 做静态验证，运行时相互隔离并 fail open；性能上 96% 的执行低于 32 微秒、99% 低于 64 微秒。</p>
+<p><a href="https://kubernetes.io/blog/2026/12/16/kubernetes-v1-38-release/">Kubernetes v1.38 发布：69 项增强，Pod 原地调整资源与 DRA 可分区设备进入 Stable</a><br>Kubernetes v1.38 发布，主题为「The Lotus of the Heart」，灵感来自南印度 Kolam 几何艺术与泰米尔 Margazhi 月份，象征社区持续推动版本演进。本版共含 69 项增强：12 项毕业为 Stable、28 项进入 Beta、29 项进入 Alpha。Stable 亮点包括 Pod 级资源与原地调整、DRA 可分区设备及可消费容量、kubectl WebSocket 流式传输、informer 流式列表和 kuberc；Beta 带来工作负载感知调度、gRPC TLS 探针、Windows CPU/内存亲和性等；Alpha 引入 Dynamic Pods、每容器 ulimits、EvictionRequest API。升级时需留意 IP/CIDR 严格校验、swap 行为变化及多项旧 feature gate 被移除。</p>
 
-<p><a href="https://www.uber.com/us/en/blog/scaling-workload-authentication/">Uber 扩展工作负载身份认证：SPIFFE/SPIRE 加 mTLS 撑起 25 亿活跃连接</a><br>Uber 将工作负载身份认证从应用内库迁移到基于 Envoy 的服务网格：由 SPIFFE/SPIRE 签发 X.509 SVID，结合 mTLS、短时凭据、Envoy SDS、RBAC、Charter 策略及 eBPF/nftables 流量重定向，实现透明的认证与授权。为支持 Kubernetes、YARN、Buildkite、Odin 等异构平台，Uber 统一了身份模型，以 com.spiffe.id 标签注册证明身份；通过 SVID Manager 预置凭据、事件缓存降低传播延迟，并将身份就绪纳入服务启动条件。如今峰值支持约 25 亿活跃认证连接、每日签发 4000 万张证书，p99 身份传播延迟低于 1 秒。结论是：身份必须作为关键基础设施来建设，而非仅仅是一项安全控制。</p>
+<p><a href="https://www.cncf.io/blog/2026/12/17/instrumenting-spring-boot-4-with-the-opentelemetry-starter-and-micrometer/">Spring Boot 4 可观测性实操：两个 OpenTelemetry starter 的区别与 Micrometer Observation 选型</a><br>文章指出 Spring Boot 4 的 spring-boot-starter-opentelemetry 与社区的 opentelemetry-spring-boot-starter 虽然都支持 OTLP，但装配路径和属性不同，必须先选定一套再复制依赖与配置，避免混用。在 Spring 托管的可观测性场景中，应优先用 Micrometer Observation 表达业务操作，通过 ObservationConvention 定义操作名与低基数标签；仅在已有契约或跨语言一致性要求时才直接用 OpenTelemetry API。关键配置包括 OTLP traces/metrics 的 endpoint、transport、采样率与导出间隔，并要验证指标名、单位、父子关系、基数控制以及 Collector 的实际接收路径。</p>
 
-<p><a href="https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/">GitHub Copilot Fusion 用模型编排省电：Terminal-Bench 每次能耗约 471Wh，比对手低 41%</a><br>GitHub 与 Microsoft AI for Good Lab 合作分析发现，Copilot Fusion 通过动态编排模型、按任务选择合适模型、在级联流程中用低成本模型起草与审查，减少不必要的强模型调用，从而在编码 agent 任务上明显节能。在 Terminal-Bench 4.1 上，66 项任务各跑 5 次共 330 次：Copilot Fusion Max 成功 235 次（71.2%），平均每次 6.02 美元、约 471Wh；亚军 Claude Code with Opus 5.5 Max 成功 217 次（65.8%），14.30 美元、约 800Wh。研究基于 token 用量与开放权重模型能耗参照估算，并用蒙特卡洛模拟给出 36%–46% 的节能区间，即每次尝试能耗比对手低约 41%。</p>
+<p><a href="https://blog.github.com/ai-and-ml/github-copilot/how-to-use-evals-to-make-github-copilot-more-effective/">用 eval 驱动开发 Copilot skill：先写评测、再写技能、跨模型反复验证</a><br>GitHub 官方分步指南介绍如何用 GitHub Copilot Evals 提升 skill 效果：eval 会运行任务并把结果与预期对比，从而检验 skill 在不同输入、不同模型下是否每一步都做对。流程是先定义任务与成功标准（含真实输入和曾需要纠正的案例），再创建由 stimuli（测试用例）和 graders（评分规则）组成的 eval，然后写 skill 让 eval 通过；对每个失败判断该改 skill 还是 eval，逐项聚焦改进后重跑，通过后再额外跑三次确认稳定性。还可横向比较多个模型的通过率、是否加载 skill、耗时、token 与成本。底层由 Vally 驱动，运行会消耗 AI credits，默认需人工批准。</p>
 
-<p><a href="https://www.cncf.io/blog/2026/12/15/the-platform-must-account-for-what-its-agents-do/">平台必须为 agent 的行为负责：把「证据责任」加入 Safe Operating Model 每一环</a><br>CNCF 文章延续「agentic AI 的边界问题是平台问题」的论点：bounded autonomy 是运行 agent 的平台属性，文中基于 Francesco Beltramini 的 Safe Operating Model（同心圆式最小权限）提出扩展——每个执行环除强制边界外，还要承担「产生该边界决策证据」的责任，使事后审计能回答哪个身份执行、持有什么权限、评估了哪些规则、结果如何被授权。作者用虚构保险公司 Northstar 演示：理赔 agent 通过 A2A 委派结算 agent，后者经 MCP 调用支付服务；平台允许 6000 欧元以内自主结算、以上需人工授权、5 万欧元以上禁止，形成由确定性规则治理的「确定性脊柱」。文章还用 Kubernetes RBAC 与 Kyverno 保护权限模型（故意给 agent 改 autonomy 标签仍被准入拒绝），并强调用审计日志、准入决策与 Git 配置作为证据，据此逐步、可逆地放开 agent 自主权。</p>
-
-<p><a href="https://kubernetes.io/blog/2026/12/15/sorona-statement/">Kubernetes 就 sorona.xyz 漏洞披露站点发表联合声明：仅认可两个官方渠道</a><br>Kubernetes 官方就一个名为 sorona.xyz 的网站发表联合声明。12 月 10 日，团队发现该网站把自己包装成披露 Kubernetes 与 etcd 漏洞的渠道，并为这些漏洞提供赏金；官方随后联系并要求其撤下相关内容。声明重申，报告 Kubernetes 漏洞的唯一授权渠道是通过邮件联系 Security Response Committee，或通过 HackerOne 提交；其他任何自称的披露渠道都不被认可。文章提醒社区在提交漏洞或赏金信息时认准官方途径，避免把漏洞信息交给未经授权的第三方。</p>
-
-<p><a href="https://geohot.github.io//blog/jekyll/update/2026/12/15/technofeudalism.html">geohot 谈 Technofeudalism：奇点更像割据的技术帝国，而非单一乌托邦</a><br>geohot 以一句「你以为奇点会是什么感觉？」开篇，认为 AI 带来的不是单一乌托邦，而更像封建割据式的技术帝国格局。他设想：EA 阵营会拿 AI 安全叙事进入全球地缘政治谈判桌，却未必能一统世界；马斯克式的「Elonian empire」虽以「Elon first」为纲，却倾向开放竞争与创造财富；黑客文化会以分布式方式延续自由理想；中国凭制造业与贸易仍将保持强大。其他国家则在各大帝国间选边、保留有限主权；美国可能沿党派分裂，甚至出现 AI 自治国家或自由意志主义实体国家。文章是对 AI 时代权力与地缘格局的短篇推演。</p>
+<p><a href="https://www.cncf.io/blog/2026/12/16/the-neuroinclusive-social-contract-one-year-of-neurodiversity-in-the-cloud-native-ecosystem/">CNCF 神经包容社会契约：用「何时→我们→除非」把隐性协作规则写清楚</a><br>CNCF 神经多样性社群在 KubeCon 盐湖城总结成立一年的进展，提出「神经包容社会契约」：借鉴 Open Practice Library 的 Social Contract 与 EARS 语法，把团队协作的隐性期待写成「当[触发]→我们[默认]→除非[例外]」的显式规则，例如决策会议提前 24 小时发议程（事故响应除外），让成员无需披露诊断即可充分参与。该契约集体所有、持续改进，并允许匿名反对。工作坊围绕处理、注意、感官、记忆四类摩擦点重写规则，再用「新成员第一天能否遵守、会漏掉谁、例外是否要求解释个人需求」三问压力测试。下一里程碑是扩充 CNCF 神经多样性最佳实践指南，核心理念是「默认项，而非披露」。</p>
   
 
 <h2>AI</h2>
 
 
-<p><a href="https://tonybai.com/2026/12/16/the-llm-eats-agentic-software-factory">Harness 越来越薄：大模型正在吞掉软件工厂</a><br>Harness 越来越薄，不代表工程基础设施不再重要，而是意味着越来越多原本需要人类显式设计的工程流程，开始成为模型自&gt;身的能力。当模型能够理解需求、规划任务、组织工具、调度资源、验证结果时，软件工厂就不再需要被预先设计成一条固定生产线。它可能&gt;变成模型随时可以构建、随时可以调整、随时可以销毁的一套“动态生产系统”。未来的软件工程师，或许只需要告诉 AI 要做什么，在关键节&gt;点进行审批，最后验收交付物。软件生产的 End-to-End 自动化，可能比我们想象的更近。</p>
+<p><a href="https://mp.weixin.qq.com/s/Rue-mxGtCO5gY7h9kX9yeg">DeepSeek 编程能力暴涨，成本却只有1毛钱！</a><br>DeepSeek V4.1 Flash-1214 又给 AI 编程圈扔下一枚重磅炸弹。 12月16日，AI 模型平台 Requesty 公布了一项针对 最新DeepSeek V4.1 Flash-1214 模型的真实 Go 后端编程基准测试。 结果相当炸裂： 129 个真实 Go 后端开发任务，成功完成 113 个，成功率高达 87.6%！ 在36款模型中排名并列第4，与 Claude Sonnet 5.5、GPT-6 Astra 打成平手。</p>
 
-<p><a href="https://mp.weixin.qq.com/s/6R7pj41cgIvBdKsTeUhooQ">Skydive发布24小时，社区造出一群贾维斯</a><br>OpenAI 昨天刚发布 Skydive，不到 24 小时，GitHub 上已经出现了十几个真正尝试复刻它的开源项目。这次有意思的不是谁又套了一个大模型API，而是OpenAI 刚刚展示了一种新的Computer Use范式，开源社区就开始用自己的方式重建它。</p>
+<p><a href="https://mp.weixin.qq.com/s/CcvejXSEq8_2zgePyM1HOw">a16z 预言 2027：AI 将重写一切</a><br>如果说2026年是AI Agent走向大规模应用的一年，那么2027年，真正的变化可能才刚刚开始。 近日，硅谷顶级风投a16z Frontier发布《Big Ideas 2027》，汇集了团队对未来技术趋势的25个判断。</p>
 
-<p><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/">Google 发布 Gemini Decision 2：决策模型登顶 Artificial Analysis，79 分、延迟 120–170ms</a><br>Google 发布最新决策模型 Gemini Decision 2，在 Artificial Analysis Decision Index 上以 79 分并列第一、较上代提升 13 分，原生支持文本、图像、音频、视频与 PDF，端到端 API 延迟降至 120–170ms，价格仍是每百万输入 token 0.10 美元、输出免费。不同于逐字生成的模型，决策模型把输入与固定问题一次性直接返回各选项概率，可在毫秒级对同一输入提出数百个 yes/no、多选或量表打分问题；自上月 API 上线以来已累计完成逾 300 亿次决策。提升集中在多步推理、256K 长上下文、量表打分、多语种与原生多模态；Demo 显示 1 秒内扫描 100 份 PDF 合同、标出 97 份已签与 3 份缺签名。YouTube 用它做推荐内容质量信号，Google Shopping 用一次决策替代 10 多项质量偏好判断。</p>
+<p><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/">Google 推出 Gemini Titanium 用于前沿网络防御：SEC-bench Pro 92.2%，Chrome 发现 140 个未知漏洞</a><br>Gemini Titanium 是 Google 面向前沿网络防御推出的网络安全模型，通过 Fairwind Beacon 向经过审查的关键基础设施运营方、政府及授权安全研究伙伴开放。它用于漏洞发现、利用验证、渗透测试、补丁生成、恶意软件逆向、安全运营和 AI 红队测试等场景。文章称该模型在 SEC-bench Pro 上取得 92.2% 的 pass@1，在 ExploitBench PLUS 上实现 63.5% 的 Chrome 任意代码执行成功率；在 Chrome 测试中发现 140 个此前未知漏洞，其补丁质量在超过 97% 的案件中优于其他领先模型。Google 强调该模型面向防御性用途并设有准入审查。</p>
 
-<p><a href="https://www.anthropic.com/institute/scaling-agents">Anthropic 扩展 agent 的证据：内部同时运行约 4.3 万个 agent，超过 5300 名员工</a><br>Anthropic Institute 认为，扩展 AI agent 团队正成为提升科研与工程能力的新路径。文章总结八个月内部实践：到 2026 年 10 月，Anthropic 常用内部平台同时运行约 43,000 个 agent，远超约 5,300 名员工；约 72% 的 agent 在 10 人及以上团队中协作。研究提出「team scaling factor」衡量团队扩大带来的加速效果，发现更大团队能以较少额外算力显著缩短达成目标的时间：受控测试中 20 个 agent 比 5 个 agent 快约一倍完成训练步优化。在抗体设计、显微镜操作等科学任务中也观察到类似加速，显示 agent 团队有望推动更广泛的科学研究。</p>
-
-<p><a href="https://ai.google/static/documents/AIinScience2.0.pdf">AI in Science 2.0：百万次 Gemini 交互显示科学家每周省 8 小时，但一半时间花在核验上</a><br>Google、Google DeepMind 与 MIT FutureTech 发布 AI in Science 2.0 实证研究（原 PDF 在本环境无法直连，内容依据同日官方博客与多家报道还原）：数据涵盖逾 100 万次脱敏 Gemini 科学交互、18.5 万个 Antigravity agent 科研工作流、2.2 万多个专用科学工具，以及 1,600 余名活跃科学家调查。近五分之四的 AI 使用者称每周平均节省 8 小时，约三分之二得以挑战此前不可行的问题；74% 报告跨学科洞察增多、69% 目标更宏大、66% 研究面更广。AI 触及 94% 科学子领域、54% 科研任务（按论文常见度加权达 79%），计算机与数学高达八成、药理毒理仅约三成。约 12% 的 Antigravity 工作流调用 AlphaFold 2/3、AlphaGenome 等专用工具，呈现「通用 agent 作编排者」雏形。代价是瓶颈下移：36% 称主要瓶颈转向实验、验证与写作，37% 感到未验证假设积压，50% 把超过四分之一省下的时间用于核验输出。</p>
-
-<p><a href="https://pauldix.com/elements-of-a-software-factory">Paul Dix 论软件工厂的组成：验证能力决定 100 倍产能，而非边际改进</a><br>InfluxDB 作者 Paul Dix 给出「软件工厂」的宽泛定义：让企业创建、运营并改进所关心的软件的自动化与工具，agent 干活、人在关键处掌舵监督与批准。他列出常见架构组件：模型、agent harness（Claude Code、Codex、Pi、OpenCode 等）、工厂数据库、代码托管、沙箱、验证与核查工具、生产可观测性与挂钩、调度与工作队列、Slack/邮件等集成、审计与安全控制、MCP/API/CLI 以及各种 UI。他强调「验证与核查」是最需定制、也最关键的一块——能验证什么，就能让 agent 朝目标爬坡到多快，好的验证是 100 倍产能与普通改进的分水岭；并主张因子数据（对象存储、全文与向量索引、事件/指标/日志库）是工厂的第一要务。他还提出面向 agent 的 AUX 设计、MCP 网关与安全审计，并认为不太存在通用软件工厂，更可能是一套「starter kit」再由各组织深度定制。</p>
-
-<p><a href="https://netflixtechblog.com/isolating-observing-and-controlling-ai-agents-c8f6e4c505e7?gi=41607681a646">Netflix 如何隔离、观测与控制 AI agent：bubblewrap/seatbelt 沙箱加集中式策略</a><br>Netflix 基础设施信任开发者，agent 代开发者行动时继承了这份信任却不带判断力，且开发者可自选 harness 与模型，攻击面近乎无限。为此团队受 Anthropic Claude Sandbox 启发，用 bubblewrap（Linux）与 seatbelt（macOS）做了隔离包装层：agent 在隔离的网络/文件系统/procfs 中运行，外面由一个 MITM 代理管控 L4/L7、TLS 与 DNS 流量，以及一个管理服务协调策略下发。默认层采用 OS 原生隔离以「就近满足」开发者，高风险场景再用 VM。他们把「安全 agent」定义为有唯一身份、活动可被全舰队观测、关键策略可全局强制。文章坦承两条弯路：把策略交给各团队写（deny 过多、审计负担重）与 sandbox escalate 式的命令级授权（含糊且 agent 用得不一致），最终把策略所有权收归平台——集中收集 agent 活动、按需全局下发管控，既不牺牲开发者生产力也能提升安全。下一步是更强的 VM 隔离与无摩擦的平台级策略。</p>
+<p><a href="https://itnext.io/the-return-of-the-systems-engineer-in-the-age-of-ai-f1bab68a616c?sk=66378fecf0f6262195ea4c53197943ed">AI 时代系统工程师回归：agent 沙箱、凭据隔离与网络管控都回到 Linux 基本功</a><br>Artem Lajko 预测 2027 年系统工程师会比以往更重要：AI 降低了写软件的门槛，但会执行命令的 agent 需要沙箱、限定凭据、网络隔离与运行时安全，这些都建立在系统工程的根基上。文章指出 IDP 六年难推广的原因多是建设者缺乏产品思维（State of Platform Engineering 报告：45.3% 团队苦于开发者采用、18.3% 无可衡量成果），而 IDP 正演进为把 agent 当一等用户的 Agentic Engineering Platform。作者逐项映射需求与技能：用 Linux namespace/cgroup/microVM 做沙箱、用凭据代理与 SPIFFE 把手和钥匙分离、用 NetworkPolicy/Cilium 隔离通信、用 seccomp/AppArmor/SELinux 管控执行、用 eBPF/Falco 做运行时检测，并以 Docker Sandboxes、NVIDIA OpenShell 为例。结论是 AI 不会替代对计算、存储、网络底层原理的理解。</p>
 
 
 <h2>流行工具与项目</h2>
 
 
-<p><a href="https://github.com/abhinavxd/libredesk">abhinavxd/libredesk</a><br>Open-source, self-hosted customer support desk in a single binary. A lightweight alternative to Intercom, Zendesk, Chatwoot.</p>
-
-<p><a href="https://github.com/gofiber/fiber">gofiber/fiber</a><br>Express inspired web framework written in Go</p>
+<p><a href="https://github.com/gofiber/fiber">gofiber/fiber</a><br>⚡️ Express inspired web framework written in Go</p>
 
 <p><a href="https://github.com/aquasecurity/trivy">aquasecurity/trivy</a><br>Find vulnerabilities, misconfigurations, secrets, SBOM in containers, Kubernetes, code repositories, clouds and more</p>
 
-<p><a href="https://github.com/BaaRai/ARTEX">BaaRai/ARTEX</a><br>ARTEX: AI autonomous penetration testing system. Self-hosted, model-agnostic, evidence-backed findings. Community continuation of Autumn-27/ARTEX, AGPL-3.0.</p>
+<p><a href="https://github.com/komari-monitor/komari">komari-monitor/komari</a><br>A simple server monitor tool.</p>
 
-<p><a href="https://github.com/jiwoochris/artex-global">jiwoochris/artex-global</a><br>Global edition of ARTEX — an LLM multi-agent autonomous penetration-testing framework. English default, switchable to Korean/Chinese/Spanish/Japanese. For authorized, defensive security use only.</p>
+<p><a href="https://github.com/skyhook-io/radar">skyhook-io/radar</a><br>The missing open-source Kubernetes UI with a built-in MCP server for AI agents. See what&#39;s broken, why, and what changed. Issues, Topology, event timeline, Helm, GitOps, live service traffic, and cluster audits - all in one Go binary.</p>
 
-<p><a href="https://github.com/d2lang/d2">d2lang/d2</a><br>D2 is a modern diagram scripting language that turns text to diagrams.</p>
+<p><a href="https://github.com/vxcontrol/pentagi">vxcontrol/pentagi</a><br>Fully autonomous AI Agents system capable of performing complex penetration testing tasks</p>
 
-<p><a href="https://github.com/razeencheng/iosbackup">razeencheng/iosbackup</a><br>A self-hosted iPhone/iPad backup tool for NAS/Linux, with USB/Wi-Fi support, scheduled backups, encryption, and notifications.</p>
+<p><a href="https://github.com/seaweedfs/seaweedfs">seaweedfs/seaweedfs</a><br>SeaweedFS is a distributed storage system for object storage (S3), file systems, Iceberg table buckets, and Lance vector buckets, designed to handle billions of files with O(1) disk access and effortless horizontal scaling.</p>
 
-<p><a href="https://github.com/vshulcz/deja-vu">vshulcz/deja-vu</a><br>Zero-cloud local memory for 53 coding agents. Indexes session logs on disk, 590-token MCP schema, sub-ms search.</p>
+<p><a href="https://github.com/traefik/traefik">traefik/traefik</a><br>The Cloud Native Application Proxy</p>
 
-<p><a href="https://github.com/mikefarah/yq">mikefarah/yq</a><br>yq is a portable command-line YAML, JSON, XML, CSV, TOML, HCL and properties processor</p>
+<p><a href="https://github.com/yetone/magpie">yetone/magpie</a><br>Pool every plan you pay for — Claude, ChatGPT, Copilot, GLM Coding Plan, Kimi Code and more — and use them in any agent: Claude Code, Codex, Claude Desktop… When one runs out, the next takes over.</p>
 
-<p><a href="https://github.com/gotify/server">gotify/server</a><br>A simple server for sending and receiving messages in real-time per WebSocket. (Includes a sleek web-ui)</p>
+<p><a href="https://github.com/temporalio/temporal">temporalio/temporal</a><br>Temporal service</p>
+
+<p><a href="https://github.com/go-acme/lego">go-acme/lego</a><br>Let&#39;s Encrypt/ACME client and library written in Go</p>
 
 
 <hr/>

@@ -1,0 +1,138 @@
+
+
+<!DOCTYPE html>
+<html>
+
+<head>
+<meta charset="UTF-8">
+<title>GopherDaily</title>
+
+<style>
+
+h1, h2 {
+  background-color: #4877d9;
+  color: white;
+  padding: 5px;
+  width: 600px;
+  margin: 0 auto;
+  text-align: center;
+  margin-bottom: 15px;
+  margin-top: 15px;
+}
+
+p {
+  text-align: left;
+  margin: 0 auto;
+  margin-top: 5px;
+  width: 600px;
+}
+
+a {
+  font-weight: bold;
+}
+
+img {
+  display: block;
+  margin: 0 auto;
+}
+
+</style>
+
+	
+</head>
+
+<body>
+
+<div style="text-align: center; margin-bottom: 10px;">
+  <a href="https://gopherdaily.tonybai.com" style="margin: 0 10px;">主页</a> |
+  <a href=https://bigwhite.github.io/gopherdaily/202612/issue-20261217.html style="margin: 0 10px;">Web版</a> |
+  <a href="https://gopherdaily.tonybai.com/subscribe" style="margin: 0 10px;">订阅</a> |
+  <a href="https://gopherdaily.tonybai.com/more" style="margin: 0 10px;">归档</a> |
+  <a href="https://gopherdaily.tonybai.com/feed" style="margin: 0 10px;">Feed</a>
+</div>
+
+<img src="http://image.tonybai.com/img/202011/gopher-daily-logo.png" width="600px"/>
+
+<h1>GopherDaily</h1>
+
+<div>
+<p class="issue" style="text-align:center;">
+  <span style="text-align:center;">20261217</span>
+</p>
+<p>每日一谚：The principal value of a good idea is that it can be tested. </p>
+</div>
+
+<hr/>
+
+<h2>Go技术生态</h2>
+
+
+<p><a href="https://mp.weixin.qq.com/s/B_hLmZtsJyG67PfzdFfifQ">Go vs Rust 2026：底层对决，该选谁？</a><br>近日，PlanetScale 工程博客发表了 Ahmed Darwich 的《Go vs Rust: What happens under the hood》（https://planetscale.com/blog/go-vs-rust）。文章从编译器、二进制文件、内存管理和并发四个层面，拆解了两种语言在“表面之下”的真正区别：Go 把大量工作放到运行时，用垃圾回收器和 goroutine 调度器换取更简单的内存管理与轻松的并发，同时以跳过重型优化换取快速构建；Rust 则把这些工作提前到编译期，用借用检查器、所有权和 LLVM 优化换取可预测的性能与内存安全。</p> 
+
+<p><a href="https://dolthub.com/blog/2026-12-16-open-source-vibes/">AI 辅助 PR 成灾：写代码变便宜后，DoltHub 关闭的 PR 比合并的还多</a><br>DoltHub 撰文讨论「写代码比读代码更便宜」后开源世界的反转：编码 agent 让提交 PR 几乎零成本，但审查成本没有下降。Linux Foundation 对 234 名贡献者的调查显示，大型项目约三分之一的新增变更是低质或 AI 生成的，十分之一的项目全面禁止 AI 代码（Zig、Godot、Gentoo 等）。DoltHub 把 PR 分为三类：报 bug 并附修复、先开 issue 再提 PR、以及 AI 驱动的「路过式」PR；后者常让 agent 直接挑最新的 issue 修，人为抬高了问题优先级。附录数据显示累计 425 个 PR 只有 186 个被合并（44%）、236 个需接管，12 月上半月 79 个 PR 仅合并 29%（29%），其中 77% 是路过式。作者建议贡献者先开 issue 再提 PR。</p> 
+
+<p><a href="https://tonybai.com/2026/12/17/ai-coding-era-property-based-testing">AI 写代码的时代，为什么古老的属性测试突然火了？</a><br>AI 写代码的爆发式普及引发了新的工程危机：当 AI 编写实现与测试时共享相同的认知盲区，传统的单元测试很容易集体失效 。诞生于 2000 年前后的属性测试（PBT）由此迎来爆发式复兴——从 Anthropic 利用 Claude 自动挖出近千个 Python 缺陷，到 Datadog Ephyra 挖出 SQLite 与 PostgreSQL 潜伏数十年的陈年 Bug。本文深度拆解属性测试的三大支柱（属性、生成器、Shrinking 缩减），实战演练 Go（Rapid）与 Rust（Proptest）的落地模式，探讨“AI 提假设，机器找反例”如何重塑软件工程的验证闭环。</p> 
+
+<p><a href="https://eli.thegreenplace.net/2026/a-lean-introduction-to-dependent-types/">用 Lean 4 入门依赖类型：把长度、边界与维度写进类型，让越界访问不可表示</a><br>Eli Bendersky 的入门文章用 Lean 4 介绍依赖类型——类型可以依赖值，从而把长度、边界、维度等约束写进类型并由编译器检查。文章从 zip 两侧列表长度不一致的隐患出发，定义带长度的 Vect，展示 zipWith、replicate、duplicate 如何用类型保证长度关系；随后用带证明的 getAt 说明越界访问可以变成不可表示的状态，把运行时错误提前到编译期。之后介绍 Lean 内置的 Vector、Matrix 维度约束，以及让函数返回的零空间（nullspace）携带正确长度等进阶例子。最后简述 Curry-Howard 对应与证明擦除，说明证明可在编译后抹去、不带来运行时开销。作者称本文只是浅尝，意在给出依赖类型为何有用的动机。</p> 
+
+
+<h2>云原生技术</h2>
+
+
+<p><a href="https://kubernetes.io/blog/2026/12/16/kubernetes-v1-38-release/">Kubernetes v1.38 发布：69 项增强，Pod 原地调整资源与 DRA 可分区设备进入 Stable</a><br>Kubernetes v1.38 发布，主题为「The Lotus of the Heart」，灵感来自南印度 Kolam 几何艺术与泰米尔 Margazhi 月份，象征社区持续推动版本演进。本版共含 69 项增强：12 项毕业为 Stable、28 项进入 Beta、29 项进入 Alpha。Stable 亮点包括 Pod 级资源与原地调整、DRA 可分区设备及可消费容量、kubectl WebSocket 流式传输、informer 流式列表和 kuberc；Beta 带来工作负载感知调度、gRPC TLS 探针、Windows CPU/内存亲和性等；Alpha 引入 Dynamic Pods、每容器 ulimits、EvictionRequest API。升级时需留意 IP/CIDR 严格校验、swap 行为变化及多项旧 feature gate 被移除。</p>
+
+<p><a href="https://www.cncf.io/blog/2026/12/17/instrumenting-spring-boot-4-with-the-opentelemetry-starter-and-micrometer/">Spring Boot 4 可观测性实操：两个 OpenTelemetry starter 的区别与 Micrometer Observation 选型</a><br>文章指出 Spring Boot 4 的 spring-boot-starter-opentelemetry 与社区的 opentelemetry-spring-boot-starter 虽然都支持 OTLP，但装配路径和属性不同，必须先选定一套再复制依赖与配置，避免混用。在 Spring 托管的可观测性场景中，应优先用 Micrometer Observation 表达业务操作，通过 ObservationConvention 定义操作名与低基数标签；仅在已有契约或跨语言一致性要求时才直接用 OpenTelemetry API。关键配置包括 OTLP traces/metrics 的 endpoint、transport、采样率与导出间隔，并要验证指标名、单位、父子关系、基数控制以及 Collector 的实际接收路径。</p>
+
+<p><a href="https://blog.github.com/ai-and-ml/github-copilot/how-to-use-evals-to-make-github-copilot-more-effective/">用 eval 驱动开发 Copilot skill：先写评测、再写技能、跨模型反复验证</a><br>GitHub 官方分步指南介绍如何用 GitHub Copilot Evals 提升 skill 效果：eval 会运行任务并把结果与预期对比，从而检验 skill 在不同输入、不同模型下是否每一步都做对。流程是先定义任务与成功标准（含真实输入和曾需要纠正的案例），再创建由 stimuli（测试用例）和 graders（评分规则）组成的 eval，然后写 skill 让 eval 通过；对每个失败判断该改 skill 还是 eval，逐项聚焦改进后重跑，通过后再额外跑三次确认稳定性。还可横向比较多个模型的通过率、是否加载 skill、耗时、token 与成本。底层由 Vally 驱动，运行会消耗 AI credits，默认需人工批准。</p>
+
+<p><a href="https://www.cncf.io/blog/2026/12/16/the-neuroinclusive-social-contract-one-year-of-neurodiversity-in-the-cloud-native-ecosystem/">CNCF 神经包容社会契约：用「何时→我们→除非」把隐性协作规则写清楚</a><br>CNCF 神经多样性社群在 KubeCon 盐湖城总结成立一年的进展，提出「神经包容社会契约」：借鉴 Open Practice Library 的 Social Contract 与 EARS 语法，把团队协作的隐性期待写成「当[触发]→我们[默认]→除非[例外]」的显式规则，例如决策会议提前 24 小时发议程（事故响应除外），让成员无需披露诊断即可充分参与。该契约集体所有、持续改进，并允许匿名反对。工作坊围绕处理、注意、感官、记忆四类摩擦点重写规则，再用「新成员第一天能否遵守、会漏掉谁、例外是否要求解释个人需求」三问压力测试。下一里程碑是扩充 CNCF 神经多样性最佳实践指南，核心理念是「默认项，而非披露」。</p>
+  
+
+<h2>AI</h2>
+
+
+<p><a href="https://mp.weixin.qq.com/s/Rue-mxGtCO5gY7h9kX9yeg">DeepSeek 编程能力暴涨，成本却只有1毛钱！</a><br>DeepSeek V4.1 Flash-1214 又给 AI 编程圈扔下一枚重磅炸弹。 12月16日，AI 模型平台 Requesty 公布了一项针对 最新DeepSeek V4.1 Flash-1214 模型的真实 Go 后端编程基准测试。 结果相当炸裂： 129 个真实 Go 后端开发任务，成功完成 113 个，成功率高达 87.6%！ 在36款模型中排名并列第4，与 Claude Sonnet 5.5、GPT-6 Astra 打成平手。</p>
+
+<p><a href="https://mp.weixin.qq.com/s/CcvejXSEq8_2zgePyM1HOw">a16z 预言 2027：AI 将重写一切</a><br>如果说2026年是AI Agent走向大规模应用的一年，那么2027年，真正的变化可能才刚刚开始。 近日，硅谷顶级风投a16z Frontier发布《Big Ideas 2027》，汇集了团队对未来技术趋势的25个判断。</p>
+
+<p><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/">Google 推出 Gemini Titanium 用于前沿网络防御：SEC-bench Pro 92.2%，Chrome 发现 140 个未知漏洞</a><br>Gemini Titanium 是 Google 面向前沿网络防御推出的网络安全模型，通过 Fairwind Beacon 向经过审查的关键基础设施运营方、政府及授权安全研究伙伴开放。它用于漏洞发现、利用验证、渗透测试、补丁生成、恶意软件逆向、安全运营和 AI 红队测试等场景。文章称该模型在 SEC-bench Pro 上取得 92.2% 的 pass@1，在 ExploitBench PLUS 上实现 63.5% 的 Chrome 任意代码执行成功率；在 Chrome 测试中发现 140 个此前未知漏洞，其补丁质量在超过 97% 的案件中优于其他领先模型。Google 强调该模型面向防御性用途并设有准入审查。</p>
+
+<p><a href="https://itnext.io/the-return-of-the-systems-engineer-in-the-age-of-ai-f1bab68a616c?sk=66378fecf0f6262195ea4c53197943ed">AI 时代系统工程师回归：agent 沙箱、凭据隔离与网络管控都回到 Linux 基本功</a><br>Artem Lajko 预测 2027 年系统工程师会比以往更重要：AI 降低了写软件的门槛，但会执行命令的 agent 需要沙箱、限定凭据、网络隔离与运行时安全，这些都建立在系统工程的根基上。文章指出 IDP 六年难推广的原因多是建设者缺乏产品思维（State of Platform Engineering 报告：45.3% 团队苦于开发者采用、18.3% 无可衡量成果），而 IDP 正演进为把 agent 当一等用户的 Agentic Engineering Platform。作者逐项映射需求与技能：用 Linux namespace/cgroup/microVM 做沙箱、用凭据代理与 SPIFFE 把手和钥匙分离、用 NetworkPolicy/Cilium 隔离通信、用 seccomp/AppArmor/SELinux 管控执行、用 eBPF/Falco 做运行时检测，并以 Docker Sandboxes、NVIDIA OpenShell 为例。结论是 AI 不会替代对计算、存储、网络底层原理的理解。</p>
+
+
+<h2>流行工具与项目</h2>
+
+
+<p><a href="https://github.com/gofiber/fiber">gofiber/fiber</a><br>⚡️ Express inspired web framework written in Go</p>
+
+<p><a href="https://github.com/aquasecurity/trivy">aquasecurity/trivy</a><br>Find vulnerabilities, misconfigurations, secrets, SBOM in containers, Kubernetes, code repositories, clouds and more</p>
+
+<p><a href="https://github.com/komari-monitor/komari">komari-monitor/komari</a><br>A simple server monitor tool.</p>
+
+<p><a href="https://github.com/skyhook-io/radar">skyhook-io/radar</a><br>The missing open-source Kubernetes UI with a built-in MCP server for AI agents. See what&#39;s broken, why, and what changed. Issues, Topology, event timeline, Helm, GitOps, live service traffic, and cluster audits - all in one Go binary.</p>
+
+<p><a href="https://github.com/vxcontrol/pentagi">vxcontrol/pentagi</a><br>Fully autonomous AI Agents system capable of performing complex penetration testing tasks</p>
+
+<p><a href="https://github.com/seaweedfs/seaweedfs">seaweedfs/seaweedfs</a><br>SeaweedFS is a distributed storage system for object storage (S3), file systems, Iceberg table buckets, and Lance vector buckets, designed to handle billions of files with O(1) disk access and effortless horizontal scaling.</p>
+
+<p><a href="https://github.com/traefik/traefik">traefik/traefik</a><br>The Cloud Native Application Proxy</p>
+
+<p><a href="https://github.com/yetone/magpie">yetone/magpie</a><br>Pool every plan you pay for — Claude, ChatGPT, Copilot, GLM Coding Plan, Kimi Code and more — and use them in any agent: Claude Code, Codex, Claude Desktop… When one runs out, the next takes over.</p>
+
+<p><a href="https://github.com/temporalio/temporal">temporalio/temporal</a><br>Temporal service</p>
+
+<p><a href="https://github.com/go-acme/lego">go-acme/lego</a><br>Let&#39;s Encrypt/ACME client and library written in Go</p>
+
+
+<hr/>
+
+<div>
+<p>编辑:Tony Bai</p>
+<p>编辑主页:<a href="https://tonybai.com">tonybai.com</a></p>
+<p>GopherDaily项目:<a href="https://github.com/bigwhite/gopherdaily">github.com/bigwhite/gopherdaily</a></p>
+<p>Copyright 2019-2024 GopherDaily</p> 
+</div>
+
+</body>
+</html>
+
