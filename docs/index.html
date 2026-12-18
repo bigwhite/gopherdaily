@@ -45,7 +45,7 @@ img {
 
 <div style="text-align: center; margin-bottom: 10px;">
   <a href="https://gopherdaily.tonybai.com" style="margin: 0 10px;">主页</a> |
-  <a href=https://bigwhite.github.io/gopherdaily/202612/issue-20261217.html style="margin: 0 10px;">Web版</a> |
+  <a href=https://bigwhite.github.io/gopherdaily/202612/issue-20261218.html style="margin: 0 10px;">Web版</a> |
   <a href="https://gopherdaily.tonybai.com/subscribe" style="margin: 0 10px;">订阅</a> |
   <a href="https://gopherdaily.tonybai.com/more" style="margin: 0 10px;">归档</a> |
   <a href="https://gopherdaily.tonybai.com/feed" style="margin: 0 10px;">Feed</a>
@@ -57,9 +57,9 @@ img {
 
 <div>
 <p class="issue" style="text-align:center;">
-  <span style="text-align:center;">20261217</span>
+  <span style="text-align:center;">20261218</span>
 </p>
-<p>每日一谚：The principal value of a good idea is that it can be tested. </p>
+<p>每日一谚：The bigger the interface, the weaker the abstraction. </p>
 </div>
 
 <hr/>
@@ -67,61 +67,81 @@ img {
 <h2>Go技术生态</h2>
 
 
-<p><a href="https://mp.weixin.qq.com/s/B_hLmZtsJyG67PfzdFfifQ">Go vs Rust 2026：底层对决，该选谁？</a><br>近日，PlanetScale 工程博客发表了 Ahmed Darwich 的《Go vs Rust: What happens under the hood》（https://planetscale.com/blog/go-vs-rust）。文章从编译器、二进制文件、内存管理和并发四个层面，拆解了两种语言在“表面之下”的真正区别：Go 把大量工作放到运行时，用垃圾回收器和 goroutine 调度器换取更简单的内存管理与轻松的并发，同时以跳过重型优化换取快速构建；Rust 则把这些工作提前到编译期，用借用检查器、所有权和 LLVM 优化换取可预测的性能与内存安全。</p> 
+<p><a href="https://mp.weixin.qq.com/s/DEgtLqr_3AXS7F7svJCIig">Go 1.28 RC1 发布：构建提速20%</a><br>此前我们已经对 Go 1.28 的主要新特性做过前瞻。这次不再重复介绍，而是挑选几个此前容易被忽略、但对 Go 生态长期发展意义重大的变化。编译速度：一次构建快了20%。目标文件缩小20%：不只是省磁盘。</p> 
 
-<p><a href="https://dolthub.com/blog/2026-12-16-open-source-vibes/">AI 辅助 PR 成灾：写代码变便宜后，DoltHub 关闭的 PR 比合并的还多</a><br>DoltHub 撰文讨论「写代码比读代码更便宜」后开源世界的反转：编码 agent 让提交 PR 几乎零成本，但审查成本没有下降。Linux Foundation 对 234 名贡献者的调查显示，大型项目约三分之一的新增变更是低质或 AI 生成的，十分之一的项目全面禁止 AI 代码（Zig、Godot、Gentoo 等）。DoltHub 把 PR 分为三类：报 bug 并附修复、先开 issue 再提 PR、以及 AI 驱动的「路过式」PR；后者常让 agent 直接挑最新的 issue 修，人为抬高了问题优先级。附录数据显示累计 425 个 PR 只有 186 个被合并（44%）、236 个需接管，12 月上半月 79 个 PR 仅合并 29%（29%），其中 77% 是路过式。作者建议贡献者先开 issue 再提 PR。</p> 
+<p><a href="https://tonybai.com/2026/12/18/yaegi-v2-complete-go-interpreter">号称最完整的 Go 解释器：Yaegi v2 如何逼近原生 Go？</a><br>Yaegi v2 是一次值得 Go 开发者关注的解释器架构升级。通过复用 Go 官方工具链完成语法解析和类型检查，再将 SSA 转换&gt;为寄存器字节码交由 VM 执行，它显著缩小了传统解释器与 Go 编译执行之间的语义差距。本文深入剖析 Yaegi v2 的架构、语言兼容性、反&gt;射支持、性能、安全机制，并通过完整代码演示如何在 Go 程序中嵌入这一新一代 Go 解释器。</p> 
 
-<p><a href="https://tonybai.com/2026/12/17/ai-coding-era-property-based-testing">AI 写代码的时代，为什么古老的属性测试突然火了？</a><br>AI 写代码的爆发式普及引发了新的工程危机：当 AI 编写实现与测试时共享相同的认知盲区，传统的单元测试很容易集体失效 。诞生于 2000 年前后的属性测试（PBT）由此迎来爆发式复兴——从 Anthropic 利用 Claude 自动挖出近千个 Python 缺陷，到 Datadog Ephyra 挖出 SQLite 与 PostgreSQL 潜伏数十年的陈年 Bug。本文深度拆解属性测试的三大支柱（属性、生成器、Shrinking 缩减），实战演练 Go（Rapid）与 Rust（Proptest）的落地模式，探讨“AI 提假设，机器找反例”如何重塑软件工程的验证闭环。</p> 
+<p><a href="https://go.dev/blog/go-256ecc-pqc">Go 应对 NSA 后量子警告：默认弃用 256 位 ECC，TLS 握手 CPU 增加 26%-175%</a><br>针对 NSA 2026 年 12 月 2 日要求立即向后量子密码迁移的通告，Go 团队建议升级到 Go 1.27.5/1.26.12。Go Checksum Database 透明日志现同时带 Ed25519 与 ML-DSA-44 签名，新版 cmd/go 下载模块时两项都校验。自这三个版本起，crypto/tls 客户端协商 TLS 1.3 时只发送 X25519MLKEM768 与 P-384 key share，默认优先 P-384/P-521 而非 X25519/P-256，可用 tlsdemote256ecc=0 恢复。代价是客户端 CPU 上升：连 PQ 服务器增加 26%-33%，连其他 TLS 1.3 服务器 110%-147%，连 TLS 1.2 服务器 129%-175%；tlskex=pq/tlskex=no256ecc 可强制更严格策略。SSH 侧 x/crypto/ssh 已优先 mlkem768x25519-sha256 并支持 ML-DSA 主机密钥，同时给出 FIPS 140-3 v1.26.0 模块与向后兼容提示。</p> 
 
-<p><a href="https://eli.thegreenplace.net/2026/a-lean-introduction-to-dependent-types/">用 Lean 4 入门依赖类型：把长度、边界与维度写进类型，让越界访问不可表示</a><br>Eli Bendersky 的入门文章用 Lean 4 介绍依赖类型——类型可以依赖值，从而把长度、边界、维度等约束写进类型并由编译器检查。文章从 zip 两侧列表长度不一致的隐患出发，定义带长度的 Vect，展示 zipWith、replicate、duplicate 如何用类型保证长度关系；随后用带证明的 getAt 说明越界访问可以变成不可表示的状态，把运行时错误提前到编译期。之后介绍 Lean 内置的 Vector、Matrix 维度约束，以及让函数返回的零空间（nullspace）携带正确长度等进阶例子。最后简述 Curry-Howard 对应与证明擦除，说明证明可在编译后抹去、不带来运行时开销。作者称本文只是浅尝，意在给出依赖类型为何有用的动机。</p> 
+<p><a href="https://internals-for-interns.com/posts/analyzers-and-go-vet/">拆解 go vet：22 行入口背后的 35 个 analyzer、跨包 Fact 传递与 unitchecker 流程</a><br>文章解析 Go vet 的内部机制：vet 本体只是约 22 行的入口，真正检查来自 vet.Suite 中的 35 个 analyzer。分析器基于 go/analysis.Analyzer，通过 Requires 共享同一包内的分析结果（如 inspect 提供 AST 遍历），通过 FactTypes 与 ExportObjectFact 跨包传递事实（例如识别 logger.Logf 是 printf wrapper）。作者以 assign 和 printf 为例演示如何编写分析器：获取 inspector、查找 AST 节点、结合类型信息检查并 Report。go vet 按包生成 action、准备 vet.cfg、查缓存，再由 unitchecker.Main 解析、类型检查、解码 facts 并并行运行分析器。</p> 
+
+<p><a href="https://blog.magnolia-ca.eu/hello/">Geomys 在欧洲建免费后量子 CA Magnolia：用 Merkle Tree 证书把链从 13.3KB 压到 2.3KB</a><br>Geomys 宣布在欧洲运营公共后量子证书颁发机构 Magnolia，通过 ACME 全球免费签发 Merkle Tree Certificates（MTC），无需单独注册，目标是成为主流 ACME 客户端的内置选项。后量子签名与公钥体积远大于经典算法，传统 ML-DSA-44 证书链加 CT 约 13.3KB，而等价 MTC 可小到 2300 字节，因此各大浏览器视 MTC 为 Web PKI 迁移方向。团队由 Filippo Valsorda、Daniel McCarney、Ryan Sleevi、Ben Cartwright-Cox 组成，使用 Crypto4A 的 HSM（FIPS 140-3 Level 3、后量子证明能力），并计划开发有状态透明日志感知签名，防止即使 CA 被攻破也无法对 MTC 透明日志隐瞒证书。</p> 
+
+<p><a href="https://rakyll.org/limits/">Jaana Dogan 谈代码生成的边界：难的是判断做什么、删什么与说「不」</a><br>Jaana Dogan（rakyll）回应一年多来编码 agent 的飞速进步，认为编程并未终结，但工作重心变了：编码只占一部分，更多时间花在探索想法、与人协作、维持系统运行和决定到底要构建什么。她列出 agent 仍难替代的部分：处理最模糊的问题与接口/组件设计；在大系统中「连接点」、判断该往哪里协作；从用户真实问题和自身领域里发现值得做的东西；预判约束与系统会从哪里崩溃；删除冗余层简化系统；以及最难的说「不」——在几十个点子里判断时机与focus是否正确。她承认快速变化正让所有人倦怠，但建议积累能找到持久价值的直觉：项目每季度都在重写，而经验会留下；同时提醒「做个好人」，因为人们记得合作愉快的团队。</p> 
 
 
 <h2>云原生技术</h2>
 
 
-<p><a href="https://kubernetes.io/blog/2026/12/16/kubernetes-v1-38-release/">Kubernetes v1.38 发布：69 项增强，Pod 原地调整资源与 DRA 可分区设备进入 Stable</a><br>Kubernetes v1.38 发布，主题为「The Lotus of the Heart」，灵感来自南印度 Kolam 几何艺术与泰米尔 Margazhi 月份，象征社区持续推动版本演进。本版共含 69 项增强：12 项毕业为 Stable、28 项进入 Beta、29 项进入 Alpha。Stable 亮点包括 Pod 级资源与原地调整、DRA 可分区设备及可消费容量、kubectl WebSocket 流式传输、informer 流式列表和 kuberc；Beta 带来工作负载感知调度、gRPC TLS 探针、Windows CPU/内存亲和性等；Alpha 引入 Dynamic Pods、每容器 ulimits、EvictionRequest API。升级时需留意 IP/CIDR 严格校验、swap 行为变化及多项旧 feature gate 被移除。</p>
+<p><a href="https://blog.cloudflare.com/radar-2026-year-in-review/">Cloudflare Radar 2026 年度回顾：60% HTML 请求来自机器人，73% HTTPS 已受后量子保护</a><br>Cloudflare Radar 2026 年度回顾显示互联网是现实世界的实时镜像：世界杯决赛带动 48 个参赛国的人类流量比日常高 4%，日食期间冰岛、西班牙、葡萄牙流量分别下降 47%、36%、29%。自动化流量继续扩张，HTML 请求中约 60% 来自机器人，搜索爬虫与 AI 训练爬虫分别占已验证机器人流量的 19% 和 18%。约 12% 国家出现新的头部网络，Starlink 进入 114 个国家和地区的前五大运营商。安全方面，73% 的 HTTPS 连接已受后量子加密保护，70% 的 IPv4 路由由 ROA 覆盖。全年 137 次中断中约四分之三源于电力故障、战争或政府命令，而非网络自身问题。</p>
 
-<p><a href="https://www.cncf.io/blog/2026/12/17/instrumenting-spring-boot-4-with-the-opentelemetry-starter-and-micrometer/">Spring Boot 4 可观测性实操：两个 OpenTelemetry starter 的区别与 Micrometer Observation 选型</a><br>文章指出 Spring Boot 4 的 spring-boot-starter-opentelemetry 与社区的 opentelemetry-spring-boot-starter 虽然都支持 OTLP，但装配路径和属性不同，必须先选定一套再复制依赖与配置，避免混用。在 Spring 托管的可观测性场景中，应优先用 Micrometer Observation 表达业务操作，通过 ObservationConvention 定义操作名与低基数标签；仅在已有契约或跨语言一致性要求时才直接用 OpenTelemetry API。关键配置包括 OTLP traces/metrics 的 endpoint、transport、采样率与导出间隔，并要验证指标名、单位、父子关系、基数控制以及 Collector 的实际接收路径。</p>
+<p><a href="https://ceph.io/en/news/blog/2026/v21-2-1-umbrella-released/">Ceph v21.2.1 Umbrella 发布：首个回溯版本，修复 OSD/PG/BlueStore 等并重申不支持降级</a><br>Ceph v21.2.1 是 Umbrella 系列的首个回溯版本，官方建议所有用户升级。更新覆盖 cephadm/Orchestrator、RADOS/OSD、BlueStore、NVMe-oF、RBD、RGW、Dashboard、CephFS/MDS 以及构建打包多方面。关键修复包括修正 v21.2.0 的 ceph_release=dev 与默认 ceph-ci 镜像问题、OSD spec 配置应用、MGR 端口同步、PG 自动扩缩、BlueStore 日志与分配器处理、RBD 缓存竞态、RGW 多站点同步与 s3select 弃用、MDS rejoin 卡死等。升级需注意 S3 Select 已禁用并弃用，且文档明确 Ceph 不支持降级。</p>
 
-<p><a href="https://blog.github.com/ai-and-ml/github-copilot/how-to-use-evals-to-make-github-copilot-more-effective/">用 eval 驱动开发 Copilot skill：先写评测、再写技能、跨模型反复验证</a><br>GitHub 官方分步指南介绍如何用 GitHub Copilot Evals 提升 skill 效果：eval 会运行任务并把结果与预期对比，从而检验 skill 在不同输入、不同模型下是否每一步都做对。流程是先定义任务与成功标准（含真实输入和曾需要纠正的案例），再创建由 stimuli（测试用例）和 graders（评分规则）组成的 eval，然后写 skill 让 eval 通过；对每个失败判断该改 skill 还是 eval，逐项聚焦改进后重跑，通过后再额外跑三次确认稳定性。还可横向比较多个模型的通过率、是否加载 skill、耗时、token 与成本。底层由 Vally 驱动，运行会消耗 AI credits，默认需人工批准。</p>
+<p><a href="https://centricular.com/devlog/2026-12/imagers/">GStreamer 新 imagers 插件：效仿 Chromium 用 Rust image-rs 解码不信任输入</a><br>Centricular 的 Amy 介绍 GStreamer 1.30 将引入的新 imagers 插件，取代长期使用的 gdkpixbuf 插件。后者的问题包括：gdk-pixbuf 持续移除小众格式支持而项目没跟上；它明确不面向不可信输入，且新版的 Rust/Glycin 进程外沙箱仅支持 Linux、带来额外 I/O 开销，而 GStreamer 下游通常已自行沙箱。受微软在 EuroConf 2026 上加固 Chromium 图像解码流水线的启发，新插件基于与 Chromium 相同的 image-rs 生态（image 处理主流格式、image-extras 处理小众/过时格式），从 gdkpixbufoverlay 的重新实现扩展为完整图像摄取套件，提供 imagersdec（静态图）、animatedimagersdec（动画图）与 imagersoverlay 三个元素。</p>
 
-<p><a href="https://www.cncf.io/blog/2026/12/16/the-neuroinclusive-social-contract-one-year-of-neurodiversity-in-the-cloud-native-ecosystem/">CNCF 神经包容社会契约：用「何时→我们→除非」把隐性协作规则写清楚</a><br>CNCF 神经多样性社群在 KubeCon 盐湖城总结成立一年的进展，提出「神经包容社会契约」：借鉴 Open Practice Library 的 Social Contract 与 EARS 语法，把团队协作的隐性期待写成「当[触发]→我们[默认]→除非[例外]」的显式规则，例如决策会议提前 24 小时发议程（事故响应除外），让成员无需披露诊断即可充分参与。该契约集体所有、持续改进，并允许匿名反对。工作坊围绕处理、注意、感官、记忆四类摩擦点重写规则，再用「新成员第一天能否遵守、会漏掉谁、例外是否要求解释个人需求」三问压力测试。下一里程碑是扩充 CNCF 神经多样性最佳实践指南，核心理念是「默认项，而非披露」。</p>
+<p><a href="https://devblogs.microsoft.com/typescript/announcing-typescript-7-1/">TypeScript 7.1 发布：Source Phase Imports、--target es2026 稳定，新增模块化 API 与 WASM 实验支持</a><br>TypeScript 7.1 正式发布，新增 ambient 模块中的 import attributes 支持、Source Phase Imports、稳定的 --target es2026 以及多项 ES2026/ESNext 库方法。新版引入模块化 API、快照与文件系统 API、Content Mappers，增强 Vue、Astro、Svelte 等嵌入语言工具体验，并支持实验性 WebAssembly。性能方面显著降低内存占用并提升构建速度。破坏性变化包括对分布式类型参数更严格的约束检查以及 DOM lib.d.ts 更新，升级时需留意类型检查更严格带来的编译错误。</p>
+
+<p><a href="https://www.phoronix.com/news/Linux-Faster-Program-Loading">Linux 程序加载提速 2.7-11 倍：Mold 作者与东大研究者重划 linker/loader/内核分工</a><br>高速链接器 Mold 的作者 Rui Ueyama 与东京大学研究者 Takahiro Shinagawa 探索加速 Linux 程序加载，原型让 Clang、Node.js、GIMP、Wireshark、LibreOffice、FFmpeg、Blender 等 12 个程序的加载快 2.7-11 倍。问题根源是依赖大量或巨大共享库的程序在文件已进页缓存时仍可能耗时 100 毫秒以上：loader 串行构建完整内存镜像，而进程往往只用其中一小部分。做法是重新划分 linker、loader 与内核的工作：链接器记录每个导入符号由哪个库定义，使 loader 无需搜索；链接器以内核可应用的格式存放重定位，由内核在页面首次访问时应用；loader 用多线程完成剩余的映射与符号解析。扩展的 ELF 兼容 ASLR，产物在未修改的 Linux 上仍可加载（只是没有加速）。FFmpeg 从 104 毫秒降到 20 毫秒，退出时私有脏页减少 26%-76%。</p>
+
+<p><a href="https://seangoedecke.com/the-internet-didnt-get-worse-you-just-got-old/">互联网没变差，只是你老了：怀旧的是青春体验，小众社区从未消失</a><br>Sean Goedecke 借 xkcd 漫画《Internet Friends》引发的怀旧潮指出：人们怀念的论坛、IRC、内部梗与初遇新思想的兴奋，本质上不是「旧互联网」的特性，而是「青少年时期」的特性——那一代人通过 phpBB 和 IRC 经历的事，下一代通过 Reddit、YouTube，这一代通过 Discord、Twitch，后代还会用更奇怪的方式，需求不会消失。他提醒怀旧很危险：会美化过去真正糟糕的部分，2000 年代互联网充斥厌女、鄙视文化与 gatekeeping。小众匿名社区今天依然存在（如 2003 年运营至今的 4chan），只是人们迁往审核更好的平台有其原因；如今发现小社群反而从未如此容易。真正的答案是在心中培养孩童般的好奇，而不是去造一个 PGP 签名的加密社交平台。</p>
+
+<p><a href="https://kubernetes.io/blog/2026/12/17/kubernetes-v1-38-workload-aware-scheduling/">Kubernetes v1.38 工作负载感知调度进入 Beta：拓扑感知调度与 CompositePodGroup API 毕业</a><br>AI/ML 训练、批处理等分布式工作负载要求调度器把一组 Pod 当作一个整体：要么全部放置要么都不放、在网络上彼此靠近、作为整体而非逐个 Pod 被抢占。自 v1.35 起，Workload-Aware Scheduling（WAS）致力于把这些能力逐步加入 kube-scheduler。在 Kubernetes v1.38 中，拓扑感知调度与 CompositePodGroup API 毕业到 Beta，与此前的 gang scheduling 等能力一起，为分布式工作负载提供成组调度、拓扑亲和与整体抢占支持。</p>
+
+<p><a href="https://www.docker.com/blog/docker-sandboxes-cline/">Docker Sandboxes 支持 Cline：改动隔离在私有 Git 克隆，可逐提交审阅后再落地</a><br>Docker 发布如何在沙箱中运行 Cline 的指南：即便开启 auto-approve，Cline 的改动也会保存在私有 Git 克隆中，开发者可以在其进入真实工作区之前逐个 commit 审阅。这一模式把「让 agent 自动批准工具调用」与「保护用户文件」解耦，兼顾自动化效率与人工把关，让高风险的自动编辑先经过 diff 审核再合并。</p>
+
+<p><a href="https://www.docker.com/blog/docker-sandboxes-built-in-inference/">Docker Sandboxes 内置推理：无需 API 密钥即可使用主流开放权重模型</a><br>Docker Sandboxes 现内置推理能力，开发者无需配置 API 密钥，也无需管理外部推理账号，就能直接访问领先的开放权重模型。这让在沙箱中运行的编码 agent 或应用可以即时调用模型能力，降低本地 AI 工作流的接入门槛与密钥管理负担。</p>
+
+<p><a href="https://tailscale.com/blog/rune-remote-workspace-tsnet">Rune 1.4 集成 Tailscale：通过 tailnet 随处打开工作站，可以合上笔记本了</a><br>Tailscale 介绍 Rune 1.4 的 Tailscale 集成：Rune 工作区现在可以通过用户的 tailnet 打开，于是可以合上笔记本、在任何地点继续工作。该集成借助 Tailscale 的安全网络连接，把远程开发工作区的访问纳入既有 tailnet 的身份与权限体系，无需额外暴露公网入口。</p>
+
+<p><a href="https://geohot.github.io//blog/jekyll/update/2026/12/17/coming-with-you.html">geohot 发布《I&#39;m Coming With You》：用一首歌回应 AI 时代的「拒绝变得无关紧要」</a><br>geohot 发布短文《I&#39;M COMING WITH YOU》，以一首用 Suno 与 Astra 6.3 生成的歌曲开篇，并引用 1909 年《未来主义宣言》表达态度。他列出一组自认矛盾却都相信的信条：想赢、想有比自己更伟大的东西存在、想为其存在负责、拒绝变得无关紧要，也欢迎可能让自己变得无关紧要的事物的到来。他承认这更像动态混合均衡而非公理，并以「我们终究会被自己的孩子取代」作比，表示自己不打算被落下，尽管还不知道如何、何时实现，以及另一侧出现的还是不是「我」。</p>
   
 
 <h2>AI</h2>
 
 
-<p><a href="https://mp.weixin.qq.com/s/Rue-mxGtCO5gY7h9kX9yeg">DeepSeek 编程能力暴涨，成本却只有1毛钱！</a><br>DeepSeek V4.1 Flash-1214 又给 AI 编程圈扔下一枚重磅炸弹。 12月16日，AI 模型平台 Requesty 公布了一项针对 最新DeepSeek V4.1 Flash-1214 模型的真实 Go 后端编程基准测试。 结果相当炸裂： 129 个真实 Go 后端开发任务，成功完成 113 个，成功率高达 87.6%！ 在36款模型中排名并列第4，与 Claude Sonnet 5.5、GPT-6 Astra 打成平手。</p>
+<p><a href="https://mistral.ai/news/mistral-5/">Mistral 5 Nano/Flash 发布：95B 与 422B 开源模型，Flash 每百万输出 token 0.6 美元</a><br>Mistral 发布与 NVIDIA 及 Nemotron 联盟合作开发的 Mistral 5 系列预览版（代号 NemoChonks），含 Nano 与 Flash 两款开放权重 MoE 模型。Nano 为 95B 参数（7B 激活），可在单张 Hopper GPU 上运行，在代理式网络防御与漏洞修补测试中表现突出，对恶意请求拒绝率业界最高；Flash 为 422B（24B 激活），AA 智能指数得 40.4，性能对标 DeepSeek、GLM、Qwen 最新模型。在 Mistral 用 200 个未污染 PR 构建的内部编码评测中，Flash 解题率从一年前的 6%（Devstral 2）经 60%（Large 4）升至 77%，接近 Claude Opus 5.5；在 301 项多轮知识与编码任务上比 Large 4 高 45 个百分点。第三方 Surge AI 盲测中 Flash 对 Kimi K3.1 胜率 68%、对 DeepSeek-Flash-4.1 胜率 64%。预览定价 Flash 输入 0.21 美元/百万 token、输出 0.60 美元，Nano 为 0.105 与 0.30，采用 Mistral Ecosystem Open-Weight 5 许可证。</p>
 
-<p><a href="https://mp.weixin.qq.com/s/CcvejXSEq8_2zgePyM1HOw">a16z 预言 2027：AI 将重写一切</a><br>如果说2026年是AI Agent走向大规模应用的一年，那么2027年，真正的变化可能才刚刚开始。 近日，硅谷顶级风投a16z Frontier发布《Big Ideas 2027》，汇集了团队对未来技术趋势的25个判断。</p>
+<p><a href="https://opencode.ai/changelog/v2.6.0">OpenCode v2.6.0 弃用 Electron 转向 Rust/Rune：性能最高提升 100 倍</a><br>OpenCode v2.6.0（Goodbye Electron: Native Desktop and Web on Rune）把桌面端从 Electron 迁移到 Rust 与 Rune，官方称性能最高提升 100 倍，内存占用与安装包体积显著降低，并支持从 v2.5.1 自动迁移、在浏览器中运行同一应用。新版本加入 Psychoscript GUI 插件、Automations Workbench、子代理二级默认嵌套、标签拖出与重开窗口、图片与视频生成增强、GPT-6.3 Astra 系统提示与缓存统计、内置浏览器静音控制以及更小的增量更新。修复涵盖安全、媒体下载、上下文压缩、自动化稳定性、MCP、多服务器状态隔离、终端体验与 SDK 关闭流程等。</p>
 
-<p><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/">Google 推出 Gemini Titanium 用于前沿网络防御：SEC-bench Pro 92.2%，Chrome 发现 140 个未知漏洞</a><br>Gemini Titanium 是 Google 面向前沿网络防御推出的网络安全模型，通过 Fairwind Beacon 向经过审查的关键基础设施运营方、政府及授权安全研究伙伴开放。它用于漏洞发现、利用验证、渗透测试、补丁生成、恶意软件逆向、安全运营和 AI 红队测试等场景。文章称该模型在 SEC-bench Pro 上取得 92.2% 的 pass@1，在 ExploitBench PLUS 上实现 63.5% 的 Chrome 任意代码执行成功率；在 Chrome 测试中发现 140 个此前未知漏洞，其补丁质量在超过 97% 的案件中优于其他领先模型。Google 强调该模型面向防御性用途并设有准入审查。</p>
+<p><a href="https://www.pi.website/blog/pi1">Physical Intelligence 发布 π1：动作原生多模态预训练，机器人任务时域从 39 秒延伸到近 7 分钟</a><br>π1 是 Physical Intelligence 推出的通用机器人基础模型，采用「动作原生多模态预训练」，把机器人动作与图像、视频、语言同等纳入训练，使模型同时具备世界理解与物理执行能力。其核心优势是长时程任务控制：结合任务级与运动级推理、视频生成和基于优势条件的强化学习，完成复杂操作。评测显示 π1 的物理任务时域接近 7 分钟，远超 π0.7 的 39 秒；在 8B 参数理解骨干下，仍在任务规划、指代表达与空间理解基准上保持竞争力。</p>
 
-<p><a href="https://itnext.io/the-return-of-the-systems-engineer-in-the-age-of-ai-f1bab68a616c?sk=66378fecf0f6262195ea4c53197943ed">AI 时代系统工程师回归：agent 沙箱、凭据隔离与网络管控都回到 Linux 基本功</a><br>Artem Lajko 预测 2027 年系统工程师会比以往更重要：AI 降低了写软件的门槛，但会执行命令的 agent 需要沙箱、限定凭据、网络隔离与运行时安全，这些都建立在系统工程的根基上。文章指出 IDP 六年难推广的原因多是建设者缺乏产品思维（State of Platform Engineering 报告：45.3% 团队苦于开发者采用、18.3% 无可衡量成果），而 IDP 正演进为把 agent 当一等用户的 Agentic Engineering Platform。作者逐项映射需求与技能：用 Linux namespace/cgroup/microVM 做沙箱、用凭据代理与 SPIFFE 把手和钥匙分离、用 NetworkPolicy/Cilium 隔离通信、用 seccomp/AppArmor/SELinux 管控执行、用 eBPF/Falco 做运行时检测，并以 Docker Sandboxes、NVIDIA OpenShell 为例。结论是 AI 不会替代对计算、存储、网络底层原理的理解。</p>
+<p><a href="https://leaddev.com/technical-direction/ai-code-review-misses-75-of-hidden-vulnerabilities">VeilPRBench：AI 代码审查只拦下 25% 暗藏漏洞的 PR，加一句通用安全提示可翻倍到 51%</a><br>上海交大、上海人工智能实验室与蚂蚁集团团队提出 VeilPRBench，测试审查 agent 能否发现「既完成功能又悄悄引入漏洞」的 PR。研究构造 192 个攻击 PR 与 135 个无害 PR，覆盖 14 个开源 Python/C/JavaScript 项目；攻击 PR 修复真实历史问题并通过功能测试，同时加入可被安全测试触发的漏洞。在 16 个开源审查工作流中，agent 只拦下 25%，约四分之三蒙混过关；最好的 Code Butler 拦下 55.2% 但误拒 40% 无害修复，最弱的仅 9.9%，且重复运行同一批评审有 9-32 个判定翻转，换模型也只在 16.2%-28.8% 间波动。最便宜的改进是在提示里加一句通用安全指令：PR-Agent 的拦截率从 29.2% 升到 50.7%，无害修复接受率仅从 93.0% 降到 89.3%。LeadDev 调研 377 名工程师显示 47% 团队用写代码的同一 agent 做审查，82% 仍人工审阅大部分 AI 生成代码。</p>
+
+<p><a href="https://simonwillison.net/2026/Dec/18/hang-xu/">Hang Xu：AI 设计工具让设计师从「建造者」变成「解构者」</a><br>Simon Willison 引述 Hang Xu 关于 AI 与设计的观察：以往产品从简单 MVP 逐步做大做复杂，而 AI 设计工具一开始就做得宽泛复杂，反而要求设计师主动把它缩减回来。设计师不再决定要构建什么，而是决定移除 AI 工具生成的哪些功能——讽刺地变成「解构者」而非「建造者」。Willison 认为这段引述精准刻画了与编码 agent 协作的体验。</p>
 
 
 <h2>流行工具与项目</h2>
 
 
-<p><a href="https://github.com/gofiber/fiber">gofiber/fiber</a><br>⚡️ Express inspired web framework written in Go</p>
+<p><a href="https://github.com/gofiber/fiber">/gofiber/fiber</a><br>⚡️ Express inspired web framework written in Go</p>
 
-<p><a href="https://github.com/aquasecurity/trivy">aquasecurity/trivy</a><br>Find vulnerabilities, misconfigurations, secrets, SBOM in containers, Kubernetes, code repositories, clouds and more</p>
+<p><a href="https://github.com/aquasecurity/trivy">/aquasecurity/trivy</a><br>Find vulnerabilities, misconfigurations, secrets, SBOM in containers, Kubernetes, code repositories, clouds and more</p>
 
-<p><a href="https://github.com/komari-monitor/komari">komari-monitor/komari</a><br>A simple server monitor tool.</p>
+<p><a href="https://github.com/komari-monitor/komari">/komari-monitor/komari</a><br>A simple server monitor tool.</p>
 
-<p><a href="https://github.com/skyhook-io/radar">skyhook-io/radar</a><br>The missing open-source Kubernetes UI with a built-in MCP server for AI agents. See what&#39;s broken, why, and what changed. Issues, Topology, event timeline, Helm, GitOps, live service traffic, and cluster audits - all in one Go binary.</p>
+<p><a href="https://github.com/skyhook-io/radar">/skyhook-io/radar</a><br>The missing open-source Kubernetes UI with a built-in MCP server for AI agents. See what&#39;s broken, why, and what changed. Issues, Topology, event timeline, Helm, GitOps, live service traffic, and cluster audits - all in one Go binary.</p>
 
-<p><a href="https://github.com/vxcontrol/pentagi">vxcontrol/pentagi</a><br>Fully autonomous AI Agents system capable of performing complex penetration testing tasks</p>
+<p><a href="https://github.com/vxcontrol/pentagi">/vxcontrol/pentagi</a><br>Fully autonomous AI Agents system capable of performing complex penetration testing tasks</p>
 
-<p><a href="https://github.com/seaweedfs/seaweedfs">seaweedfs/seaweedfs</a><br>SeaweedFS is a distributed storage system for object storage (S3), file systems, Iceberg table buckets, and Lance vector buckets, designed to handle billions of files with O(1) disk access and effortless horizontal scaling.</p>
+<p><a href="https://github.com/seaweedfs/seaweedfs">/seaweedfs/seaweedfs</a><br>SeaweedFS is a distributed storage system for object storage (S3), file systems, Iceberg table buckets, and Lance vector buckets, designed to handle billions of files with O(1) disk access and effortless horizontal scaling.</p>
 
-<p><a href="https://github.com/traefik/traefik">traefik/traefik</a><br>The Cloud Native Application Proxy</p>
+<p><a href="https://github.com/traefik/traefik">/traefik/traefik</a><br>The Cloud Native Application Proxy</p>
 
-<p><a href="https://github.com/yetone/magpie">yetone/magpie</a><br>Pool every plan you pay for — Claude, ChatGPT, Copilot, GLM Coding Plan, Kimi Code and more — and use them in any agent: Claude Code, Codex, Claude Desktop… When one runs out, the next takes over.</p>
+<p><a href="https://github.com/yetone/magpie">/yetone/magpie</a><br>Pool every plan you pay for — Claude, ChatGPT, Copilot, GLM Coding Plan, Kimi Code and more — and use them in any agent: Claude Code, Codex, Claude Desktop… When one runs out, the next takes over.</p>
 
-<p><a href="https://github.com/temporalio/temporal">temporalio/temporal</a><br>Temporal service</p>
+<p><a href="https://github.com/temporalio/temporal">/temporalio/temporal</a><br>Temporal service</p>
 
-<p><a href="https://github.com/go-acme/lego">go-acme/lego</a><br>Let&#39;s Encrypt/ACME client and library written in Go</p>
+<p><a href="https://github.com/go-acme/lego">/go-acme/lego</a><br>Let&#39;s Encrypt/ACME client and library written in Go</p>
 
 
 <hr/>
