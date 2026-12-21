@@ -45,7 +45,7 @@ img {
 
 <div style="text-align: center; margin-bottom: 10px;">
   <a href="https://gopherdaily.tonybai.com" style="margin: 0 10px;">主页</a> |
-  <a href=https://bigwhite.github.io/gopherdaily/202612/issue-20261218.html style="margin: 0 10px;">Web版</a> |
+  <a href=https://bigwhite.github.io/gopherdaily/202612/issue-20261221.html style="margin: 0 10px;">Web版</a> |
   <a href="https://gopherdaily.tonybai.com/subscribe" style="margin: 0 10px;">订阅</a> |
   <a href="https://gopherdaily.tonybai.com/more" style="margin: 0 10px;">归档</a> |
   <a href="https://gopherdaily.tonybai.com/feed" style="margin: 0 10px;">Feed</a>
@@ -57,7 +57,7 @@ img {
 
 <div>
 <p class="issue" style="text-align:center;">
-  <span style="text-align:center;">20261218</span>
+  <span style="text-align:center;">20261221</span>
 </p>
 <p>每日一谚：The bigger the interface, the weaker the abstraction. </p>
 </div>
@@ -67,81 +67,87 @@ img {
 <h2>Go技术生态</h2>
 
 
-<p><a href="https://mp.weixin.qq.com/s/DEgtLqr_3AXS7F7svJCIig">Go 1.28 RC1 发布：构建提速20%</a><br>此前我们已经对 Go 1.28 的主要新特性做过前瞻。这次不再重复介绍，而是挑选几个此前容易被忽略、但对 Go 生态长期发展意义重大的变化。编译速度：一次构建快了20%。目标文件缩小20%：不只是省磁盘。</p> 
+<p><a href="https://tonybai.com/2026/12/19/go-128-faster-build-smaller-object-files">Go 1.28 RC1发布：编译提速 20%，目标文件缩小 20%！</a><br>Go 1.28 不只是增加语言和标准库能力，也在持续打磨开发者每天使用的工具链。Early Export 通过提前输出包的类型导出数 据，缩短依赖编译链上的等待时间；泛型编译优化则减少编译器工作量，并降低目标文件体积。两者共同推动 Go 1.28 实现约 20% 的典型构&gt;建提速和约 20% 的目标文件缩减。这些变化对于大型代码库、持续集成以及 AI Agent 并行开发尤其值得关注。</p> 
 
-<p><a href="https://tonybai.com/2026/12/18/yaegi-v2-complete-go-interpreter">号称最完整的 Go 解释器：Yaegi v2 如何逼近原生 Go？</a><br>Yaegi v2 是一次值得 Go 开发者关注的解释器架构升级。通过复用 Go 官方工具链完成语法解析和类型检查，再将 SSA 转换&gt;为寄存器字节码交由 VM 执行，它显著缩小了传统解释器与 Go 编译执行之间的语义差距。本文深入剖析 Yaegi v2 的架构、语言兼容性、反&gt;射支持、性能、安全机制，并通过完整代码演示如何在 Go 程序中嵌入这一新一代 Go 解释器。</p> 
+<p><a href="https://tonybai.com/2026/12/21/deterministic-simulation-testing-in-go">别再靠运气测并发：Go 确定性模拟测试实战</a><br>并发与分布式 Bug 最令人头疼之处在于其时序受环境影响极难稳定复现。传统测试往往依赖“靠运气撞 Bug”，而确定性模拟测 试（DST）则将并发调度、时间流逝、网络延迟与进程崩溃等外部变量全部装进可控的沙盒，让任何一次偶发失败都能通过随机种子（Seed）实 现 100% 精确重放。本文结合 Go 社区最新工具 go-dst-kit 深入实战，拆解虚拟时钟与接力棒调度器原理，对比 Go 1.25 标准库 synctest 与跨语言测试工具 tear，探讨在 AI 代码爆发时代构建高可信并发验证闭环的核心方法。</p> 
 
-<p><a href="https://go.dev/blog/go-256ecc-pqc">Go 应对 NSA 后量子警告：默认弃用 256 位 ECC，TLS 握手 CPU 增加 26%-175%</a><br>针对 NSA 2026 年 12 月 2 日要求立即向后量子密码迁移的通告，Go 团队建议升级到 Go 1.27.5/1.26.12。Go Checksum Database 透明日志现同时带 Ed25519 与 ML-DSA-44 签名，新版 cmd/go 下载模块时两项都校验。自这三个版本起，crypto/tls 客户端协商 TLS 1.3 时只发送 X25519MLKEM768 与 P-384 key share，默认优先 P-384/P-521 而非 X25519/P-256，可用 tlsdemote256ecc=0 恢复。代价是客户端 CPU 上升：连 PQ 服务器增加 26%-33%，连其他 TLS 1.3 服务器 110%-147%，连 TLS 1.2 服务器 129%-175%；tlskex=pq/tlskex=no256ecc 可强制更严格策略。SSH 侧 x/crypto/ssh 已优先 mlkem768x25519-sha256 并支持 ML-DSA 主机密钥，同时给出 FIPS 140-3 v1.26.0 模块与向后兼容提示。</p> 
+<p><a href="https://tonybai.com/2026/12/20/artex-go-autonomous-ai-penetration-testing">GitHub 爆火 4 万 Star！ARTEX 这个 Go 项目让 AI 自己做渗透测试</a><br>ARTEX 是一个采用 Go 构建的 AI 自主渗透测试系统。它通过 Planner/Worker 多 Agent 协作、双图知识模型、事件驱动执行 循环和证据绑定机制，将大模型的推理能力与真实安全工具结合起来。本文从 Go 工程视角拆解 ARTEX 的核心架构，并结合防守者拆解报告， 分析 AI Agent 如何改变传统网络攻防的执行速度，以及未来 Agent 系统应该如何设计。</p> 
 
-<p><a href="https://internals-for-interns.com/posts/analyzers-and-go-vet/">拆解 go vet：22 行入口背后的 35 个 analyzer、跨包 Fact 传递与 unitchecker 流程</a><br>文章解析 Go vet 的内部机制：vet 本体只是约 22 行的入口，真正检查来自 vet.Suite 中的 35 个 analyzer。分析器基于 go/analysis.Analyzer，通过 Requires 共享同一包内的分析结果（如 inspect 提供 AST 遍历），通过 FactTypes 与 ExportObjectFact 跨包传递事实（例如识别 logger.Logf 是 printf wrapper）。作者以 assign 和 printf 为例演示如何编写分析器：获取 inspector、查找 AST 节点、结合类型信息检查并 Report。go vet 按包生成 action、准备 vet.cfg、查缓存，再由 unitchecker.Main 解析、类型检查、解码 facts 并并行运行分析器。</p> 
+<p><a href="https://tonybai.com/2026/12/20/go-post-quantum-cryptography-status">Go 后量子密码，现在到哪一步了？</a><br>Go 项目在后量子密码领域已经走到了哪一步？从 Go 1.24 的混合 TLS 密钥交换，到 Go 1.27 的 ML-DSA 数字签名，再到 Go 1.26.12、Go 1.27.5 和 Go 1.28 对 TLS 默认策略、SSH、Checksum Database 和 FIPS 密码模块的持续升级，Go 正在逐步构建一套面向后&gt;量子时代的密码学基础设施。本文从工程视角盘点 Go 的最新进展，分析各个组件的支持状态、版本要求、迁移注意事项以及尚未解决的问题&gt;。</p> 
 
-<p><a href="https://blog.magnolia-ca.eu/hello/">Geomys 在欧洲建免费后量子 CA Magnolia：用 Merkle Tree 证书把链从 13.3KB 压到 2.3KB</a><br>Geomys 宣布在欧洲运营公共后量子证书颁发机构 Magnolia，通过 ACME 全球免费签发 Merkle Tree Certificates（MTC），无需单独注册，目标是成为主流 ACME 客户端的内置选项。后量子签名与公钥体积远大于经典算法，传统 ML-DSA-44 证书链加 CT 约 13.3KB，而等价 MTC 可小到 2300 字节，因此各大浏览器视 MTC 为 Web PKI 迁移方向。团队由 Filippo Valsorda、Daniel McCarney、Ryan Sleevi、Ben Cartwright-Cox 组成，使用 Crypto4A 的 HSM（FIPS 140-3 Level 3、后量子证明能力），并计划开发有状态透明日志感知签名，防止即使 CA 被攻破也无法对 MTC 透明日志隐瞒证书。</p> 
+<p><a href="https://avelino.run/we-are-200000-people-on-awesome-go-it-still-isnt-easy/">awesome-go 突破 20 万星：十二年维护者的经验——回答每一个 PR，即使答案是不</a><br>awesome-go 近日突破 20 万星，维护者 Avelino 借机总结十二年维护经验。项目始于 2014 年，起初只有 3 个分类，如今累计 7000 个 PR、2000 多名贡献者，但当前仍有 73 个 PR 开放，最早的可追溯到 2022 年。他曾一度失联近三年：一个 issue 被无声关闭、约 200 个 PR 积压、MAINTAINERS 里 6 人早已无权限。2026 年 10 月他逐条清理积压——合并 14 个、带理由关闭 108 个、8 个退回修改，并回复 66 个无人应答的 issue。此后 175 个 PR 被合并、73 个仍开放。他的核心经验：一定要回答，即使答案是否；把机械检查交给 CI（字母序、重复链接、仓库是否存在）；比舒适区更频繁地说不，因为「策展」才是列表的价值；确保不止一人能说「是」；接受维护是一份没有人签字的契约。</p> 
 
-<p><a href="https://rakyll.org/limits/">Jaana Dogan 谈代码生成的边界：难的是判断做什么、删什么与说「不」</a><br>Jaana Dogan（rakyll）回应一年多来编码 agent 的飞速进步，认为编程并未终结，但工作重心变了：编码只占一部分，更多时间花在探索想法、与人协作、维持系统运行和决定到底要构建什么。她列出 agent 仍难替代的部分：处理最模糊的问题与接口/组件设计；在大系统中「连接点」、判断该往哪里协作；从用户真实问题和自身领域里发现值得做的东西；预判约束与系统会从哪里崩溃；删除冗余层简化系统；以及最难的说「不」——在几十个点子里判断时机与focus是否正确。她承认快速变化正让所有人倦怠，但建议积累能找到持久价值的直觉：项目每季度都在重写，而经验会留下；同时提醒「做个好人」，因为人们记得合作愉快的团队。</p> 
+<p><a href="https://depot.dev/blog/optimizing-log-block-worker">Depot 日志块 worker 优化：从 13 分钟到 8 秒，靠 profiler、fuzzer 和删除「想当然的优化」</a><br>Depot 将把 S3 中压缩 OTLP 日志转换为排序 Parquet 块的 block worker 的 p99 耗时从 13.6 分钟降到约 8 秒，关键不靠聪明算法，而靠持续 profiler、fuzzer 与删掉一个看似显然的优化。内存上，72MB 的 gzip 日志经 gunzip 变 987MB protobuf、再经 proto.Unmarshal 膨胀到约 6.5GB Go 对象（28 字节属性变 3 个对象约 177 字节），他们改用 protowire 扫描原始字节保存偏移量，膨胀副本不再存在，并用 fuzz 对照生成解码器验证正确性。CPU 上先 profile 再动手：四个并行 Parquet 编码器让写阶段 p50 从 2.7 秒降到 0.8 秒，每次加锁追加 1024 行让 8 路基准快 35%；自研 parquetfooter/parquetappend 让 footer 解码快 4 倍、编码快 13 倍。网络与系统层面，ingester 改为按分区批量排序后写入，worker 每个 journal 一次 range 请求，热点分区拆分后 spill 降为零。</p> 
+
+<p><a href="https://blog.fillmore-labs.com/posts/static-analysis-1/">Go 1.28 实验特性 go.vet 文件：让 go test 运行你自己的 linter</a><br>Go 1.28 RC 引入实验特性（GOEXPERIMENT=vetfiles）：在 go.vet 文件中列出分析器，go test 就会运行它们并缓存结果，把第三方或自定义 linter 纳入常规测试。文章以 errortype 为例演示：一段用 errors.AsType[*aes.KeySizeError] 的代码能通过编译和普通 go test，但 go.vet 启用 errortype 后 go test 直接报错——因为应查询值类型而非指针。由于 go test 会缓存分析结果，分析器不能运行时读配置文件，设置必须编译进 Go 代码；作者给出 internal/vet 套件写法，并推出 vetconfig 代码生成器，从 YAML 生成套件代码、自动补依赖、生成防忘记重新生成的测试，还支持 Staticcheck、revive、NilAway 的适配器。注意事项：这是实验特性，分析器需 golang.org/x/tools v0.54.0&#43; 且必须无副作用（hermetic），否则 go test 会失败。</p> 
+
+<p><a href="https://vladimirvivien.github.io/litert-go/">litert-go：把 Google LiteRT 端侧推理带进 Go，单二进制跑 .tflite 模型</a><br>litert-go 是 Vladimir Vivien 推出的 Go 模块，把 Google 的端侧 ML 运行时 LiteRT（TensorFlow Lite 的后继）原生接入标准 Go 程序，直接在应用内运行 .tflite 模型做图像分类、目标检测、视频分析、音频标注与向量检索，覆盖 CPU/GPU/NPU。基于 LiteRT 的 Compiled Model 架构，自动使用 XNNPACK（CPU）、ML Drift（GPU：Metal/WebGPU/OpenCL）与统一 NPU 调度；PyTorch/TensorFlow/JAX/Keras 训练的模型可转量化为 .tflite。核心特性包括：CGO_ENABLED=0 的便携二进制（Linux/macOS/Windows、x86_64/ARM64）、元数据驱动的 pipeline（自动读取张量形状、归一化参数、内嵌标签）、纯 Go 的视觉/音频/张量辅助函数、可复用推理会话与并发 worker pool、64 字节对齐零拷贝内存，以及底层运行时控制。最低要求 LiteRT 2.5.0&#43;、Go 1.27&#43;，Apache-2.0 许可。</p> 
+
+<p><a href="https://words.filippo.io/yubikey-agent-pqc/">yubikey-agent v0.2.0 支持后量子 SSH 密钥：按服务器选最安全的那把钥匙</a><br>Filippo Valsorda 发布 yubikey-agent v0.2.0，在 YubiKey 4/5 与即将到来的 YubiKey 6 上支持后量子 SSH 密钥。由于要远离 256 位椭圆曲线，SSH 密钥不再有通用选择：OpenSSH 10.6 起支持 ssh-mldsa44-ed25519，但 Ed25519 硬件支持仅限 YubiKey 5.7&#43;；刚合入 master 的 ssh-mldsa87-p384 则短期难进各发行版。新版本改为生成一组密钥、按服务器逐一选最安全的一把：YubiKey 5.7 生成 ssh-mldsa87-p384（P-384 在硬件）、ssh-mldsa44-ed25519（Ed25519 在硬件）与 ecdsa-sha2-nistp384。作者强调不要把多把密钥放在同一服务器——认证强度取决于最弱选项；并提出 piv-hybrid 草案，用 PIV 的 PIN 保护对象封装混合密钥的非硬件部分。测试方面引入底层 APDU 层的假 YubiKey，CI 中与真机并跑比对响应一致性。</p> 
 
 
 <h2>云原生技术</h2>
 
 
-<p><a href="https://blog.cloudflare.com/radar-2026-year-in-review/">Cloudflare Radar 2026 年度回顾：60% HTML 请求来自机器人，73% HTTPS 已受后量子保护</a><br>Cloudflare Radar 2026 年度回顾显示互联网是现实世界的实时镜像：世界杯决赛带动 48 个参赛国的人类流量比日常高 4%，日食期间冰岛、西班牙、葡萄牙流量分别下降 47%、36%、29%。自动化流量继续扩张，HTML 请求中约 60% 来自机器人，搜索爬虫与 AI 训练爬虫分别占已验证机器人流量的 19% 和 18%。约 12% 国家出现新的头部网络，Starlink 进入 114 个国家和地区的前五大运营商。安全方面，73% 的 HTTPS 连接已受后量子加密保护，70% 的 IPv4 路由由 ROA 覆盖。全年 137 次中断中约四分之三源于电力故障、战争或政府命令，而非网络自身问题。</p>
+<p><a href="https://tonybai.com/2026/12/19/anthropic-rattle-programming-language-for-ai-agents">Anthropic 造了一门给 AI 写的编程语言，人类还需要学吗？</a><br>Anthropic 发布实验性编程语言 Rattle，将 Rust-like 系统编程、依赖类型、形式化验证与 AI Agent 结合起来。它的目标&gt;不只是让 AI 写出代码，更是让 AI 能够证明自己写出的代码满足预先定义的正确性要求。Rattle 释放了一个值得关注的信号：编程语言的设 计对象可能正在从人类程序员转向 AI Agent。未来的编程语言，或许不再以人类的阅读习惯、书写体验为核心，而是以机器生成、验证、优化 和执行为核心。问题是，当这样的语言越来越多，人类还需要逐一学习它们吗？</p>
 
-<p><a href="https://ceph.io/en/news/blog/2026/v21-2-1-umbrella-released/">Ceph v21.2.1 Umbrella 发布：首个回溯版本，修复 OSD/PG/BlueStore 等并重申不支持降级</a><br>Ceph v21.2.1 是 Umbrella 系列的首个回溯版本，官方建议所有用户升级。更新覆盖 cephadm/Orchestrator、RADOS/OSD、BlueStore、NVMe-oF、RBD、RGW、Dashboard、CephFS/MDS 以及构建打包多方面。关键修复包括修正 v21.2.0 的 ceph_release=dev 与默认 ceph-ci 镜像问题、OSD spec 配置应用、MGR 端口同步、PG 自动扩缩、BlueStore 日志与分配器处理、RBD 缓存竞态、RGW 多站点同步与 s3select 弃用、MDS rejoin 卡死等。升级需注意 S3 Select 已禁用并弃用，且文档明确 Ceph 不支持降级。</p>
+<p><a href="https://www.uber.com/us/en/blog/service-to-service-authorization/">Uber 服务间授权规模化：基于工作负载身份与 Envoy RBAC，每秒 350 万次决策</a><br>Uber 介绍其服务间授权平台如何在异构生产环境中规模化落地。方案基于工作负载身份、mTLS 与 Envoy RBAC 网络过滤器，由 Charter 管理授权策略，通过统一配置分发系统下发到 Envoy Manager。团队先从生产流量采集调用关系，结合 M3 聚合指标自动生成基线策略，再通过影子模式、零拒绝校验、模拟、按区域灰度、监控和回滚安全上线。平台目前每秒处理超过 350 万次授权决策，覆盖超过 25.5 万个调用方。结论是：授权难点不在策略判定，而在生命周期管理；需以 CI/CD 级严谨度保障变更安全，并通过中央自动化、护栏与选择性人工 Review 保持最小权限与工程效率。</p>
 
-<p><a href="https://centricular.com/devlog/2026-12/imagers/">GStreamer 新 imagers 插件：效仿 Chromium 用 Rust image-rs 解码不信任输入</a><br>Centricular 的 Amy 介绍 GStreamer 1.30 将引入的新 imagers 插件，取代长期使用的 gdkpixbuf 插件。后者的问题包括：gdk-pixbuf 持续移除小众格式支持而项目没跟上；它明确不面向不可信输入，且新版的 Rust/Glycin 进程外沙箱仅支持 Linux、带来额外 I/O 开销，而 GStreamer 下游通常已自行沙箱。受微软在 EuroConf 2026 上加固 Chromium 图像解码流水线的启发，新插件基于与 Chromium 相同的 image-rs 生态（image 处理主流格式、image-extras 处理小众/过时格式），从 gdkpixbufoverlay 的重新实现扩展为完整图像摄取套件，提供 imagersdec（静态图）、animatedimagersdec（动画图）与 imagersoverlay 三个元素。</p>
+<p><a href="https://metalbear.com/blog/kubernetes-1-38/">解读 Kubernetes 1.38：69 项增强，工作负载感知调度最值得关注</a><br>MetalBear 作者认为 Kubernetes 1.38「The Lotus of the Heart」是一次围绕「从单个对象转向整体协作」的重要发布，共 69 项增强：12 项 Stable、28 项 Beta、29 项 Alpha。值得关注的特性包括 Pod 级资源与原地 Pod 级扩缩容转正、DRA 可分区设备 Stable、kuberc 稳定；Beta 中 Workload-Aware Scheduling 和容器停止信号更贴近 AI 与运维场景；Alpha 的 Dynamic Pods 和 Deployment 工作负载感知调度预示 Pod 与 AI 工作负载管理方式的变化。作者尤其看好工作负载感知调度的持续演进。</p>
 
-<p><a href="https://devblogs.microsoft.com/typescript/announcing-typescript-7-1/">TypeScript 7.1 发布：Source Phase Imports、--target es2026 稳定，新增模块化 API 与 WASM 实验支持</a><br>TypeScript 7.1 正式发布，新增 ambient 模块中的 import attributes 支持、Source Phase Imports、稳定的 --target es2026 以及多项 ES2026/ESNext 库方法。新版引入模块化 API、快照与文件系统 API、Content Mappers，增强 Vue、Astro、Svelte 等嵌入语言工具体验，并支持实验性 WebAssembly。性能方面显著降低内存占用并提升构建速度。破坏性变化包括对分布式类型参数更严格的约束检查以及 DOM lib.d.ts 更新，升级时需留意类型检查更严格带来的编译错误。</p>
+<p><a href="https://bun.com/blog/bun-v1.5">Bun 1.5 发布：AOT 编译成原生可执行文件，Express 启动快 3.5 倍、内存少 39%</a><br>Bun 1.5 引入 AOT 编译 bun compile，可将 TypeScript/JavaScript 编译为原生可执行文件：Express 启动较 Bun JIT 快 3.5 倍、内存少 39%，Claude Code 内存与 CPU 降低 40%。内置 bun check、bun lint、bun fmt，支持 Vitest 测试文件、HTTP/2、Bun.diff、Bun.FetchSession、import.meta.glob、zip 归档等。性能上 gzip 压缩快 5 倍、Brotli 最高快 30 倍，空闲服务器 CPU 降低 71%-91%。升级需注意破坏性变化：Bun.serve() 与 bun build 默认生产模式，bun test 的异步断言需要 await。</p>
 
-<p><a href="https://www.phoronix.com/news/Linux-Faster-Program-Loading">Linux 程序加载提速 2.7-11 倍：Mold 作者与东大研究者重划 linker/loader/内核分工</a><br>高速链接器 Mold 的作者 Rui Ueyama 与东京大学研究者 Takahiro Shinagawa 探索加速 Linux 程序加载，原型让 Clang、Node.js、GIMP、Wireshark、LibreOffice、FFmpeg、Blender 等 12 个程序的加载快 2.7-11 倍。问题根源是依赖大量或巨大共享库的程序在文件已进页缓存时仍可能耗时 100 毫秒以上：loader 串行构建完整内存镜像，而进程往往只用其中一小部分。做法是重新划分 linker、loader 与内核的工作：链接器记录每个导入符号由哪个库定义，使 loader 无需搜索；链接器以内核可应用的格式存放重定位，由内核在页面首次访问时应用；loader 用多线程完成剩余的映射与符号解析。扩展的 ELF 兼容 ASLR，产物在未修改的 Linux 上仍可加载（只是没有加速）。FFmpeg 从 104 毫秒降到 20 毫秒，退出时私有脏页减少 26%-76%。</p>
+<p><a href="https://logchef.app/comparisons/victorialogs-vs-clickhouse/">VictoriaLogs 与 ClickHouse 该怎么选：一个专为日志、一个通用 SQL 分析</a><br>Logchef 对比了两种日志存储方案：VictoriaLogs 与 ClickHouse 都按压缩列存储日志、都能处理 trace ID 等高基数字段，差别在定位。VictoriaLogs 是专为日志打造的数据库，无 schema、直接接受 log shipper 协议（Elasticsearch bulk、Loki push、OTLP、journald、Splunk 等），用 LogsQL 查询，单二进制零配置，全文搜索内置，压缩称 10 倍以上，但集群模式不复制存储节点。ClickHouse 是通用 SQL OLAP 数据库，需自己设计表与摄入管道（推荐 OTel Collector），换来完整 SQL、表连接、窗口函数、异步多主复制与 S3 分层存储，称压缩可达 14 倍。选择建议：字段多变、以搜索和计数为主、无人愿维护 schema 时用 VictoriaLogs；需要 SQL、join、复制或已在跑 ClickHouse 时用它。两者都非对方官方正面对标基准数据。</p>
 
-<p><a href="https://seangoedecke.com/the-internet-didnt-get-worse-you-just-got-old/">互联网没变差，只是你老了：怀旧的是青春体验，小众社区从未消失</a><br>Sean Goedecke 借 xkcd 漫画《Internet Friends》引发的怀旧潮指出：人们怀念的论坛、IRC、内部梗与初遇新思想的兴奋，本质上不是「旧互联网」的特性，而是「青少年时期」的特性——那一代人通过 phpBB 和 IRC 经历的事，下一代通过 Reddit、YouTube，这一代通过 Discord、Twitch，后代还会用更奇怪的方式，需求不会消失。他提醒怀旧很危险：会美化过去真正糟糕的部分，2000 年代互联网充斥厌女、鄙视文化与 gatekeeping。小众匿名社区今天依然存在（如 2003 年运营至今的 4chan），只是人们迁往审核更好的平台有其原因；如今发现小社群反而从未如此容易。真正的答案是在心中培养孩童般的好奇，而不是去造一个 PGP 签名的加密社交平台。</p>
+<p><a href="https://lwn.net/Articles/1115143/">Linux 7.4 内核发布：近 2.4 万变更集、3500 名贡献者，引入惰性抢占与 TCP ROCCET</a><br>Linus 发布 Linux 7.4 内核，称这是一个「以大结局收尾的大版本」。该版本多项数据创纪录：合入近 24,000 个非合并变更集，来自近 3,500 名贡献者，其中 1,000 多人为首次贡献。重要变化包括：新增几个 close_range() 选项；sched-ext 调度器支持惰性抢占（lazy preemption）与代理执行（proxy execution）；面向虚拟机调度引入基于 steal-time 的 governor；改进 BPF 程序的循环验证；新增 TCP ROCCET 拥塞控制算法，以及大量修复。LWN 还提及随 Debian 14（Forky）计划于 2027 年中发布，2026 年的 LTS 内核选 7.3 还是 7.4 仍待定。</p>
 
-<p><a href="https://kubernetes.io/blog/2026/12/17/kubernetes-v1-38-workload-aware-scheduling/">Kubernetes v1.38 工作负载感知调度进入 Beta：拓扑感知调度与 CompositePodGroup API 毕业</a><br>AI/ML 训练、批处理等分布式工作负载要求调度器把一组 Pod 当作一个整体：要么全部放置要么都不放、在网络上彼此靠近、作为整体而非逐个 Pod 被抢占。自 v1.35 起，Workload-Aware Scheduling（WAS）致力于把这些能力逐步加入 kube-scheduler。在 Kubernetes v1.38 中，拓扑感知调度与 CompositePodGroup API 毕业到 Beta，与此前的 gang scheduling 等能力一起，为分布式工作负载提供成组调度、拓扑亲和与整体抢占支持。</p>
+<p><a href="https://buttondown.com/hillelwayne/archive/formal-methods-theater/">Hillel Wayne 谈「形式化方法剧场」：表演式验证并不会让软件更安全</a><br>Hillel Wayne 指出，随着 AI 让形式化的枯燥工作变容易，越来越多人宣称在用形式化方法保证代码正确，出现了他称之为「形式化方法剧场」的现象——像安全剧场一样，是表演式验证，并不让软件更安全。他列出若干信号：不评估 TLA&#43;/Lean 是否适合问题就默认使用；把形式化用来「证明漏洞存在」，其实只是把单元测试用 Lean 洗白；自己都读不懂 AI 写的规约；答不出「规约与代码不符怎么办」；说不清证明了哪些性质；堆满一步即可证伪的弱性质；不清楚证明成立所依赖的环境假设（形式化基本等式是 (Spec &amp;&amp; Assumptions) =&gt; Properties）；在没有依赖类型的语言里搬出 Curry-Howard；对证明过的程序不做测试；以及最典型的——让 AI 证明代码正确、AI 说证明好了就当真。他强调：证明正确的代码仍可能有 bug，严谨测试和评审不能省。</p>
 
-<p><a href="https://www.docker.com/blog/docker-sandboxes-cline/">Docker Sandboxes 支持 Cline：改动隔离在私有 Git 克隆，可逐提交审阅后再落地</a><br>Docker 发布如何在沙箱中运行 Cline 的指南：即便开启 auto-approve，Cline 的改动也会保存在私有 Git 克隆中，开发者可以在其进入真实工作区之前逐个 commit 审阅。这一模式把「让 agent 自动批准工具调用」与「保护用户文件」解耦，兼顾自动化效率与人工把关，让高风险的自动编辑先经过 diff 审核再合并。</p>
-
-<p><a href="https://www.docker.com/blog/docker-sandboxes-built-in-inference/">Docker Sandboxes 内置推理：无需 API 密钥即可使用主流开放权重模型</a><br>Docker Sandboxes 现内置推理能力，开发者无需配置 API 密钥，也无需管理外部推理账号，就能直接访问领先的开放权重模型。这让在沙箱中运行的编码 agent 或应用可以即时调用模型能力，降低本地 AI 工作流的接入门槛与密钥管理负担。</p>
-
-<p><a href="https://tailscale.com/blog/rune-remote-workspace-tsnet">Rune 1.4 集成 Tailscale：通过 tailnet 随处打开工作站，可以合上笔记本了</a><br>Tailscale 介绍 Rune 1.4 的 Tailscale 集成：Rune 工作区现在可以通过用户的 tailnet 打开，于是可以合上笔记本、在任何地点继续工作。该集成借助 Tailscale 的安全网络连接，把远程开发工作区的访问纳入既有 tailnet 的身份与权限体系，无需额外暴露公网入口。</p>
-
-<p><a href="https://geohot.github.io//blog/jekyll/update/2026/12/17/coming-with-you.html">geohot 发布《I&#39;m Coming With You》：用一首歌回应 AI 时代的「拒绝变得无关紧要」</a><br>geohot 发布短文《I&#39;M COMING WITH YOU》，以一首用 Suno 与 Astra 6.3 生成的歌曲开篇，并引用 1909 年《未来主义宣言》表达态度。他列出一组自认矛盾却都相信的信条：想赢、想有比自己更伟大的东西存在、想为其存在负责、拒绝变得无关紧要，也欢迎可能让自己变得无关紧要的事物的到来。他承认这更像动态混合均衡而非公理，并以「我们终究会被自己的孩子取代」作比，表示自己不打算被落下，尽管还不知道如何、何时实现，以及另一侧出现的还是不是「我」。</p>
+<p><a href="https://geohot.github.io//blog/jekyll/update/2026/12/20/its-already-too-late.html">geohot 回应 AI 末世论：「已经太晚了」，数字成本归零、知识产权终结</a><br>geohot 在《It&#39;s already too late》中回应新一轮「AI 末世论」宣传，讽刺某些机构一边渲染未来可怕、一边「把梯子抽掉不让你上来」。他认为这种策略真正目标不是限制模型而是制造愤怒、拉升股价；当年被热议的 Mythos 如今已被开源模型超越。他把 ChatGPT 找出去年税务申报表里 5 处严重错误作为例子，指出数字产品的成本将归零、知识产权终结、轻资产重 IP 的公司（恰如 Anthropic 自己）将被颠覆，软件岗位价值「不只是下降，而是归零」。他承认自己也会被影响——tinygrad 的软件部分需要重新考量，而制造实体物的「clankers 无法凭空变出」的部分还行。结尾他直言「去他的知识产权」，称之为「网络马克思主义」。</p>
   
 
 <h2>AI</h2>
 
 
-<p><a href="https://mistral.ai/news/mistral-5/">Mistral 5 Nano/Flash 发布：95B 与 422B 开源模型，Flash 每百万输出 token 0.6 美元</a><br>Mistral 发布与 NVIDIA 及 Nemotron 联盟合作开发的 Mistral 5 系列预览版（代号 NemoChonks），含 Nano 与 Flash 两款开放权重 MoE 模型。Nano 为 95B 参数（7B 激活），可在单张 Hopper GPU 上运行，在代理式网络防御与漏洞修补测试中表现突出，对恶意请求拒绝率业界最高；Flash 为 422B（24B 激活），AA 智能指数得 40.4，性能对标 DeepSeek、GLM、Qwen 最新模型。在 Mistral 用 200 个未污染 PR 构建的内部编码评测中，Flash 解题率从一年前的 6%（Devstral 2）经 60%（Large 4）升至 77%，接近 Claude Opus 5.5；在 301 项多轮知识与编码任务上比 Large 4 高 45 个百分点。第三方 Surge AI 盲测中 Flash 对 Kimi K3.1 胜率 68%、对 DeepSeek-Flash-4.1 胜率 64%。预览定价 Flash 输入 0.21 美元/百万 token、输出 0.60 美元，Nano 为 0.105 与 0.30，采用 Mistral Ecosystem Open-Weight 5 许可证。</p>
+<p><a href="https://modulovalue.com/blog/bugs-in-a-verified-parser/">Anthropic 形式化验证的 Rattle 解析器被发现三个 bug：证明只保证符合规约，不保证符合意图</a><br>Modestas Valauskas 在 Anthropic 新推出的类 Rust 语言 Rattle（其解析器经形式化验证）的语法中发现三个 bug，并给出对照程序。其一，match 分支里字符字面量前的提示属性（如 #[allow(unreachable_patterns)]）会被错误拒绝，而数字字面量前的同样提示却正常；其二，名为 spec 的 trait 作为最后一个 bound 时会被错误拒绝，后面再加一个 bound 就正常；其三，impl Copy 返回类型后的 target 子句（for &#34;x86-64-v3&#34;）被误当成 HRTB 而拒绝。他用「数学家猎狮」的笑话解释：证明只能保证解析器符合规约，无法证明规约符合作者意图——被拒的程序在形式上确实不是 Rattle，但显然是规约写法造成的意外。三个 bug 都有 HN 用户用编译器复现，其中两个已在社区分支 Open Rattle 修复，contract 关键字那个仍未解决。</p>
 
-<p><a href="https://opencode.ai/changelog/v2.6.0">OpenCode v2.6.0 弃用 Electron 转向 Rust/Rune：性能最高提升 100 倍</a><br>OpenCode v2.6.0（Goodbye Electron: Native Desktop and Web on Rune）把桌面端从 Electron 迁移到 Rust 与 Rune，官方称性能最高提升 100 倍，内存占用与安装包体积显著降低，并支持从 v2.5.1 自动迁移、在浏览器中运行同一应用。新版本加入 Psychoscript GUI 插件、Automations Workbench、子代理二级默认嵌套、标签拖出与重开窗口、图片与视频生成增强、GPT-6.3 Astra 系统提示与缓存统计、内置浏览器静音控制以及更小的增量更新。修复涵盖安全、媒体下载、上下文压缩、自动化稳定性、MCP、多服务器状态隔离、终端体验与 SDK 关闭流程等。</p>
+<p><a href="https://openai.com/index/how-we-built-intelligent-ui/">OpenAI 如何构建 Intelligent UI：Markdown &#43; JSX 让模型即时生成可交互界面</a><br>OpenAI 介绍 ChatGPT 中 Intelligent UI 的构建方式：为突破 Markdown 只能呈现文本、直接生成 HTML 慢且移动端体验割裂、预置卡片缺乏灵活性的限制，团队设计了结合 Markdown、JSX 与 JavaScript 的新型响应格式。模型可调用底层组件与状态、回调等熟悉语法，自动生成可流式呈现、可交互且具平台原生质感的界面。技术上系统包含服务端编译器、客户端运行时与原生渲染器，并配合沙箱隔离、安全红队测试与性能优化。结论是 ChatGPT 从「选择预置界面」转向「按任务即时生成界面」，这是迈向更通用软件形态与 AGI 界面的重要一步。</p>
 
-<p><a href="https://www.pi.website/blog/pi1">Physical Intelligence 发布 π1：动作原生多模态预训练，机器人任务时域从 39 秒延伸到近 7 分钟</a><br>π1 是 Physical Intelligence 推出的通用机器人基础模型，采用「动作原生多模态预训练」，把机器人动作与图像、视频、语言同等纳入训练，使模型同时具备世界理解与物理执行能力。其核心优势是长时程任务控制：结合任务级与运动级推理、视频生成和基于优势条件的强化学习，完成复杂操作。评测显示 π1 的物理任务时域接近 7 分钟，远超 π0.7 的 39 秒；在 8B 参数理解骨干下，仍在任务规划、指代表达与空间理解基准上保持竞争力。</p>
+<p><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/">Gemini Helium 发布：比 Hydrogen 少用 40% 输出 token，AA 智能指数 55 分</a><br>Google 发布 Gemini Helium，面向高并发工作流、并行子 agent 与复杂日常任务，相较 Hydrogen 性能更强而延迟和成本更低。默认思考档下达到 Hydrogen 最高智能分的同时少用 40% 以上输出 token；内部编码测试显示中等思考档估算成本降 20%-30%，xhigh 档编码轮次最快快一倍。Zapier AutomationBench v1.5 得 52.0%，AA 智能指数 v5.1 的 xhigh 档得 55 分（Hydrogen 为 50）。定价为每百万输入 token 1.50 美元、输出 7.50 美元，100 万 token 上下文，已在 Gemini API、AI Studio、Antigravity、Gemini app 等渠道推出。代码评测中重复读文件减少 54%、开发者取消或回退编辑减少 40%；SWE-sweep 在 Antigravity CLI 并行子 agent 下得 18.9%（Hydrogen 13.5%）。</p>
 
-<p><a href="https://leaddev.com/technical-direction/ai-code-review-misses-75-of-hidden-vulnerabilities">VeilPRBench：AI 代码审查只拦下 25% 暗藏漏洞的 PR，加一句通用安全提示可翻倍到 51%</a><br>上海交大、上海人工智能实验室与蚂蚁集团团队提出 VeilPRBench，测试审查 agent 能否发现「既完成功能又悄悄引入漏洞」的 PR。研究构造 192 个攻击 PR 与 135 个无害 PR，覆盖 14 个开源 Python/C/JavaScript 项目；攻击 PR 修复真实历史问题并通过功能测试，同时加入可被安全测试触发的漏洞。在 16 个开源审查工作流中，agent 只拦下 25%，约四分之三蒙混过关；最好的 Code Butler 拦下 55.2% 但误拒 40% 无害修复，最弱的仅 9.9%，且重复运行同一批评审有 9-32 个判定翻转，换模型也只在 16.2%-28.8% 间波动。最便宜的改进是在提示里加一句通用安全指令：PR-Agent 的拦截率从 29.2% 升到 50.7%，无害修复接受率仅从 93.0% 降到 89.3%。LeadDev 调研 377 名工程师显示 47% 团队用写代码的同一 agent 做审查，82% 仍人工审阅大部分 AI 生成代码。</p>
+<p><a href="https://thinkingmachines.ai/news/tinkerbench/">TinkerBench：最强 agent 微调后任务性能提升 30%，推理成本仅为前沿模型的 1%</a><br>Thinking Machines Lab 发布 TinkerBench，衡量 agent 端到端在 Tinker 上微调模型的能力，含 20 个与 Proximal 合作开发的任务，覆盖分类、知识抽取、预测与支持 agent。每个任务要求 agent 在固定 Tinker 预算下选开放权重模型、把原始数据转成训练数据、构建 eval、微调并提交 checkpoint，再在隐藏评测集上按性能与成本打分；测试无联网以防污染。结果显示最好的 agent 平均能把模型任务性能提升 30%，微调后模型完成任务仅需前沿模型约 1% 的推理成本；用 250 美元 Tinker 额度训练的模型推理便宜 10-218 倍，得分接近最好的闭源模型。13 个 trainer 模型中 GPT-6.3 Astra（Codex 0.1）Pareto lift 31.4 居首。表现好的 agent 倾向于在评估与数据准备上花更多时间；预算从 10 美元增至 1000 美元时性能持续提升。10 个任务已开源。</p>
 
-<p><a href="https://simonwillison.net/2026/Dec/18/hang-xu/">Hang Xu：AI 设计工具让设计师从「建造者」变成「解构者」</a><br>Simon Willison 引述 Hang Xu 关于 AI 与设计的观察：以往产品从简单 MVP 逐步做大做复杂，而 AI 设计工具一开始就做得宽泛复杂，反而要求设计师主动把它缩减回来。设计师不再决定要构建什么，而是决定移除 AI 工具生成的哪些功能——讽刺地变成「解构者」而非「建造者」。Willison 认为这段引述精准刻画了与编码 agent 协作的体验。</p>
+<p><a href="https://sebastianraschka.com/blog/2026/mistral-5-architecture-notes.html">Raschka 拆解 Mistral 5 架构：混合注意力、稀疏 MQA、DeltaProduct 与 Shortcut Latent MoE</a><br>Sebastian Raschka 分析 Mistral 5 Flash（422B-A24B）与 Nano（95B-A7B）的架构。两者与 Nemotron 3.5 Super VL 相似（由 Mistral 与 NVIDIA 联合预训练），但有几处调整：一是混合注意力——Nano 的 40 个 decoder block 中只有 8 个用 softmax 注意力，且用 MQA（而非 Nemotron 的 GQA），并借用 DeepSeek Sparse Attention 的索引器为每个 token 只选最多 2048 个位置（填满 100 万上下文时每个 query head 只关注约 0.2% 的 token）；二是其余 32 个 block 用 Gated DeltaNet 的变体 Gated DeltaProduct，每个 token 连续更新同一记忆矩阵三次、读取一次；三是把 Nemotron 的 Latent MoE 改为 Shortcut Latent MoE，router 与专家在注意力模块之前取输入，使 11 个激活专家中的 10 个可与注意力并行运行（每层 512 个路由专家、每 token 选 10 个）。基准上 Flash 与 DeepSeek V4.1 Flash 在 AA 智能指数几乎持平（40.38 vs 40.64）；他在 DGX Spark 上用 4-bit GGUF 跑 Nano 约 22 token/s。</p>
+
+<p><a href="https://medium.com/@GeeEffEm/using-ai-is-training-your-replacement-ea92e4e895b6">「使用 AI 就是在训练你的替代者」：知识工作者的自动化悖论</a><br>作者在 Medium 撰文指出：对认知/知识/创意工作者而言，使用 AI 就是在训练自己的替代者——这不是劝人别用，因为生产力收益真实、拒绝也挡不住浪潮，而是要清醒认识到你使用它的方式会被变成训练数据，让下一版模型补上你正在填的缺口。即使你关闭了数据回传设置，同行仍会在博客、社媒上讨论用法，这些信息同样会喂回模型。作者以软件开发者和数学家为例：两年前 LLM 还像 incapable 的好奇玩意，一年前是能干苦活但需手把手的工具，如今几乎能做你全部工作，以至于把你换成知识少得多、便宜得多的人，别人也察觉不到。他认为 LLM 先冲击软件是因为任务完成可自动验证且有开源语料，但能力提升的技术是跨行业通用的，AI 实验室正付费请各领域专家提供同类数据；变化已开始体现在有数月滞后性的数据里，而媒体大约落后现实 6 个月。作者没有给出乐观解决方案，只希望更多人认清这场巨变并推动监管。</p>
+
+<p><a href="https://research.google/blog/beyond-the-bottleneck-rapid-ai-prototyping-with-model-specializer/">Google Research 推出 Model Specializer：自主 agent 帮领域专家快速微调模型</a><br>Model Specializer 是 Google Research 推出的实验性自主智能体系统，帮助领域专家在自有数据上快速定制大语言模型，解决 AI 原型开发依赖 ML 工程团队、周期长且易出现数据泄漏与错误指标等瓶颈。系统通过自动数据检查、问题定义、提示优化、监督微调及独立审计机制保障流程可靠。评估覆盖 13 个临床、生物医学与社会任务数据集，98% 的情况下能正确完成建模流程；核心任务中 76% 的运行实现性能提升，开源模型平均提升 11.7 个百分点，API 模型平均提升 7.5 个百分点。</p>
+
+<p><a href="https://frontierlog.ai/stories/jepa-vs-llms">JEPA 与 LLM 有何不同：一个预测 token，一个预测隐藏部分的 embedding</a><br>Frontier Log 的 Zhu Liang 梳理 JEPA 系列与 LLM 的关系：两者可以跑在同样的 transformer 上，区别在于训练目标——LLM 预测下一个 token，用交叉熵对词表打分；JEPA（Yann LeCun 提出的联合嵌入预测架构）预测被隐藏部分的 embedding，用 L2 损失。I-JEPA 用上下文编码器读去掉目标块的图像、目标编码器读全图，预测器逐块预测目标 encoder 输出的 1024 维 embedding，目标编码器权重是上下文编码器的指数移动平均、不经梯度训练。训练后 JEPA 可作编码器（I-JEPA 冻结目标编码器做线性探针）或规划器（V-JEPA 2-AC 把候选动作序列的预测特征与目标图像特征比较，用交叉熵方法迭代）。文章还介绍了 LeJEPA（去掉教师-学生与 stop-gradient，用 SIGReg 防坍塌，冻结 ViT-H/14 在 ImageNet-1K 达 79%）、LLM-JEPA（给 LLM 加 JEPA 损失，成本在训练而非推理）、VL-JEPA（预测答案 embedding 而非 token，用更少可训练参数取得更强表现）等近期工作。</p>
 
 
 <h2>流行工具与项目</h2>
 
 
-<p><a href="https://github.com/gofiber/fiber">/gofiber/fiber</a><br>⚡️ Express inspired web framework written in Go</p>
+<p><a href="https://github.com/HuskerMinion/techo5">HuskerMinion/techo5</a><br>Open firmware for the Echo Show 5, 1st and 2nd gen: Alpine Linux instead of Android, no Alexa. A local Home Assistant voice satellite with its own touch screen, on-device wake word, SSH and A/B over-the-air updates.</p>
 
-<p><a href="https://github.com/aquasecurity/trivy">/aquasecurity/trivy</a><br>Find vulnerabilities, misconfigurations, secrets, SBOM in containers, Kubernetes, code repositories, clouds and more</p>
+<p><a href="https://github.com/meshery/meshery">meshery/meshery</a><br>Meshery, the cloud native manager</p>
 
-<p><a href="https://github.com/komari-monitor/komari">/komari-monitor/komari</a><br>A simple server monitor tool.</p>
+<p><a href="https://github.com/ollama/ollama">ollama/ollama</a><br>Get up and running with Inkling, Kimi, GLM, MiniMax, DeepSeek, gpt-oss, Qwen, Gemma and other models.</p>
 
-<p><a href="https://github.com/skyhook-io/radar">/skyhook-io/radar</a><br>The missing open-source Kubernetes UI with a built-in MCP server for AI agents. See what&#39;s broken, why, and what changed. Issues, Topology, event timeline, Helm, GitOps, live service traffic, and cluster audits - all in one Go binary.</p>
+<p><a href="https://github.com/misakano7545/workbuddy2api-panel">misakano7545/workbuddy2api-panel</a><br>把腾讯WorkBuddy账号变成 OpenAI 兼容 API 的多账号网关，同时自动完成任务中心全部任务，附 Web 管理面板（账号池可视化 / 积分任务 / 配置热更新）。基于 Sliverkiss/workbuddy2api 的增强分支</p>
 
-<p><a href="https://github.com/vxcontrol/pentagi">/vxcontrol/pentagi</a><br>Fully autonomous AI Agents system capable of performing complex penetration testing tasks</p>
+<p><a href="https://github.com/google-gemini/gemini-api-cli">google-gemini/gemini-api-cli</a><br>An (experimental) CLI for the Gemini API</p>
 
-<p><a href="https://github.com/seaweedfs/seaweedfs">/seaweedfs/seaweedfs</a><br>SeaweedFS is a distributed storage system for object storage (S3), file systems, Iceberg table buckets, and Lance vector buckets, designed to handle billions of files with O(1) disk access and effortless horizontal scaling.</p>
+<p><a href="https://github.com/MHSanaei/3x-ui">MHSanaei/3x-ui</a><br>Supporting multi-protocol multi-user(Vmess, Vless, Trojan, ShadowSocks, Wireguard, Hysteria, Tunnel, Mixed, HTTP, Tun, MTProto، AmneziaWG)</p>
 
-<p><a href="https://github.com/traefik/traefik">/traefik/traefik</a><br>The Cloud Native Application Proxy</p>
+<p><a href="https://github.com/Christ9038/Ydisks-Xianyu-Helper">Christ9038/Ydisks-Xianyu-Helper</a><br>闲鱼多账号自动发货、消息回复系统——基于 Go 与 React 构建</p>
 
-<p><a href="https://github.com/yetone/magpie">/yetone/magpie</a><br>Pool every plan you pay for — Claude, ChatGPT, Copilot, GLM Coding Plan, Kimi Code and more — and use them in any agent: Claude Code, Codex, Claude Desktop… When one runs out, the next takes over.</p>
+<p><a href="https://github.com/mudler/LocalAI">mudler/LocalAI</a><br>LocalAI is the open-source AI engine. Run any model - LLMs, vision, voice, image, video - on any hardware. No GPU required.</p>
 
-<p><a href="https://github.com/temporalio/temporal">/temporalio/temporal</a><br>Temporal service</p>
+<p><a href="https://github.com/prometheus/prometheus">prometheus/prometheus</a><br>The Prometheus monitoring system and time series database.</p>
 
-<p><a href="https://github.com/go-acme/lego">/go-acme/lego</a><br>Let&#39;s Encrypt/ACME client and library written in Go</p>
+<p><a href="https://github.com/github/github-mcp-server">github/github-mcp-server</a><br>GitHub&#39;s official MCP Server</p>
 
 
 <hr/>
