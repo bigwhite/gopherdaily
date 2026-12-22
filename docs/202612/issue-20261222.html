@@ -1,0 +1,148 @@
+
+
+<!DOCTYPE html>
+<html>
+
+<head>
+<meta charset="UTF-8">
+<title>GopherDaily</title>
+
+<style>
+
+h1, h2 {
+  background-color: #4877d9;
+  color: white;
+  padding: 5px;
+  width: 600px;
+  margin: 0 auto;
+  text-align: center;
+  margin-bottom: 15px;
+  margin-top: 15px;
+}
+
+p {
+  text-align: left;
+  margin: 0 auto;
+  margin-top: 5px;
+  width: 600px;
+}
+
+a {
+  font-weight: bold;
+}
+
+img {
+  display: block;
+  margin: 0 auto;
+}
+
+</style>
+
+	
+</head>
+
+<body>
+
+<div style="text-align: center; margin-bottom: 10px;">
+  <a href="https://gopherdaily.tonybai.com" style="margin: 0 10px;">主页</a> |
+  <a href=https://bigwhite.github.io/gopherdaily/202612/issue-20261222.html style="margin: 0 10px;">Web版</a> |
+  <a href="https://gopherdaily.tonybai.com/subscribe" style="margin: 0 10px;">订阅</a> |
+  <a href="https://gopherdaily.tonybai.com/more" style="margin: 0 10px;">归档</a> |
+  <a href="https://gopherdaily.tonybai.com/feed" style="margin: 0 10px;">Feed</a>
+</div>
+
+<img src="http://image.tonybai.com/img/202011/gopher-daily-logo.png" width="600px"/>
+
+<h1>GopherDaily</h1>
+
+<div>
+<p class="issue" style="text-align:center;">
+  <span style="text-align:center;">20261222</span>
+</p>
+<p>每日一谚：Clear is better than clever. </p>
+</div>
+
+<hr/>
+
+<h2>Go技术生态</h2>
+
+
+<p><a href="https://tonybai.com/2026/12/22/go-128-build-cache-auto-trim">Go 1.28 终于出手了！困扰开发者 8 年的 GOCACHE 问题要解决了</a><br>Go 1.28 正在为构建缓存引入自动容量管理能力。通过估算缓存体积、基于增长比例触发清理、分代管理缓存文件，以及 Linux 下的磁盘空间检测，Go 工具链将能够主动淘汰低价值缓存，并在磁盘空间紧张时减少不必要的缓存写入。这项改进不仅能改善开发者的日常 体验，也对容器、CI/CD、云端开发环境和小容量虚拟机尤其有价值。</p> 
+
+<p><a href="https://tonybai.com/2026/12/22/ai-human-review-capability-inflection-point">当 AI 不再需要人类审核：一个正在逼近的能力拐点</a><br>本文提出一个关于 AI 时代人类审核机制的三维模型：以审核意愿和审核能力构成四象限，以时间作为第三维度，观察人类审&gt;核行为与 AI 可靠性之间的动态变化。文章认为，AI 时代的关键风险不只是模型幻觉，而是人类审核意愿、审核能力与 AI 生成能力之间的结 构性错位。当 AI 生成速度超过人类审核吞吐量，传统的逐项人工审核就可能从质量保障机制退化为责任背书仪式。通过 Anthropic 的代码审 核实践，文章进一步探讨：如何从人工逐项审核转向基于风险分类、自动化评估、持续监控和责任追踪的工程验证体系。</p> 
+
+<p><a href="https://mp.weixin.qq.com/s/zSYRvtnu978X6-hKS1ml9A">Claude Code之父：软件奇点正在到来</a><br>当软件的构建速度，开始超过人类的构思速度，整个软件行业的游戏规则就变了。 12月21日，Claude Code 之父 Boris Cherny 发表了一篇重磅文章：《We are entering the software singularity》（我们正在进入软件奇点）。</p> 
+
+
+<h2>云原生技术</h2>
+
+
+<p><a href="https://blog.github.com/open-source/git/highlights-from-git-2-98/">Git 2.98 发布：161 人贡献、83 位新人，新增 git history squash 并为 Git 3.0 铺路</a><br>Git 2.98 是面向 Git 3.0 的重要过渡版本，包含 707 次非合并提交、161 位贡献者。主要改进包括提升大型仓库推送与抓取的连通性检查性能，新增 transfer.connectivityCheck 的 incremental 与 auto 模式；优化通过 alternates 共享对象存储时的对象读取、浅层抓取与推送性能。其他变化包括新增 git history squash 子命令、更好的冲突处理、git blame 自动忽略格式化提交、git log --follow 性能恢复、reflog 过期默认值修正、索引竞争减少、commit-graph 更新加速，以及为 SHA-256、reftable 与 Rust 构建要求等 Git 3.0 变化做准备。</p>
+
+<p><a href="https://projectzero.google/2026/12/linux-ip-concurrency.html">Project Zero 披露 Linux IP 栈并发新路径：RSS 与 IP 分片组合可触发 TCP 竞态 CVE-2026-98432</a><br>Google Project Zero 的 Jann Horn 指出，除多路径 TCP 外，接收端缩放（RSS）与 IP 分片的交互是触发 Linux TCP 竞态 CVE-2026-98432 的另一条路径。由于分片后非首片不含 TCP 端口，网卡只能用 IP 地址哈希，导致分片包与正常包落入不同硬件队列，使两个 CPU 核并发处理同一 TCP 连接的报文。作者在 7.2.9 内核（KASAN&#43;PREEMPT）上给 ip_options_build 注入 200ms 延迟，用 hping3 发送混合分片/非分片 SYN 复现出 slab-use-after-free。他强调目的是展示并发机制、推动全面修复，并预告后续将讨论网络栈并发与时序攻击。</p>
+
+<p><a href="https://blog.github.com/ai-and-ml/github-copilot/these-are-the-copilot-skills-github-employees-use-every-day/">GitHub 员工天天用的 Copilot skill：五人分享如何自动化工作流与自建 skill</a><br>GitHub 博客邀请五名员工分享他们日常使用的 Copilot skill：各自如何工作、自动化哪些任务，以及读者如何构建自己的 skill。文章展示了 skill 在真实工程场景中的具体用法，强调把重复流程固化成可复用指令，让 agent 在团队内一致地执行。</p>
+
+<p><a href="https://www.heroku.com/blog/pqc-readiness-how-post-quantum-tls-protects-your-heroku-apps/">Heroku 后量子 TLS 就绪：Go 1.24 与 OpenSSL 3.5 已支持 ML-KEM，加密库全面转向抗量子</a><br>Heroku 撰文介绍后量子密码（PQC）迁移现状：NIST 已于 2024 年敲定 ML-KEM 标准（FIPS 203），Go 1.24 与 OpenSSL 3.5 在 2025 年加入支持，支撑大部分互联网流量的加密库已开始转向抗量子加密。文章讨论这一转变如何改变人们对量子计算安全的认知，以及 Heroku 应用如何通过后量子 TLS 获得保护。</p>
+
+<p><a href="https://kubernetes.io/blog/2026/12/21/kubernetes-v1-38-kubectl-kuberc-stable/">Kubernetes v1.38 的 kubectl 用户偏好（kuberc）转正：在严格兼容性与可配置性之间取得平衡</a><br>Kubernetes 博客介绍 v1.38 中 kubectl 用户偏好配置 kuberc 稳定化。Kubernetes 一贯强调向后兼容，版本偏差策略与弃用策略保证 kubectl 行为跨版本一致，但也让维护者难以引入破坏性改动——有时甚至无法修复应该修复的问题。kuberc 的稳定让用户可以通过配置文件定制 kubectl 默认行为，在不破坏兼容承诺的前提下满足个性化需求。</p>
+
+<p><a href="https://www.docker.com/blog/how-to-sandbox-claude-code/">如何安全无人值守运行 Claude Code：Docker 沙箱四条命令搞定权限隔离</a><br>Docker 介绍 Claude Code 沙箱：让你可以关闭权限提示、放心离开。文章说明沙箱需要隔离什么（文件系统、网络、凭据等），以及如何用四条命令搭起一个沙箱，把「让 agent 自动批准工具调用」与「保护主机环境」解耦，兼顾自动化效率与安全性。</p>
+
+<p><a href="https://www.docker.com/blog/docker-sandboxes-local-vs-cloud/">Docker Sandboxes 本地与云端对比：同一 microVM，按 agent 任务特性选运行位置</a><br>Docker Sandboxes 在笔记本与云端运行相同的 microVM。文章指导读者判断哪些 agent 任务适合本地、哪些适合云端，以及如何用一条命令迁移沙箱，让开发者根据算力、数据位置与协作需求灵活选择运行环境。</p>
+
+<p><a href="https://devblogs.microsoft.com/blog/azure-functions-hosted-skills/">Azure Functions Hosted Skills：用 Markdown 定义 skill，让 LLM 意图路由调用确定性业务代码</a><br>微软介绍预览中的 Azure Functions Hosted Skills：用 Markdown 优先的指令定义托管 skill，Functions 运行时与模型负责事件执行。核心用法是把已有代码封装成 MCP 工具，让 LLM 处理「模糊输入」——由模型判断意图、调用相应代码并传参，Azure Functions 提供事件触发与弹性伸缩基础设施。作者以客服工单分流为例：语义相近但诉求不同的消息分别触发退货、运费退款或升级工单，确定性业务逻辑仍由代码保证。</p>
+
+<p><a href="https://engineering.fb.com/2026/12/21/security/accelerating-metas-migration-to-post-quantum-cryptography/">Meta 加速后量子密码迁移：AI 辅助密码分析压缩安全边际，计划 2027 年底完成关键系统改造</a><br>Meta 宣布加速从纯经典公钥密码向经验证的后量子保护迁移，原因是近期 AI 辅助密码分析在降低现行标准算法安全边际上取得进展。计划 2027 年底完成既定缓解措施，优先关键系统：WhatsApp 应用与消息服务器间的连接已在传输层用混合后量子保护抵御「先存后解」攻击，端到端加密也开始灰度（先从移动与网页一对一消息）。迁移坚持 NIST 标准化算法与混合实现（ML-KEM 建立密钥、ML-DSA 签名），并强调加密与认证并重、密码敏捷性。配套工具包括每日扫描代码库 RSA/ECC 的 PQC inventory、新密钥默认混合、在编码 agent 与代码审查中注入 PQC 指引。</p>
+  
+
+<h2>AI</h2>
+
+
+<p><a href="https://borischerny.com/ai/2026/12/21/software-singularity.html">Boris Cherny：我们正进入「软件奇点」——构建软件比规划软件更快，Claude 已写 100% 代码</a><br>Claude Code 负责人 Boris Cherny 提出「软件奇点」：软件变得比规划更快构建，它不需要机器比人聪明，只需能比人决定下一步更快地把想法变成可运行软件。他用「摩擦/交易成本」视角划分三个时代：机器码与汇编（1948–1957）、高级语言（1957–2024）、提示 AI（2024 至今）。关键数据：模型独立完成任务的时长从 2025 年 3 月约 50 分钟增至 2026 年 11 月约 30–40 小时；Claude Code 发布 15 个月后在 Anthropic 合入代码中占比从低个位数升至 80%&#43;，如今接近 100%，Google 约四分之三新代码由 AI 编写。一名产品工程师产出约为两年前 10–100 人，缺陷反而下降；团队已放弃长期路线图。</p>
+
+<p><a href="https://www.jonat.li/writing/share-your-traces">别退订，把你的 trace 开源：Jonathan Li 创办 commontraces 用 CC0 缩小开闭源数据差</a><br>针对众人因 Anthropic 禁止用其模型预训练新 LLM 而愤怒、甚至退订的现象，Jonathan Li 认为更务实的做法是保留订阅并公开分享编码 agent 的 traces。他主张这比退订更能缩小前沿实验室与开源模型实验室在真实世界数据上的差距，从而削弱少数人对前沿智能用途的垄断。他不认为 Anthropic 有义务开放所有用途，但把智能权力集中在少数人手中令人担忧。为此他创办 commontraces.org，让人们以 CC0 许可上传自己的 traces，作为支持开源 LLM 发展的一小步。</p>
+
+<p><a href="https://entire.com/blog/introducing-dreaming-self-improving-agent-memory-for-any-coding-agent">Entire 推出 Dreaming：每晚对账的 agent 记忆，让知识跨 Claude Code/Codex/Gemini 留在仓库里</a><br>Entire 在 Continuous Memory 基础上推出 Dreaming：每晚运行的持续循环把新记忆与已有记忆对账，解决记忆快速过时、早晚记忆互相矛盾的问题。设计要点：在会话各 checkpoint 增量抽取记忆（实验显示比结束时抽取多捕获近一倍有用概念，184 条提议中 97 条有用）；用 BM25&#43;向量检索找相关记忆，再经「读记忆文本→查代码提交→查转录」的瀑布式 LLM 判定与阈值过滤消解冲突，无法判定则两条都保留；用 Message Batches API 半价异步批处理、按字节预算拆分最多 128 条一批。首次生产运行评估 113 组比较，107 组仅凭记忆文本即解决。记忆用 Git 与代码存在一起，与具体 agent 解耦（Claude Code 建的记忆可由 Codex/Gemini 更新）。</p>
+
+<p><a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">Anthropic 发布 Claude Opus 5.6 与 Sonnet 5.6：Opus 智能指数登顶、定价不变</a><br>Anthropic 发布 Claude Opus 5.6 与 Sonnet 5.6，主打编码、分析、设计、视觉与空间能力提升。Opus 5.6 在复杂任务中更强：FrontierCode 2.0 达 57.6%、Terminal-Bench 4.1 为 73.0%、BenchCAD 2.1 达 91.4%；Sonnet 5.6 在重复工作与日常对话中更可靠，FrontierCode 2.0 为 52.1%。定价与前代相同：Opus 输入 4 美元/百万 token、输出 20 美元；Sonnet 输入 2 美元、输出 10 美元。新模型强化高风险领域安全防护，并伴随订阅额度翻倍与假期免费重置。</p>
+
+<p><a href="https://idlewords.com/2026/12/notes_from_atop_the_ai_summit.htm">AI 峰会笔记：AI 抹掉了「写作作为努力证明」与「现实证明」</a><br>Maciej Ceglowski（Pinboard 创始人）在康奈尔「以社区为中心的 AI」峰会发言，自称像受邀谈论陨石的腕龙。他类比 1990 年代互联网消除了距离暴政与信息获取门槛，指出 AI 已带来两个早期效应：其一，写作不再是「努力的证明」——LLM 能生成任意长度高质量文本，动摇了法律、招聘、教育等依赖写作作为摩擦的机构；其二，AI 终结了「现实的证明」——伪造的图文视频将与真实无异，在一个 80 亿人本就难以共享现实的星球上极具破坏性。他担忧人类来不及建立新制度替代被 LLM 模仿击垮的旧制度，并观察到会上「用 AI 写代码的人」与「只从文本了解 AI 的人」存在尖锐分歧，AGI 议题被主办方排除在外。</p>
+
+
+<h2>流行工具与项目</h2>
+
+
+<p><a href="https://github.com/alibaba/open-code-review">alibaba/open-code-review</a><br>Secure, fast, efficient, battle-tested at Alibaba&#39;s scale. Hybrid architecture code review tool: deterministic pipelines &#43; LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE, thread-safety, XSS, SQL injection), OpenAI &amp; Anthropic compatible.</p>
+
+<p><a href="https://github.com/CarterPerez-dev/Cybersecurity-Projects">CarterPerez-dev/Cybersecurity-Projects</a><br>Building 70 Projects ranging from beginner to advanced so anyone can — learn from, build upon, use as a reference, or even copy directly. Owned by my cybersecurity company 👇</p>
+
+<p><a href="https://github.com/HuskerMinion/techo5">HuskerMinion/techo5</a><br>Open firmware for the Echo Show 5, 1st and 2nd gen: Alpine Linux instead of Android, no Alexa. A local Home Assistant voice satellite with its own touch screen, on-device wake word, SSH and A/B over-the-air updates.</p>
+
+<p><a href="https://github.com/BaaRai/ARTEX">BaaRai/ARTEX</a><br>ARTEX: AI autonomous penetration testing system. Self-hosted, model-agnostic, evidence-backed findings. Community continuation of Autumn-27/ARTEX, AGPL-3.0.</p>
+
+<p><a href="https://github.com/Tencent/WeKnora">Tencent/WeKnora</a><br>Open-source LLM knowledge platform: turn raw documents into a queryable RAG, an autonomous reasoning agent, and a self-maintaining Wiki.</p>
+
+<p><a href="https://github.com/QuantumNous/new-api">QuantumNous/new-api</a><br>Open-source AI gateway. Self-hosted LLM gateway with OpenAI-, Claude- and Gemini-compatible APIs, model routing, access control, usage tracking and cost accounting.</p>
+
+<p><a href="https://github.com/aoci-spec/aoci-code">aoci-spec/aoci-code</a><br>A persistent, Git-versioned map of your whole codebase and database schema that coding agents read before they touch anything. Local-first MCP server &#43; CLI in Go: a governed repository index of code knowledge that gives Claude Code, Codex, Cursor, and opencode long-term context, memory, and code intelligence.</p>
+
+<p><a href="https://github.com/router-for-me/CLIProxyAPI">router-for-me/CLIProxyAPI</a><br>Wrap Antigravity, ChatGPT Codex, Claude Code, Grok Build, Muse Code, Devin as an OpenAI/Gemini/Claude/Codex compatible API service, allowing you to enjoy the free Gemini Series, GPT Series, Grok Series, Claude model through API</p>
+
+<p><a href="https://github.com/semaphoreui/semaphore">semaphoreui/semaphore</a><br>Modern UI and powerful API for Ansible, Terraform/OpenTofu/Terragrunt, PowerShell and other DevOps tools.</p>
+
+<p><a href="https://github.com/juanfont/headscale">juanfont/headscale</a><br>An open source, self-hosted implementation of the Tailscale control server</p>
+
+
+<hr/>
+
+<div>
+<p>编辑:Tony Bai</p>
+<p>编辑主页:<a href="https://tonybai.com">tonybai.com</a></p>
+<p>GopherDaily项目:<a href="https://github.com/bigwhite/gopherdaily">github.com/bigwhite/gopherdaily</a></p>
+<p>Copyright 2019-2024 GopherDaily</p> 
+</div>
+
+</body>
+</html>
+

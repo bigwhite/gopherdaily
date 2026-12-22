@@ -45,7 +45,7 @@ img {
 
 <div style="text-align: center; margin-bottom: 10px;">
   <a href="https://gopherdaily.tonybai.com" style="margin: 0 10px;">主页</a> |
-  <a href=https://bigwhite.github.io/gopherdaily/202612/issue-20261221.html style="margin: 0 10px;">Web版</a> |
+  <a href=https://bigwhite.github.io/gopherdaily/202612/issue-20261222.html style="margin: 0 10px;">Web版</a> |
   <a href="https://gopherdaily.tonybai.com/subscribe" style="margin: 0 10px;">订阅</a> |
   <a href="https://gopherdaily.tonybai.com/more" style="margin: 0 10px;">归档</a> |
   <a href="https://gopherdaily.tonybai.com/feed" style="margin: 0 10px;">Feed</a>
@@ -57,9 +57,9 @@ img {
 
 <div>
 <p class="issue" style="text-align:center;">
-  <span style="text-align:center;">20261221</span>
+  <span style="text-align:center;">20261222</span>
 </p>
-<p>每日一谚：The bigger the interface, the weaker the abstraction. </p>
+<p>每日一谚：Clear is better than clever. </p>
 </div>
 
 <hr/>
@@ -67,87 +67,71 @@ img {
 <h2>Go技术生态</h2>
 
 
-<p><a href="https://tonybai.com/2026/12/19/go-128-faster-build-smaller-object-files">Go 1.28 RC1发布：编译提速 20%，目标文件缩小 20%！</a><br>Go 1.28 不只是增加语言和标准库能力，也在持续打磨开发者每天使用的工具链。Early Export 通过提前输出包的类型导出数 据，缩短依赖编译链上的等待时间；泛型编译优化则减少编译器工作量，并降低目标文件体积。两者共同推动 Go 1.28 实现约 20% 的典型构&gt;建提速和约 20% 的目标文件缩减。这些变化对于大型代码库、持续集成以及 AI Agent 并行开发尤其值得关注。</p> 
+<p><a href="https://tonybai.com/2026/12/22/go-128-build-cache-auto-trim">Go 1.28 终于出手了！困扰开发者 8 年的 GOCACHE 问题要解决了</a><br>Go 1.28 正在为构建缓存引入自动容量管理能力。通过估算缓存体积、基于增长比例触发清理、分代管理缓存文件，以及 Linux 下的磁盘空间检测，Go 工具链将能够主动淘汰低价值缓存，并在磁盘空间紧张时减少不必要的缓存写入。这项改进不仅能改善开发者的日常 体验，也对容器、CI/CD、云端开发环境和小容量虚拟机尤其有价值。</p> 
 
-<p><a href="https://tonybai.com/2026/12/21/deterministic-simulation-testing-in-go">别再靠运气测并发：Go 确定性模拟测试实战</a><br>并发与分布式 Bug 最令人头疼之处在于其时序受环境影响极难稳定复现。传统测试往往依赖“靠运气撞 Bug”，而确定性模拟测 试（DST）则将并发调度、时间流逝、网络延迟与进程崩溃等外部变量全部装进可控的沙盒，让任何一次偶发失败都能通过随机种子（Seed）实 现 100% 精确重放。本文结合 Go 社区最新工具 go-dst-kit 深入实战，拆解虚拟时钟与接力棒调度器原理，对比 Go 1.25 标准库 synctest 与跨语言测试工具 tear，探讨在 AI 代码爆发时代构建高可信并发验证闭环的核心方法。</p> 
+<p><a href="https://tonybai.com/2026/12/22/ai-human-review-capability-inflection-point">当 AI 不再需要人类审核：一个正在逼近的能力拐点</a><br>本文提出一个关于 AI 时代人类审核机制的三维模型：以审核意愿和审核能力构成四象限，以时间作为第三维度，观察人类审&gt;核行为与 AI 可靠性之间的动态变化。文章认为，AI 时代的关键风险不只是模型幻觉，而是人类审核意愿、审核能力与 AI 生成能力之间的结 构性错位。当 AI 生成速度超过人类审核吞吐量，传统的逐项人工审核就可能从质量保障机制退化为责任背书仪式。通过 Anthropic 的代码审 核实践，文章进一步探讨：如何从人工逐项审核转向基于风险分类、自动化评估、持续监控和责任追踪的工程验证体系。</p> 
 
-<p><a href="https://tonybai.com/2026/12/20/artex-go-autonomous-ai-penetration-testing">GitHub 爆火 4 万 Star！ARTEX 这个 Go 项目让 AI 自己做渗透测试</a><br>ARTEX 是一个采用 Go 构建的 AI 自主渗透测试系统。它通过 Planner/Worker 多 Agent 协作、双图知识模型、事件驱动执行 循环和证据绑定机制，将大模型的推理能力与真实安全工具结合起来。本文从 Go 工程视角拆解 ARTEX 的核心架构，并结合防守者拆解报告， 分析 AI Agent 如何改变传统网络攻防的执行速度，以及未来 Agent 系统应该如何设计。</p> 
-
-<p><a href="https://tonybai.com/2026/12/20/go-post-quantum-cryptography-status">Go 后量子密码，现在到哪一步了？</a><br>Go 项目在后量子密码领域已经走到了哪一步？从 Go 1.24 的混合 TLS 密钥交换，到 Go 1.27 的 ML-DSA 数字签名，再到 Go 1.26.12、Go 1.27.5 和 Go 1.28 对 TLS 默认策略、SSH、Checksum Database 和 FIPS 密码模块的持续升级，Go 正在逐步构建一套面向后&gt;量子时代的密码学基础设施。本文从工程视角盘点 Go 的最新进展，分析各个组件的支持状态、版本要求、迁移注意事项以及尚未解决的问题&gt;。</p> 
-
-<p><a href="https://avelino.run/we-are-200000-people-on-awesome-go-it-still-isnt-easy/">awesome-go 突破 20 万星：十二年维护者的经验——回答每一个 PR，即使答案是不</a><br>awesome-go 近日突破 20 万星，维护者 Avelino 借机总结十二年维护经验。项目始于 2014 年，起初只有 3 个分类，如今累计 7000 个 PR、2000 多名贡献者，但当前仍有 73 个 PR 开放，最早的可追溯到 2022 年。他曾一度失联近三年：一个 issue 被无声关闭、约 200 个 PR 积压、MAINTAINERS 里 6 人早已无权限。2026 年 10 月他逐条清理积压——合并 14 个、带理由关闭 108 个、8 个退回修改，并回复 66 个无人应答的 issue。此后 175 个 PR 被合并、73 个仍开放。他的核心经验：一定要回答，即使答案是否；把机械检查交给 CI（字母序、重复链接、仓库是否存在）；比舒适区更频繁地说不，因为「策展」才是列表的价值；确保不止一人能说「是」；接受维护是一份没有人签字的契约。</p> 
-
-<p><a href="https://depot.dev/blog/optimizing-log-block-worker">Depot 日志块 worker 优化：从 13 分钟到 8 秒，靠 profiler、fuzzer 和删除「想当然的优化」</a><br>Depot 将把 S3 中压缩 OTLP 日志转换为排序 Parquet 块的 block worker 的 p99 耗时从 13.6 分钟降到约 8 秒，关键不靠聪明算法，而靠持续 profiler、fuzzer 与删掉一个看似显然的优化。内存上，72MB 的 gzip 日志经 gunzip 变 987MB protobuf、再经 proto.Unmarshal 膨胀到约 6.5GB Go 对象（28 字节属性变 3 个对象约 177 字节），他们改用 protowire 扫描原始字节保存偏移量，膨胀副本不再存在，并用 fuzz 对照生成解码器验证正确性。CPU 上先 profile 再动手：四个并行 Parquet 编码器让写阶段 p50 从 2.7 秒降到 0.8 秒，每次加锁追加 1024 行让 8 路基准快 35%；自研 parquetfooter/parquetappend 让 footer 解码快 4 倍、编码快 13 倍。网络与系统层面，ingester 改为按分区批量排序后写入，worker 每个 journal 一次 range 请求，热点分区拆分后 spill 降为零。</p> 
-
-<p><a href="https://blog.fillmore-labs.com/posts/static-analysis-1/">Go 1.28 实验特性 go.vet 文件：让 go test 运行你自己的 linter</a><br>Go 1.28 RC 引入实验特性（GOEXPERIMENT=vetfiles）：在 go.vet 文件中列出分析器，go test 就会运行它们并缓存结果，把第三方或自定义 linter 纳入常规测试。文章以 errortype 为例演示：一段用 errors.AsType[*aes.KeySizeError] 的代码能通过编译和普通 go test，但 go.vet 启用 errortype 后 go test 直接报错——因为应查询值类型而非指针。由于 go test 会缓存分析结果，分析器不能运行时读配置文件，设置必须编译进 Go 代码；作者给出 internal/vet 套件写法，并推出 vetconfig 代码生成器，从 YAML 生成套件代码、自动补依赖、生成防忘记重新生成的测试，还支持 Staticcheck、revive、NilAway 的适配器。注意事项：这是实验特性，分析器需 golang.org/x/tools v0.54.0&#43; 且必须无副作用（hermetic），否则 go test 会失败。</p> 
-
-<p><a href="https://vladimirvivien.github.io/litert-go/">litert-go：把 Google LiteRT 端侧推理带进 Go，单二进制跑 .tflite 模型</a><br>litert-go 是 Vladimir Vivien 推出的 Go 模块，把 Google 的端侧 ML 运行时 LiteRT（TensorFlow Lite 的后继）原生接入标准 Go 程序，直接在应用内运行 .tflite 模型做图像分类、目标检测、视频分析、音频标注与向量检索，覆盖 CPU/GPU/NPU。基于 LiteRT 的 Compiled Model 架构，自动使用 XNNPACK（CPU）、ML Drift（GPU：Metal/WebGPU/OpenCL）与统一 NPU 调度；PyTorch/TensorFlow/JAX/Keras 训练的模型可转量化为 .tflite。核心特性包括：CGO_ENABLED=0 的便携二进制（Linux/macOS/Windows、x86_64/ARM64）、元数据驱动的 pipeline（自动读取张量形状、归一化参数、内嵌标签）、纯 Go 的视觉/音频/张量辅助函数、可复用推理会话与并发 worker pool、64 字节对齐零拷贝内存，以及底层运行时控制。最低要求 LiteRT 2.5.0&#43;、Go 1.27&#43;，Apache-2.0 许可。</p> 
-
-<p><a href="https://words.filippo.io/yubikey-agent-pqc/">yubikey-agent v0.2.0 支持后量子 SSH 密钥：按服务器选最安全的那把钥匙</a><br>Filippo Valsorda 发布 yubikey-agent v0.2.0，在 YubiKey 4/5 与即将到来的 YubiKey 6 上支持后量子 SSH 密钥。由于要远离 256 位椭圆曲线，SSH 密钥不再有通用选择：OpenSSH 10.6 起支持 ssh-mldsa44-ed25519，但 Ed25519 硬件支持仅限 YubiKey 5.7&#43;；刚合入 master 的 ssh-mldsa87-p384 则短期难进各发行版。新版本改为生成一组密钥、按服务器逐一选最安全的一把：YubiKey 5.7 生成 ssh-mldsa87-p384（P-384 在硬件）、ssh-mldsa44-ed25519（Ed25519 在硬件）与 ecdsa-sha2-nistp384。作者强调不要把多把密钥放在同一服务器——认证强度取决于最弱选项；并提出 piv-hybrid 草案，用 PIV 的 PIN 保护对象封装混合密钥的非硬件部分。测试方面引入底层 APDU 层的假 YubiKey，CI 中与真机并跑比对响应一致性。</p> 
+<p><a href="https://mp.weixin.qq.com/s/zSYRvtnu978X6-hKS1ml9A">Claude Code之父：软件奇点正在到来</a><br>当软件的构建速度，开始超过人类的构思速度，整个软件行业的游戏规则就变了。 12月21日，Claude Code 之父 Boris Cherny 发表了一篇重磅文章：《We are entering the software singularity》（我们正在进入软件奇点）。</p> 
 
 
 <h2>云原生技术</h2>
 
 
-<p><a href="https://tonybai.com/2026/12/19/anthropic-rattle-programming-language-for-ai-agents">Anthropic 造了一门给 AI 写的编程语言，人类还需要学吗？</a><br>Anthropic 发布实验性编程语言 Rattle，将 Rust-like 系统编程、依赖类型、形式化验证与 AI Agent 结合起来。它的目标&gt;不只是让 AI 写出代码，更是让 AI 能够证明自己写出的代码满足预先定义的正确性要求。Rattle 释放了一个值得关注的信号：编程语言的设 计对象可能正在从人类程序员转向 AI Agent。未来的编程语言，或许不再以人类的阅读习惯、书写体验为核心，而是以机器生成、验证、优化 和执行为核心。问题是，当这样的语言越来越多，人类还需要逐一学习它们吗？</p>
+<p><a href="https://blog.github.com/open-source/git/highlights-from-git-2-98/">Git 2.98 发布：161 人贡献、83 位新人，新增 git history squash 并为 Git 3.0 铺路</a><br>Git 2.98 是面向 Git 3.0 的重要过渡版本，包含 707 次非合并提交、161 位贡献者。主要改进包括提升大型仓库推送与抓取的连通性检查性能，新增 transfer.connectivityCheck 的 incremental 与 auto 模式；优化通过 alternates 共享对象存储时的对象读取、浅层抓取与推送性能。其他变化包括新增 git history squash 子命令、更好的冲突处理、git blame 自动忽略格式化提交、git log --follow 性能恢复、reflog 过期默认值修正、索引竞争减少、commit-graph 更新加速，以及为 SHA-256、reftable 与 Rust 构建要求等 Git 3.0 变化做准备。</p>
 
-<p><a href="https://www.uber.com/us/en/blog/service-to-service-authorization/">Uber 服务间授权规模化：基于工作负载身份与 Envoy RBAC，每秒 350 万次决策</a><br>Uber 介绍其服务间授权平台如何在异构生产环境中规模化落地。方案基于工作负载身份、mTLS 与 Envoy RBAC 网络过滤器，由 Charter 管理授权策略，通过统一配置分发系统下发到 Envoy Manager。团队先从生产流量采集调用关系，结合 M3 聚合指标自动生成基线策略，再通过影子模式、零拒绝校验、模拟、按区域灰度、监控和回滚安全上线。平台目前每秒处理超过 350 万次授权决策，覆盖超过 25.5 万个调用方。结论是：授权难点不在策略判定，而在生命周期管理；需以 CI/CD 级严谨度保障变更安全，并通过中央自动化、护栏与选择性人工 Review 保持最小权限与工程效率。</p>
+<p><a href="https://projectzero.google/2026/12/linux-ip-concurrency.html">Project Zero 披露 Linux IP 栈并发新路径：RSS 与 IP 分片组合可触发 TCP 竞态 CVE-2026-98432</a><br>Google Project Zero 的 Jann Horn 指出，除多路径 TCP 外，接收端缩放（RSS）与 IP 分片的交互是触发 Linux TCP 竞态 CVE-2026-98432 的另一条路径。由于分片后非首片不含 TCP 端口，网卡只能用 IP 地址哈希，导致分片包与正常包落入不同硬件队列，使两个 CPU 核并发处理同一 TCP 连接的报文。作者在 7.2.9 内核（KASAN&#43;PREEMPT）上给 ip_options_build 注入 200ms 延迟，用 hping3 发送混合分片/非分片 SYN 复现出 slab-use-after-free。他强调目的是展示并发机制、推动全面修复，并预告后续将讨论网络栈并发与时序攻击。</p>
 
-<p><a href="https://metalbear.com/blog/kubernetes-1-38/">解读 Kubernetes 1.38：69 项增强，工作负载感知调度最值得关注</a><br>MetalBear 作者认为 Kubernetes 1.38「The Lotus of the Heart」是一次围绕「从单个对象转向整体协作」的重要发布，共 69 项增强：12 项 Stable、28 项 Beta、29 项 Alpha。值得关注的特性包括 Pod 级资源与原地 Pod 级扩缩容转正、DRA 可分区设备 Stable、kuberc 稳定；Beta 中 Workload-Aware Scheduling 和容器停止信号更贴近 AI 与运维场景；Alpha 的 Dynamic Pods 和 Deployment 工作负载感知调度预示 Pod 与 AI 工作负载管理方式的变化。作者尤其看好工作负载感知调度的持续演进。</p>
+<p><a href="https://blog.github.com/ai-and-ml/github-copilot/these-are-the-copilot-skills-github-employees-use-every-day/">GitHub 员工天天用的 Copilot skill：五人分享如何自动化工作流与自建 skill</a><br>GitHub 博客邀请五名员工分享他们日常使用的 Copilot skill：各自如何工作、自动化哪些任务，以及读者如何构建自己的 skill。文章展示了 skill 在真实工程场景中的具体用法，强调把重复流程固化成可复用指令，让 agent 在团队内一致地执行。</p>
 
-<p><a href="https://bun.com/blog/bun-v1.5">Bun 1.5 发布：AOT 编译成原生可执行文件，Express 启动快 3.5 倍、内存少 39%</a><br>Bun 1.5 引入 AOT 编译 bun compile，可将 TypeScript/JavaScript 编译为原生可执行文件：Express 启动较 Bun JIT 快 3.5 倍、内存少 39%，Claude Code 内存与 CPU 降低 40%。内置 bun check、bun lint、bun fmt，支持 Vitest 测试文件、HTTP/2、Bun.diff、Bun.FetchSession、import.meta.glob、zip 归档等。性能上 gzip 压缩快 5 倍、Brotli 最高快 30 倍，空闲服务器 CPU 降低 71%-91%。升级需注意破坏性变化：Bun.serve() 与 bun build 默认生产模式，bun test 的异步断言需要 await。</p>
+<p><a href="https://www.heroku.com/blog/pqc-readiness-how-post-quantum-tls-protects-your-heroku-apps/">Heroku 后量子 TLS 就绪：Go 1.24 与 OpenSSL 3.5 已支持 ML-KEM，加密库全面转向抗量子</a><br>Heroku 撰文介绍后量子密码（PQC）迁移现状：NIST 已于 2024 年敲定 ML-KEM 标准（FIPS 203），Go 1.24 与 OpenSSL 3.5 在 2025 年加入支持，支撑大部分互联网流量的加密库已开始转向抗量子加密。文章讨论这一转变如何改变人们对量子计算安全的认知，以及 Heroku 应用如何通过后量子 TLS 获得保护。</p>
 
-<p><a href="https://logchef.app/comparisons/victorialogs-vs-clickhouse/">VictoriaLogs 与 ClickHouse 该怎么选：一个专为日志、一个通用 SQL 分析</a><br>Logchef 对比了两种日志存储方案：VictoriaLogs 与 ClickHouse 都按压缩列存储日志、都能处理 trace ID 等高基数字段，差别在定位。VictoriaLogs 是专为日志打造的数据库，无 schema、直接接受 log shipper 协议（Elasticsearch bulk、Loki push、OTLP、journald、Splunk 等），用 LogsQL 查询，单二进制零配置，全文搜索内置，压缩称 10 倍以上，但集群模式不复制存储节点。ClickHouse 是通用 SQL OLAP 数据库，需自己设计表与摄入管道（推荐 OTel Collector），换来完整 SQL、表连接、窗口函数、异步多主复制与 S3 分层存储，称压缩可达 14 倍。选择建议：字段多变、以搜索和计数为主、无人愿维护 schema 时用 VictoriaLogs；需要 SQL、join、复制或已在跑 ClickHouse 时用它。两者都非对方官方正面对标基准数据。</p>
+<p><a href="https://kubernetes.io/blog/2026/12/21/kubernetes-v1-38-kubectl-kuberc-stable/">Kubernetes v1.38 的 kubectl 用户偏好（kuberc）转正：在严格兼容性与可配置性之间取得平衡</a><br>Kubernetes 博客介绍 v1.38 中 kubectl 用户偏好配置 kuberc 稳定化。Kubernetes 一贯强调向后兼容，版本偏差策略与弃用策略保证 kubectl 行为跨版本一致，但也让维护者难以引入破坏性改动——有时甚至无法修复应该修复的问题。kuberc 的稳定让用户可以通过配置文件定制 kubectl 默认行为，在不破坏兼容承诺的前提下满足个性化需求。</p>
 
-<p><a href="https://lwn.net/Articles/1115143/">Linux 7.4 内核发布：近 2.4 万变更集、3500 名贡献者，引入惰性抢占与 TCP ROCCET</a><br>Linus 发布 Linux 7.4 内核，称这是一个「以大结局收尾的大版本」。该版本多项数据创纪录：合入近 24,000 个非合并变更集，来自近 3,500 名贡献者，其中 1,000 多人为首次贡献。重要变化包括：新增几个 close_range() 选项；sched-ext 调度器支持惰性抢占（lazy preemption）与代理执行（proxy execution）；面向虚拟机调度引入基于 steal-time 的 governor；改进 BPF 程序的循环验证；新增 TCP ROCCET 拥塞控制算法，以及大量修复。LWN 还提及随 Debian 14（Forky）计划于 2027 年中发布，2026 年的 LTS 内核选 7.3 还是 7.4 仍待定。</p>
+<p><a href="https://www.docker.com/blog/how-to-sandbox-claude-code/">如何安全无人值守运行 Claude Code：Docker 沙箱四条命令搞定权限隔离</a><br>Docker 介绍 Claude Code 沙箱：让你可以关闭权限提示、放心离开。文章说明沙箱需要隔离什么（文件系统、网络、凭据等），以及如何用四条命令搭起一个沙箱，把「让 agent 自动批准工具调用」与「保护主机环境」解耦，兼顾自动化效率与安全性。</p>
 
-<p><a href="https://buttondown.com/hillelwayne/archive/formal-methods-theater/">Hillel Wayne 谈「形式化方法剧场」：表演式验证并不会让软件更安全</a><br>Hillel Wayne 指出，随着 AI 让形式化的枯燥工作变容易，越来越多人宣称在用形式化方法保证代码正确，出现了他称之为「形式化方法剧场」的现象——像安全剧场一样，是表演式验证，并不让软件更安全。他列出若干信号：不评估 TLA&#43;/Lean 是否适合问题就默认使用；把形式化用来「证明漏洞存在」，其实只是把单元测试用 Lean 洗白；自己都读不懂 AI 写的规约；答不出「规约与代码不符怎么办」；说不清证明了哪些性质；堆满一步即可证伪的弱性质；不清楚证明成立所依赖的环境假设（形式化基本等式是 (Spec &amp;&amp; Assumptions) =&gt; Properties）；在没有依赖类型的语言里搬出 Curry-Howard；对证明过的程序不做测试；以及最典型的——让 AI 证明代码正确、AI 说证明好了就当真。他强调：证明正确的代码仍可能有 bug，严谨测试和评审不能省。</p>
+<p><a href="https://www.docker.com/blog/docker-sandboxes-local-vs-cloud/">Docker Sandboxes 本地与云端对比：同一 microVM，按 agent 任务特性选运行位置</a><br>Docker Sandboxes 在笔记本与云端运行相同的 microVM。文章指导读者判断哪些 agent 任务适合本地、哪些适合云端，以及如何用一条命令迁移沙箱，让开发者根据算力、数据位置与协作需求灵活选择运行环境。</p>
 
-<p><a href="https://geohot.github.io//blog/jekyll/update/2026/12/20/its-already-too-late.html">geohot 回应 AI 末世论：「已经太晚了」，数字成本归零、知识产权终结</a><br>geohot 在《It&#39;s already too late》中回应新一轮「AI 末世论」宣传，讽刺某些机构一边渲染未来可怕、一边「把梯子抽掉不让你上来」。他认为这种策略真正目标不是限制模型而是制造愤怒、拉升股价；当年被热议的 Mythos 如今已被开源模型超越。他把 ChatGPT 找出去年税务申报表里 5 处严重错误作为例子，指出数字产品的成本将归零、知识产权终结、轻资产重 IP 的公司（恰如 Anthropic 自己）将被颠覆，软件岗位价值「不只是下降，而是归零」。他承认自己也会被影响——tinygrad 的软件部分需要重新考量，而制造实体物的「clankers 无法凭空变出」的部分还行。结尾他直言「去他的知识产权」，称之为「网络马克思主义」。</p>
+<p><a href="https://devblogs.microsoft.com/blog/azure-functions-hosted-skills/">Azure Functions Hosted Skills：用 Markdown 定义 skill，让 LLM 意图路由调用确定性业务代码</a><br>微软介绍预览中的 Azure Functions Hosted Skills：用 Markdown 优先的指令定义托管 skill，Functions 运行时与模型负责事件执行。核心用法是把已有代码封装成 MCP 工具，让 LLM 处理「模糊输入」——由模型判断意图、调用相应代码并传参，Azure Functions 提供事件触发与弹性伸缩基础设施。作者以客服工单分流为例：语义相近但诉求不同的消息分别触发退货、运费退款或升级工单，确定性业务逻辑仍由代码保证。</p>
+
+<p><a href="https://engineering.fb.com/2026/12/21/security/accelerating-metas-migration-to-post-quantum-cryptography/">Meta 加速后量子密码迁移：AI 辅助密码分析压缩安全边际，计划 2027 年底完成关键系统改造</a><br>Meta 宣布加速从纯经典公钥密码向经验证的后量子保护迁移，原因是近期 AI 辅助密码分析在降低现行标准算法安全边际上取得进展。计划 2027 年底完成既定缓解措施，优先关键系统：WhatsApp 应用与消息服务器间的连接已在传输层用混合后量子保护抵御「先存后解」攻击，端到端加密也开始灰度（先从移动与网页一对一消息）。迁移坚持 NIST 标准化算法与混合实现（ML-KEM 建立密钥、ML-DSA 签名），并强调加密与认证并重、密码敏捷性。配套工具包括每日扫描代码库 RSA/ECC 的 PQC inventory、新密钥默认混合、在编码 agent 与代码审查中注入 PQC 指引。</p>
   
 
 <h2>AI</h2>
 
 
-<p><a href="https://modulovalue.com/blog/bugs-in-a-verified-parser/">Anthropic 形式化验证的 Rattle 解析器被发现三个 bug：证明只保证符合规约，不保证符合意图</a><br>Modestas Valauskas 在 Anthropic 新推出的类 Rust 语言 Rattle（其解析器经形式化验证）的语法中发现三个 bug，并给出对照程序。其一，match 分支里字符字面量前的提示属性（如 #[allow(unreachable_patterns)]）会被错误拒绝，而数字字面量前的同样提示却正常；其二，名为 spec 的 trait 作为最后一个 bound 时会被错误拒绝，后面再加一个 bound 就正常；其三，impl Copy 返回类型后的 target 子句（for &#34;x86-64-v3&#34;）被误当成 HRTB 而拒绝。他用「数学家猎狮」的笑话解释：证明只能保证解析器符合规约，无法证明规约符合作者意图——被拒的程序在形式上确实不是 Rattle，但显然是规约写法造成的意外。三个 bug 都有 HN 用户用编译器复现，其中两个已在社区分支 Open Rattle 修复，contract 关键字那个仍未解决。</p>
+<p><a href="https://borischerny.com/ai/2026/12/21/software-singularity.html">Boris Cherny：我们正进入「软件奇点」——构建软件比规划软件更快，Claude 已写 100% 代码</a><br>Claude Code 负责人 Boris Cherny 提出「软件奇点」：软件变得比规划更快构建，它不需要机器比人聪明，只需能比人决定下一步更快地把想法变成可运行软件。他用「摩擦/交易成本」视角划分三个时代：机器码与汇编（1948–1957）、高级语言（1957–2024）、提示 AI（2024 至今）。关键数据：模型独立完成任务的时长从 2025 年 3 月约 50 分钟增至 2026 年 11 月约 30–40 小时；Claude Code 发布 15 个月后在 Anthropic 合入代码中占比从低个位数升至 80%&#43;，如今接近 100%，Google 约四分之三新代码由 AI 编写。一名产品工程师产出约为两年前 10–100 人，缺陷反而下降；团队已放弃长期路线图。</p>
 
-<p><a href="https://openai.com/index/how-we-built-intelligent-ui/">OpenAI 如何构建 Intelligent UI：Markdown &#43; JSX 让模型即时生成可交互界面</a><br>OpenAI 介绍 ChatGPT 中 Intelligent UI 的构建方式：为突破 Markdown 只能呈现文本、直接生成 HTML 慢且移动端体验割裂、预置卡片缺乏灵活性的限制，团队设计了结合 Markdown、JSX 与 JavaScript 的新型响应格式。模型可调用底层组件与状态、回调等熟悉语法，自动生成可流式呈现、可交互且具平台原生质感的界面。技术上系统包含服务端编译器、客户端运行时与原生渲染器，并配合沙箱隔离、安全红队测试与性能优化。结论是 ChatGPT 从「选择预置界面」转向「按任务即时生成界面」，这是迈向更通用软件形态与 AGI 界面的重要一步。</p>
+<p><a href="https://www.jonat.li/writing/share-your-traces">别退订，把你的 trace 开源：Jonathan Li 创办 commontraces 用 CC0 缩小开闭源数据差</a><br>针对众人因 Anthropic 禁止用其模型预训练新 LLM 而愤怒、甚至退订的现象，Jonathan Li 认为更务实的做法是保留订阅并公开分享编码 agent 的 traces。他主张这比退订更能缩小前沿实验室与开源模型实验室在真实世界数据上的差距，从而削弱少数人对前沿智能用途的垄断。他不认为 Anthropic 有义务开放所有用途，但把智能权力集中在少数人手中令人担忧。为此他创办 commontraces.org，让人们以 CC0 许可上传自己的 traces，作为支持开源 LLM 发展的一小步。</p>
 
-<p><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/">Gemini Helium 发布：比 Hydrogen 少用 40% 输出 token，AA 智能指数 55 分</a><br>Google 发布 Gemini Helium，面向高并发工作流、并行子 agent 与复杂日常任务，相较 Hydrogen 性能更强而延迟和成本更低。默认思考档下达到 Hydrogen 最高智能分的同时少用 40% 以上输出 token；内部编码测试显示中等思考档估算成本降 20%-30%，xhigh 档编码轮次最快快一倍。Zapier AutomationBench v1.5 得 52.0%，AA 智能指数 v5.1 的 xhigh 档得 55 分（Hydrogen 为 50）。定价为每百万输入 token 1.50 美元、输出 7.50 美元，100 万 token 上下文，已在 Gemini API、AI Studio、Antigravity、Gemini app 等渠道推出。代码评测中重复读文件减少 54%、开发者取消或回退编辑减少 40%；SWE-sweep 在 Antigravity CLI 并行子 agent 下得 18.9%（Hydrogen 13.5%）。</p>
+<p><a href="https://entire.com/blog/introducing-dreaming-self-improving-agent-memory-for-any-coding-agent">Entire 推出 Dreaming：每晚对账的 agent 记忆，让知识跨 Claude Code/Codex/Gemini 留在仓库里</a><br>Entire 在 Continuous Memory 基础上推出 Dreaming：每晚运行的持续循环把新记忆与已有记忆对账，解决记忆快速过时、早晚记忆互相矛盾的问题。设计要点：在会话各 checkpoint 增量抽取记忆（实验显示比结束时抽取多捕获近一倍有用概念，184 条提议中 97 条有用）；用 BM25&#43;向量检索找相关记忆，再经「读记忆文本→查代码提交→查转录」的瀑布式 LLM 判定与阈值过滤消解冲突，无法判定则两条都保留；用 Message Batches API 半价异步批处理、按字节预算拆分最多 128 条一批。首次生产运行评估 113 组比较，107 组仅凭记忆文本即解决。记忆用 Git 与代码存在一起，与具体 agent 解耦（Claude Code 建的记忆可由 Codex/Gemini 更新）。</p>
 
-<p><a href="https://thinkingmachines.ai/news/tinkerbench/">TinkerBench：最强 agent 微调后任务性能提升 30%，推理成本仅为前沿模型的 1%</a><br>Thinking Machines Lab 发布 TinkerBench，衡量 agent 端到端在 Tinker 上微调模型的能力，含 20 个与 Proximal 合作开发的任务，覆盖分类、知识抽取、预测与支持 agent。每个任务要求 agent 在固定 Tinker 预算下选开放权重模型、把原始数据转成训练数据、构建 eval、微调并提交 checkpoint，再在隐藏评测集上按性能与成本打分；测试无联网以防污染。结果显示最好的 agent 平均能把模型任务性能提升 30%，微调后模型完成任务仅需前沿模型约 1% 的推理成本；用 250 美元 Tinker 额度训练的模型推理便宜 10-218 倍，得分接近最好的闭源模型。13 个 trainer 模型中 GPT-6.3 Astra（Codex 0.1）Pareto lift 31.4 居首。表现好的 agent 倾向于在评估与数据准备上花更多时间；预算从 10 美元增至 1000 美元时性能持续提升。10 个任务已开源。</p>
+<p><a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">Anthropic 发布 Claude Opus 5.6 与 Sonnet 5.6：Opus 智能指数登顶、定价不变</a><br>Anthropic 发布 Claude Opus 5.6 与 Sonnet 5.6，主打编码、分析、设计、视觉与空间能力提升。Opus 5.6 在复杂任务中更强：FrontierCode 2.0 达 57.6%、Terminal-Bench 4.1 为 73.0%、BenchCAD 2.1 达 91.4%；Sonnet 5.6 在重复工作与日常对话中更可靠，FrontierCode 2.0 为 52.1%。定价与前代相同：Opus 输入 4 美元/百万 token、输出 20 美元；Sonnet 输入 2 美元、输出 10 美元。新模型强化高风险领域安全防护，并伴随订阅额度翻倍与假期免费重置。</p>
 
-<p><a href="https://sebastianraschka.com/blog/2026/mistral-5-architecture-notes.html">Raschka 拆解 Mistral 5 架构：混合注意力、稀疏 MQA、DeltaProduct 与 Shortcut Latent MoE</a><br>Sebastian Raschka 分析 Mistral 5 Flash（422B-A24B）与 Nano（95B-A7B）的架构。两者与 Nemotron 3.5 Super VL 相似（由 Mistral 与 NVIDIA 联合预训练），但有几处调整：一是混合注意力——Nano 的 40 个 decoder block 中只有 8 个用 softmax 注意力，且用 MQA（而非 Nemotron 的 GQA），并借用 DeepSeek Sparse Attention 的索引器为每个 token 只选最多 2048 个位置（填满 100 万上下文时每个 query head 只关注约 0.2% 的 token）；二是其余 32 个 block 用 Gated DeltaNet 的变体 Gated DeltaProduct，每个 token 连续更新同一记忆矩阵三次、读取一次；三是把 Nemotron 的 Latent MoE 改为 Shortcut Latent MoE，router 与专家在注意力模块之前取输入，使 11 个激活专家中的 10 个可与注意力并行运行（每层 512 个路由专家、每 token 选 10 个）。基准上 Flash 与 DeepSeek V4.1 Flash 在 AA 智能指数几乎持平（40.38 vs 40.64）；他在 DGX Spark 上用 4-bit GGUF 跑 Nano 约 22 token/s。</p>
-
-<p><a href="https://medium.com/@GeeEffEm/using-ai-is-training-your-replacement-ea92e4e895b6">「使用 AI 就是在训练你的替代者」：知识工作者的自动化悖论</a><br>作者在 Medium 撰文指出：对认知/知识/创意工作者而言，使用 AI 就是在训练自己的替代者——这不是劝人别用，因为生产力收益真实、拒绝也挡不住浪潮，而是要清醒认识到你使用它的方式会被变成训练数据，让下一版模型补上你正在填的缺口。即使你关闭了数据回传设置，同行仍会在博客、社媒上讨论用法，这些信息同样会喂回模型。作者以软件开发者和数学家为例：两年前 LLM 还像 incapable 的好奇玩意，一年前是能干苦活但需手把手的工具，如今几乎能做你全部工作，以至于把你换成知识少得多、便宜得多的人，别人也察觉不到。他认为 LLM 先冲击软件是因为任务完成可自动验证且有开源语料，但能力提升的技术是跨行业通用的，AI 实验室正付费请各领域专家提供同类数据；变化已开始体现在有数月滞后性的数据里，而媒体大约落后现实 6 个月。作者没有给出乐观解决方案，只希望更多人认清这场巨变并推动监管。</p>
-
-<p><a href="https://research.google/blog/beyond-the-bottleneck-rapid-ai-prototyping-with-model-specializer/">Google Research 推出 Model Specializer：自主 agent 帮领域专家快速微调模型</a><br>Model Specializer 是 Google Research 推出的实验性自主智能体系统，帮助领域专家在自有数据上快速定制大语言模型，解决 AI 原型开发依赖 ML 工程团队、周期长且易出现数据泄漏与错误指标等瓶颈。系统通过自动数据检查、问题定义、提示优化、监督微调及独立审计机制保障流程可靠。评估覆盖 13 个临床、生物医学与社会任务数据集，98% 的情况下能正确完成建模流程；核心任务中 76% 的运行实现性能提升，开源模型平均提升 11.7 个百分点，API 模型平均提升 7.5 个百分点。</p>
-
-<p><a href="https://frontierlog.ai/stories/jepa-vs-llms">JEPA 与 LLM 有何不同：一个预测 token，一个预测隐藏部分的 embedding</a><br>Frontier Log 的 Zhu Liang 梳理 JEPA 系列与 LLM 的关系：两者可以跑在同样的 transformer 上，区别在于训练目标——LLM 预测下一个 token，用交叉熵对词表打分；JEPA（Yann LeCun 提出的联合嵌入预测架构）预测被隐藏部分的 embedding，用 L2 损失。I-JEPA 用上下文编码器读去掉目标块的图像、目标编码器读全图，预测器逐块预测目标 encoder 输出的 1024 维 embedding，目标编码器权重是上下文编码器的指数移动平均、不经梯度训练。训练后 JEPA 可作编码器（I-JEPA 冻结目标编码器做线性探针）或规划器（V-JEPA 2-AC 把候选动作序列的预测特征与目标图像特征比较，用交叉熵方法迭代）。文章还介绍了 LeJEPA（去掉教师-学生与 stop-gradient，用 SIGReg 防坍塌，冻结 ViT-H/14 在 ImageNet-1K 达 79%）、LLM-JEPA（给 LLM 加 JEPA 损失，成本在训练而非推理）、VL-JEPA（预测答案 embedding 而非 token，用更少可训练参数取得更强表现）等近期工作。</p>
+<p><a href="https://idlewords.com/2026/12/notes_from_atop_the_ai_summit.htm">AI 峰会笔记：AI 抹掉了「写作作为努力证明」与「现实证明」</a><br>Maciej Ceglowski（Pinboard 创始人）在康奈尔「以社区为中心的 AI」峰会发言，自称像受邀谈论陨石的腕龙。他类比 1990 年代互联网消除了距离暴政与信息获取门槛，指出 AI 已带来两个早期效应：其一，写作不再是「努力的证明」——LLM 能生成任意长度高质量文本，动摇了法律、招聘、教育等依赖写作作为摩擦的机构；其二，AI 终结了「现实的证明」——伪造的图文视频将与真实无异，在一个 80 亿人本就难以共享现实的星球上极具破坏性。他担忧人类来不及建立新制度替代被 LLM 模仿击垮的旧制度，并观察到会上「用 AI 写代码的人」与「只从文本了解 AI 的人」存在尖锐分歧，AGI 议题被主办方排除在外。</p>
 
 
 <h2>流行工具与项目</h2>
 
 
+<p><a href="https://github.com/alibaba/open-code-review">alibaba/open-code-review</a><br>Secure, fast, efficient, battle-tested at Alibaba&#39;s scale. Hybrid architecture code review tool: deterministic pipelines &#43; LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE, thread-safety, XSS, SQL injection), OpenAI &amp; Anthropic compatible.</p>
+
+<p><a href="https://github.com/CarterPerez-dev/Cybersecurity-Projects">CarterPerez-dev/Cybersecurity-Projects</a><br>Building 70 Projects ranging from beginner to advanced so anyone can — learn from, build upon, use as a reference, or even copy directly. Owned by my cybersecurity company 👇</p>
+
 <p><a href="https://github.com/HuskerMinion/techo5">HuskerMinion/techo5</a><br>Open firmware for the Echo Show 5, 1st and 2nd gen: Alpine Linux instead of Android, no Alexa. A local Home Assistant voice satellite with its own touch screen, on-device wake word, SSH and A/B over-the-air updates.</p>
 
-<p><a href="https://github.com/meshery/meshery">meshery/meshery</a><br>Meshery, the cloud native manager</p>
+<p><a href="https://github.com/BaaRai/ARTEX">BaaRai/ARTEX</a><br>ARTEX: AI autonomous penetration testing system. Self-hosted, model-agnostic, evidence-backed findings. Community continuation of Autumn-27/ARTEX, AGPL-3.0.</p>
 
-<p><a href="https://github.com/ollama/ollama">ollama/ollama</a><br>Get up and running with Inkling, Kimi, GLM, MiniMax, DeepSeek, gpt-oss, Qwen, Gemma and other models.</p>
+<p><a href="https://github.com/Tencent/WeKnora">Tencent/WeKnora</a><br>Open-source LLM knowledge platform: turn raw documents into a queryable RAG, an autonomous reasoning agent, and a self-maintaining Wiki.</p>
 
-<p><a href="https://github.com/misakano7545/workbuddy2api-panel">misakano7545/workbuddy2api-panel</a><br>把腾讯WorkBuddy账号变成 OpenAI 兼容 API 的多账号网关，同时自动完成任务中心全部任务，附 Web 管理面板（账号池可视化 / 积分任务 / 配置热更新）。基于 Sliverkiss/workbuddy2api 的增强分支</p>
+<p><a href="https://github.com/QuantumNous/new-api">QuantumNous/new-api</a><br>Open-source AI gateway. Self-hosted LLM gateway with OpenAI-, Claude- and Gemini-compatible APIs, model routing, access control, usage tracking and cost accounting.</p>
 
-<p><a href="https://github.com/google-gemini/gemini-api-cli">google-gemini/gemini-api-cli</a><br>An (experimental) CLI for the Gemini API</p>
+<p><a href="https://github.com/aoci-spec/aoci-code">aoci-spec/aoci-code</a><br>A persistent, Git-versioned map of your whole codebase and database schema that coding agents read before they touch anything. Local-first MCP server &#43; CLI in Go: a governed repository index of code knowledge that gives Claude Code, Codex, Cursor, and opencode long-term context, memory, and code intelligence.</p>
 
-<p><a href="https://github.com/MHSanaei/3x-ui">MHSanaei/3x-ui</a><br>Supporting multi-protocol multi-user(Vmess, Vless, Trojan, ShadowSocks, Wireguard, Hysteria, Tunnel, Mixed, HTTP, Tun, MTProto، AmneziaWG)</p>
+<p><a href="https://github.com/router-for-me/CLIProxyAPI">router-for-me/CLIProxyAPI</a><br>Wrap Antigravity, ChatGPT Codex, Claude Code, Grok Build, Muse Code, Devin as an OpenAI/Gemini/Claude/Codex compatible API service, allowing you to enjoy the free Gemini Series, GPT Series, Grok Series, Claude model through API</p>
 
-<p><a href="https://github.com/Christ9038/Ydisks-Xianyu-Helper">Christ9038/Ydisks-Xianyu-Helper</a><br>闲鱼多账号自动发货、消息回复系统——基于 Go 与 React 构建</p>
+<p><a href="https://github.com/semaphoreui/semaphore">semaphoreui/semaphore</a><br>Modern UI and powerful API for Ansible, Terraform/OpenTofu/Terragrunt, PowerShell and other DevOps tools.</p>
 
-<p><a href="https://github.com/mudler/LocalAI">mudler/LocalAI</a><br>LocalAI is the open-source AI engine. Run any model - LLMs, vision, voice, image, video - on any hardware. No GPU required.</p>
-
-<p><a href="https://github.com/prometheus/prometheus">prometheus/prometheus</a><br>The Prometheus monitoring system and time series database.</p>
-
-<p><a href="https://github.com/github/github-mcp-server">github/github-mcp-server</a><br>GitHub&#39;s official MCP Server</p>
+<p><a href="https://github.com/juanfont/headscale">juanfont/headscale</a><br>An open source, self-hosted implementation of the Tailscale control server</p>
 
 
 <hr/>
