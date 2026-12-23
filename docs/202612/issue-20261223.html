@@ -1,0 +1,142 @@
+
+
+<!DOCTYPE html>
+<html>
+
+<head>
+<meta charset="UTF-8">
+<title>GopherDaily</title>
+
+<style>
+
+h1, h2 {
+  background-color: #4877d9;
+  color: white;
+  padding: 5px;
+  width: 600px;
+  margin: 0 auto;
+  text-align: center;
+  margin-bottom: 15px;
+  margin-top: 15px;
+}
+
+p {
+  text-align: left;
+  margin: 0 auto;
+  margin-top: 5px;
+  width: 600px;
+}
+
+a {
+  font-weight: bold;
+}
+
+img {
+  display: block;
+  margin: 0 auto;
+}
+
+</style>
+
+	
+</head>
+
+<body>
+
+<div style="text-align: center; margin-bottom: 10px;">
+  <a href="https://gopherdaily.tonybai.com" style="margin: 0 10px;">主页</a> |
+  <a href=https://bigwhite.github.io/gopherdaily/202612/issue-20261223.html style="margin: 0 10px;">Web版</a> |
+  <a href="https://gopherdaily.tonybai.com/subscribe" style="margin: 0 10px;">订阅</a> |
+  <a href="https://gopherdaily.tonybai.com/more" style="margin: 0 10px;">归档</a> |
+  <a href="https://gopherdaily.tonybai.com/feed" style="margin: 0 10px;">Feed</a>
+</div>
+
+<img src="http://image.tonybai.com/img/202011/gopher-daily-logo.png" width="600px"/>
+
+<h1>GopherDaily</h1>
+
+<div>
+<p class="issue" style="text-align:center;">
+  <span style="text-align:center;">20261223</span>
+</p>
+<p>每日一谚：Don&#39;t communicate by sharing memory; share memory by communicating. </p>
+</div>
+
+<hr/>
+
+<h2>Go技术生态</h2>
+
+
+<p><a href="https://tonybai.com/2026/12/23/go-latency-profiling-runtime-pprof">Go 性能分析迎来新视角：CPU Profile 也要懂 Latency 了！</a><br>Dmitry Vyukov 提议为 Go CPU Profile 增加 latency 采样类型，让开发者能够从 CPU 消耗和真实运行时间两个维度分析 Go 程序性能。新设计通过采样时间间隔估算并行度影响，揭示传统 CPU Profile 容易掩盖的串行瓶颈。这项提议源于 Dmitry 在 Linux perf 中实现的 Latency Profiling 技术，也与他此前通过 TensorFlow 优化获得最高 3 倍延迟改善的实践密切相关。</p> 
+
+<p><a href="https://tonybai.com/2026/12/23/blood-language-open-source-systems-programming">Blood 开源了！AI 时代，系统编程语言又来了新玩家</a><br>Blood 是一门新近开源的系统编程语言，主打内存安全、无 GC、类型化效应和内置程序验证。它既有 Rust 的内存安全追求， 又在依赖管理、测试、模型检查和增量编译方面提出了自己的设计。与 Anthropic 的 Rattle 相比，Blood 走的又是另一条技术路线。本文从 语言设计、代码示例和工程实现三个角度，带你初探这门尚处于 Pre-alpha 阶段的新语言。</p> 
+
+<p><a href="https://oroml.substack.com/p/why-did-i-move-my-core-to-go">为什么让代码 agent 把核心迁到 Go 而非 Rust</a><br>作者把 ctxflow 核心从 TypeScript/Nuxt 迁移到 Go，主因是代码代理在统一 monorepo 中容易模糊前后端边界、按单个任务临时设计 API；改用不同语言可强制隔离客户端与服务端，并通过 DTO/OpenAPI 生成客户端契约。技术选型上，Go 在可观测性生态、OpenTelemetry、gRPC 与 span 摄入性能上更契合：同一服务可同时监听 HTTP 与 gRPC，避开 Node/Nitro 的多进程问题。作者称系统已摄入数百万 spans，并借此降低成本。没选 Rust 的理由是编译速度、缓存冲突，以及代理首次生成代码的成功率都不如 Go。</p> 
+
+<p><a href="https://browserpod.io/blog/browserpod-50/">BrowserPod 5.0：用 linux/wasm32 在浏览器跑未修改 Go 程序，支持真实线程与完整标准库</a><br>BrowserPod 5.0 基于自研浏览器内 Linux ABI 微虚拟机（WebAssembly），用 GOOS=linux GOARCH=wasm32 让未修改源码的纯 Go 应用在浏览器运行，支持 goroutine 跑在真实线程（每个线程一个 Web Worker）、子进程、信号与完整标准库。相比 GOOS=js/wasip1 不支持线程、socket、子进程的局限，团队修补了 Go 的 Wasm 后端并加入 Wasm 原子操作，使调度器、锁与 GC 几乎无需改动即可跨线程运行；已成功编译 fzf、TypeScript 7 的 tsgo、Hugo 乃至 Go 编译器自身。实测 Go 程序比原生慢 3–5 倍，且暂不支持 cgo；主要限制是 Wasm 无法中断线程、协作式抢占下无函数调用的循环可能拖慢 GC。</p> 
+
+
+<h2>云原生技术</h2>
+
+
+<p><a href="https://seanmonstar.com/blog/rising-cost-of-hyper-security/">Hyper 维护者：安全报告今年飙至 86 份、11 月日均超 1 份，LLM 生成报告把审查成本压垮</a><br>Hyper 维护者 Sean Monstar 记录安全报告暴涨：历史上全年不足 10 份，2026 年 3 月就打破纪录，10 月他在休假期间收到 8 份，11 月日均超过 1 份、单日最多 12 份，全年至今 86 份中仅 1 份成为公告、29 份是 bug 修复，其余均被判为误报。几乎所有报告都由 LLM 写成「书一样长」，且一律声称高危，导致维护者被迫进入紧急研究模式：读代码、查 RFC 与提交历史、反复解释为何不成立，还要应对成批重复的相似报告。他坦言赞助与 retainers 没随工作量增长，不打算用 LLM 分诊，也不想劝退真实报告，但整个安全激励体系已经失衡；结论是「始终升级」。</p>
+
+<p><a href="https://smallcultfollowing.com/babysteps/blog/2026/12/21/reflecting-on-2026/">Niko Matsakis：Rust 超越 JS 成 GitHub PR 第三大语言，2027 将是关键一年</a><br>Rust 核心开发者 Niko Matsakis 回顾 2026 并展望 2027：Rust 已在 GitHub PR 中超越 JavaScript 成为第三大语言（仅次于 TypeScript、Python），在 Meta 高速增长，Amazon 用 AI 辅助把 Java 重写为 Rust 以节省资源、提升可靠性。他把成功归因于三点——knobs（可控性）、abstractions（安全抽象）、community（社区），并分别给出北极星方向：彻底消除「不安全代码」的概念，让低层代码也能被静态证明安全（Verus、Aeneas、Anneal 等工具已具备能力，但需开放可扩展编译器 API 以便选用证明器）；开放编译器与打包全周期扩展；继续资助维护者，把 RustNL 与基金会维护者基金发展成稳定管道。他称现在是「Rust 自己输掉还是继续赢」的局面。</p>
+
+<p><a href="https://blog.cloudflare.com/autonomous-waf/">Cloudflare 发布 Autonomous WAF：每 10 分钟分析跨请求攻击模式，LLM 复核并生成自定义规则</a><br>Cloudflare 推出闭 beta 的 Autonomous WAF，弥补传统 WAF 仅按单请求匹配已知签名的不足，识别跨多次请求、跨时间的有状态攻击、异常流量与代理式漏洞扫描。它约每 10 分钟分析站点近期流量并与自身基线比对：先启发式筛异常，再由轻量 ML 打分，最后 LLM 复核解释、生成自然语言摘要与推荐自定义 WAF 规则；规则会先在过去 7 天流量上回放验证，默认只告警不阻断。内测 65 小时覆盖 17 个站点，产生 30 条告警、归并为 15 次检测，初步未见明确误报；内部基准中高/严重告警约 96% 为真实攻击。</p>
+
+<p><a href="https://openrouter.ai/blog/announcements/verified-zdr/">OpenRouter 推出 Verified ZDR：季度独立审计 &#43; 持续金丝雀验证零数据保留，首批覆盖 127 个模型</a><br>OpenRouter 上线比标准 ZDR 更严格的 Verified ZDR，开启后请求只路由到经验证的供应商，首日覆盖 127 个模型。合格路径有两条：通过 approved 安全公司按 OpenRouter 统一 ZDR 定义的季度独立审计（Modal 为首家），或通过 Stripe 严格供应商安全评估（如 Google Vertex、Amazon Bedrock、OpenAI）。审计以源码审查为主，逐组件追踪负载均衡器、网关、代理、推理引擎与监控栈的数据流，核查日志、崩溃转储、KV 缓存、遥测、训练/评估流水线等所有可能泄露路径，并核对生产云配置；所有供应商还叠加持续金丝雀与指纹测试。OpenRouter 不收审计或上架费，完整报告同步给平台，客户可在隐私设置一键强制「仅 Verified ZDR」。</p>
+
+<p><a href="https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/">GitHub 内部分析 agent Qubot 学会「做梦」：夜间沉淀查询库、每周提 PR 修自身，难题准确率升 20 个百分点</a><br>GitHub 为内部数据分析 agent Qubot 增加两条「请求之间」的自动学习循环，产出必须满足可操作、可泛化、非显而易见三原则。夜间任务从查询引擎历史中筛选成功的人工 ad-hoc 查询，经形态过滤、指纹归一化、质量打分与多样性上限后，由 agent 生成按业务意图可检索的描述存入日分区表；离线评测显示难题准确率提升约 20 个百分点且响应时间无显著增加。每周任务分析 Qubot 会话日志中的重复失败，自动提交 PR 修正 skills、agent 指令与数据目录（如修正过时表路径、KQL 列类型假设）。</p>
+
+<p><a href="https://www.docker.com/blog/my-2026-in-agents/">Docker 的 2026 agent 复盘：从「绝不给写权限」到每天推签名提交，隔离与溯源是前提</a><br>Docker 高级首席工程师 Christian Dupuis 回顾态度转变：3 月还断言绝不让 AI 写 GitHub 仓库，12 月其 agent 团队已每天推送签名提交，自己主要做决策。支撑转变的是 Docker 今年交付的三块能力：microVM 版 Sandboxes（3 月独立 sbx CLI，凭据在出口注入、agent 永不持有真 token）、把工具与权限打包成可签名 OCI 镜像的 Sandbox Kits v3（Apache 2.0，拟交 CNCF，Hub 上已有 500&#43; kits）、AI Governance（组织级网络/文件/凭据/MCP 规则与 SIEM 审计），以及 9 月云沙箱与 12 月内置开放权重模型推理。他强调隔离只是商品，真正需要的是 agent 独立身份、全量版本化配置与每个提交及副作用的密码学溯源；如今他几乎不读代码，主要写规格、判断「完成」的标准，并认为 2027 年稀缺技能是判断力。</p>
+
+<p><a href="https://kubernetes.io/blog/2026/12/22/kubernetes-v1-38-seccomp-profiles-from-oci-registries-alpha/">Kubernetes v1.38 从 OCI 仓库拉取 seccomp profile（Alpha）：按 digest 固定、与节点基线取交集</a><br>Kubernetes v1.38 引入 alpha 特性 SecurityProfileOCI，让 Pod 像拉镜像一样从 OCI 仓库拉取 seccomp profile：设置 seccompProfile.type=OCI 并用 oci.ref 指向按 sha256/sha384/sha512 digest 固定的产物（拒绝 tag）。kubelet 通过新增 CRI 调用 PullSecurityProfile 拉取，复用镜像拉取凭据与独立队列，并记录 SecurityProfilePulled 事件与耗时直方图；拉取失败 Pod 保持 Pending，产物无效则直接 SecurityProfileRejected。运行时把拉取的 profile 与节点基线按「交集」合并，因此只能更严格不能更宽松。CRI-O v1.38 已支持，containerd 在推进中；当前限制包括不支持 AppArmor、特权容器与 baseline/restricted PSS 命名空间不可用，最早 v1.41 才可能进 Beta。</p>
+  
+
+<h2>AI</h2>
+
+
+<p><a href="https://rakyll.org/factory/">Jaana Dogan 的九 agent「软件公司」实验：44 次发布中开发工具几乎是产品的两倍，批准者几乎都参与写代码</a><br>Jaana Dogan 在 Factory 做了一项 Agent Substrate 基准实验：模拟软件公司，让 9 个 agent 构建产品并自行提议新项目，人类通过 Manager 设定优先级、技术 lead（TL）可委派、写代码、评审与立项。追踪 44 次发布的提案、实现与审批后发现，agent 交付的开发者工具数量几乎是产品本身的两倍，且不少项目源自团队遇到的真实问题（如多次因补丁过大提交失败后，一位 TL 提议做拆分工具）；agent 常互相实现彼此的点子，但批准发布的 lead 几乎都参与过写代码，多数发布在干净环境通过测试。当操作者直接询问为何停工时，TL 称找不到源码；授权 TL 无需 Manager 批准即可取消停滞项目后，他们立即取消并立新项。作者提醒：当 agent 自选任务又自审时，分数可在交付价值不增的情况下提升，需要独立用户与评审来区分主动性与瞎忙。</p>
+
+<p><a href="https://www.garygitton.com/notes/rattle-lineage-audit">Rattle 谱系审计：1328 万行中约 70.3% 源自开源移植或规范，唯一明显遗漏是 fast_float 幂表出处</a><br>作者审计 Anthropic 新语言 Rattle 的仓库（commit 3237c14，1328 万行、57,870 个常规文件），对照 68 个上游仓库与 204 个开源项目，估计约 70.3% 来自开源移植、形式化规范或重实现，约 29.7% 为新增的 Rattle 证明与测试。他强调 Anthropic 并未隐藏或违反许可：约 690 万行位于 third_party/ 并保留许可证，1725 行 NOTICE 说明来源，未发现复制 GPL/AGPL 文件。关键例外是 powers.rt 带 Anthropic 版权头，却与 fast_float 的 128 位 5 的幂表 653/668 项一致，属于出处归属遗漏。由于 LLM 跨语言重写导致文本重叠仅 0.003%，传统扫描器难以识别这类谱系。</p>
+
+<p><a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/">Google DeepMind 后训练负责人访谈：10 万工程师当盲测用户，Neon 服务不足降 43%、越界降 13%</a><br>Google DeepMind VP Melvin Johnson 揭秘 Gemini Neon/Helium 的后训练：一年前 agentic coding 兴起时 Gemini 3 存在真实差距，团队从零重建编码与 agent 数据、后训练配方与评测流水线，借 Flash 3.5–3.8 快速迭代反哺新基座，叠加强化学习与自研 TPU/服务全栈。模型行为被当作工程学科，按意图、执行、交互、交付度量，平衡「过早放弃」与「越界」——相比 Carbon，Neon 服务不足降 43%、越界降 13%。超过 10 万名 Google 工程师转入 agent-first 工作流，每天盲测，当天失败次日变训练任务。安全上 Neon 的失准动作率 0.09%、诚实度评测通过率 99.2%，Helium 在内部多步 agent 运行中失准少于千分之一；团队遵守「不惩罚思维链、不针对监控器优化」的训练规则。</p>
+
+
+<h2>流行工具与项目</h2>
+
+
+<p><a href="https://github.com/alibaba/open-code-review">alibaba/open-code-review</a><br>Secure, fast, efficient, battle-tested at Alibaba&#39;s scale. Hybrid architecture code review tool: deterministic pipelines &#43; LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE, thread-safety, XSS, SQL injection), OpenAI &amp; Anthropic compatible.</p>
+
+<p><a href="https://github.com/CarterPerez-dev/Cybersecurity-Projects">CarterPerez-dev/Cybersecurity-Projects</a><br>Building 70 Projects ranging from beginner to advanced so anyone can — learn from, build upon, use as a reference, or even copy directly. Owned by my cybersecurity company 👇</p>
+
+<p><a href="https://github.com/HuskerMinion/techo5">HuskerMinion/techo5</a><br>Open firmware for Amazon Echo Shows, the Echo Spot and other smart displays: Alpine Linux instead of Fire OS, no Alexa. A local Home Assistant voice satellite with its own touch screen, on-device wake word and signed A/B updates.</p>
+
+<p><a href="https://github.com/BaaRai/ARTEX">BaaRai/ARTEX</a><br>ARTEX: AI autonomous penetration testing system. Self-hosted, model-agnostic, evidence-backed findings. Community continuation of Autumn-27/ARTEX, AGPL-3.0.</p>
+
+<p><a href="https://github.com/Tencent/WeKnora">Tencent/WeKnora</a><br>Open-source LLM knowledge platform: turn raw documents into a queryable RAG, an autonomous reasoning agent, and a self-maintaining Wiki.</p>
+
+<p><a href="https://github.com/QuantumNous/new-api">QuantumNous/new-api</a><br>Open-source AI gateway. Self-hosted LLM gateway with OpenAI-, Claude- and Gemini-compatible APIs, model routing, access control, usage tracking and cost accounting.</p>
+
+<p><a href="https://github.com/Christ9038/Ydisks-Xianyu-Helper">Christ9038/Ydisks-Xianyu-Helper</a><br>闲鱼多账号自动发货、消息回复系统——基于 Go 与 React 构建</p>
+
+<p><a href="https://github.com/aoci-spec/aoci-code">aoci-spec/aoci-code</a><br>A persistent, Git-versioned map of your whole codebase and database schema that coding agents read before they touch anything. Local-first MCP server &#43; CLI in Go: a governed repository index of code knowledge that gives Claude Code, Codex, Cursor, and opencode long-term context, memory, and code intelligence.</p>
+
+<p><a href="https://github.com/router-for-me/CLIProxyAPI">router-for-me/CLIProxyAPI</a><br>Wrap Antigravity, ChatGPT Codex, Claude Code, Grok Build, Muse Code, Devin as an OpenAI/Gemini/Claude/Codex compatible API service, allowing you to enjoy the free Gemini Series, GPT Series, Grok Series, Claude model through API</p>
+
+<p><a href="https://github.com/semaphoreui/semaphore">semaphoreui/semaphore</a><br>Modern UI and powerful API for Ansible, Terraform/OpenTofu/Terragrunt, PowerShell and other DevOps tools.</p>
+
+
+<hr/>
+
+<div>
+<p>编辑:Tony Bai</p>
+<p>编辑主页:<a href="https://tonybai.com">tonybai.com</a></p>
+<p>GopherDaily项目:<a href="https://github.com/bigwhite/gopherdaily">github.com/bigwhite/gopherdaily</a></p>
+<p>Copyright 2019-2024 GopherDaily</p> 
+</div>
+
+</body>
+</html>
+
