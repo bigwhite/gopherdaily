@@ -1,0 +1,164 @@
+
+
+<!DOCTYPE html>
+<html>
+
+<head>
+<meta charset="UTF-8">
+<title>GopherDaily</title>
+
+<style>
+
+h1, h2 {
+  background-color: #4877d9;
+  color: white;
+  padding: 5px;
+  width: 600px;
+  margin: 0 auto;
+  text-align: center;
+  margin-bottom: 15px;
+  margin-top: 15px;
+}
+
+p {
+  text-align: left;
+  margin: 0 auto;
+  margin-top: 5px;
+  width: 600px;
+}
+
+a {
+  font-weight: bold;
+}
+
+img {
+  display: block;
+  margin: 0 auto;
+}
+
+</style>
+
+	
+</head>
+
+<body>
+
+<div style="text-align: center; margin-bottom: 10px;">
+  <a href="https://gopherdaily.tonybai.com" style="margin: 0 10px;">主页</a> |
+  <a href=https://bigwhite.github.io/gopherdaily/202612/issue-20261224.html style="margin: 0 10px;">Web版</a> |
+  <a href="https://gopherdaily.tonybai.com/subscribe" style="margin: 0 10px;">订阅</a> |
+  <a href="https://gopherdaily.tonybai.com/more" style="margin: 0 10px;">归档</a> |
+  <a href="https://gopherdaily.tonybai.com/feed" style="margin: 0 10px;">Feed</a>
+</div>
+
+<img src="http://image.tonybai.com/img/202011/gopher-daily-logo.png" width="600px"/>
+
+<h1>GopherDaily</h1>
+
+<div>
+<p class="issue" style="text-align:center;">
+  <span style="text-align:center;">20261224</span>
+</p>
+<p>每日一谚：Gofmt&#39;s style is no one&#39;s favorite, yet gofmt is everyone&#39;s favorite. </p>
+</div>
+
+<hr/>
+
+<h2>Go技术生态</h2>
+
+
+<p><a href="NVIDIA%20%e5%bc%80%e6%ba%90%20NOCA%ef%bc%88NVIDIA%20Open%20Computer%20Agent%ef%bc%89%ef%bc%8c%e6%8e%a2%e7%b4%a2%e8%ae%a9%20AI%20Agent%20%e5%ae%89%e5%85%a8%e6%93%8d%e4%bd%9c%e6%a1%8c%e9%9d%a2%e3%80%81%e6%b5%8f%e8%a7%88%e5%99%a8%e5%92%8c%e7%bb%88%e7%ab%af%e7%9a%84%e6%96%b0%e8%b7%af%e5%be%84%e3%80%82%e6%96%87%e7%ab%a0%e6%b7%b1%e5%85%a5%e8%a7%a3%3e%e6%9e%90%20NOCA%20%e7%9a%84%e6%95%b4%e4%bd%93%e6%9e%b6%e6%9e%84%e3%80%81Go%20%e4%b8%8e%20Python%20%e7%9a%84%e6%8a%80%e6%9c%af%e5%88%86%e5%b7%a5%ef%bc%8c%e4%bb%a5%e5%8f%8a%e6%9d%83%e9%99%90%e5%88%86%e7%a6%bb%e3%80%81%e8%a7%82%e5%af%9f%e7%8a%b6%e6%80%81%e7%bb%91%e5%ae%9a%e3%80%81%e5%bc%82%e5%b8%b8%e6%93%8d%e4%bd%9c%e5%8d%8f%e8%b0%83%e3%80%81%e7%b2%be%e7%a1%ae%e8%b0%83%e7%94%a8%e5%ae%a1%e6%89%b9%e5%92%8c%e8%af%81%e6%8d%ae%e9%97%a8%e6%8e%a7%e5%ae%8c%e6%88%90%e4%ba%94%e9%a1%b9%e5%ae%89%e5%85%a8%e6%8e%a7%e5%88%b6%20%e6%9c%ba%e5%88%b6%ef%bc%8c%e6%8f%ad%e7%a4%ba%20AI%20Agent%20%e4%bb%8e%e5%b7%a5%e5%85%b7%e8%b0%83%e7%94%a8%e8%b5%b0%e5%90%91%e7%9c%9f%e5%ae%9e%e8%ae%a1%e7%ae%97%e6%9c%ba%e6%93%8d%e4%bd%9c%e6%97%b6%ef%bc%8c%e5%a6%82%e4%bd%95%e9%80%9a%e8%bf%87%e6%a8%a1%e5%9e%8b%e4%b9%8b%e5%a4%96%e7%9a%84%e5%b7%a5%e7%a8%8b%e5%9f%ba%e7%a1%80%e8%ae%be%e6%96%bd%e5%bb%ba%e7%ab%8b%e5%ae%89%e5%85%a8%e8%be%b9%e7%95%8c%e3%80%82">NVIDIA 开源 NOCA：让 AI Agent 安全地接管一台计算机</a><br></p> 
+
+<p><a href="https://dave.cheney.net/2026/12/24/advent-of-tinygo-porting-tinygo-to-the-raspberry-pi-bcm283x">把 TinyGo 移植到树莓派 BCM283x：U-Boot 与自制串口桥打通裸机烧录</a><br>Dave Cheney 记录将 TinyGo 移植到树莓派 BCM283x 系列单板机的过程，相关支持将随 TinyGo 0.46 发布，现可通过 nightly 构建试用。由于树莓派主 USB 口仅用于供电，他借助 Das U-Boot 的 YMODEL 协议经 UART 加载镜像，并用 Pi Pico 自制 USB 转串口桥，利用带外 RTS/CTS 信号接地 RUN 引脚实现远程复位，免去反复插拔 SD 卡与电源。</p> 
+
+
+<h2>云原生技术</h2>
+
+
+<p><a href="https://tonybai.com/2026/12/24/blood-vs-rust-compilation-speed-build-artifacts">Rust 编译慢、产物多，Blood 实测结果如何？</a><br>Rust 长期面临编译慢与 target 目录空间膨胀两大工程痛点，刚开源的无 GC 系统级新语言 Blood 能否打破僵局？本文在纯&gt;净的 Ubuntu Linux 裸机环境下对两者展开同等逻辑的多轮基准实测，深入拆解冷启动构建、增量检查、缓存膨胀与可执行文件体积等关键数&gt;据。实测显示：Blood 在冷启动和完整重建上依然落后，但重复检查与局部增量反馈快 44%，最终二进制更缩小至 Rust 的几分之一。本文用&gt;详实数据探讨“高频增量短反馈”在 AI 时代的真正工程价值。</p>
+
+<p><a href="https://www.postgresql.org/about/news/pg_parallel_bulkload-parallel-bulk-loader-for-postgresql-18-3500/">pg_parallel_bulkload 为 PostgreSQL 18 带来并行批量导入：16 核比单核快约 10 倍</a><br>pg_parallel_bulkload 是兼容 pg_bulkload 的 PostgreSQL 18 批量加载扩展，用并行 worker 分担读取输入、元组转换、写堆页和构建 B-tree 索引各阶段。在 9,559,859 行、6 个索引的基准测试中，耗时从单 CPU 的 41.17 秒降至 16 CPU 的 4.05 秒，约提速 10 倍，适合多核机器快速导入大规模数据集。</p>
+
+<p><a href="https://ersc.io/blog/buck2-migration/">ERSC 从 Cargo、mise、sccache 迁到 Buck2：Rust 测试中位数从 8 分钟降到 2 分钟</a><br>ERSC 因近 30 分钟的容器发布构建不堪其扰，把 Cargo、mise、sccache、pitchfork、apko 等工具统一为 Buck2，配合 bazel-remote 共享远程缓存（不做远程执行）。Rust 测试任务中位耗时从 8 分钟降至 2 分钟，完整 CI 从 21 分钟降至 13 分钟；三分之一不涉及 Rust 的变更约 40 秒完成测试。迁移主要由 Claude 与 Codex 完成，Reindeer 将约 1100 个依赖转成 6 万行 Starlark。</p>
+
+<p><a href="https://pion.ly/blog/the-tragedy-of-webrtc/">Pion 作者谈 WebRTC 的悲剧：被误当成单一技术栈与浏览器安全模型遭误读</a><br>Pion 作者 Sean DuBois 复盘 WebRTC 长期未发挥潜力的原因：webrtc.org 把协议呈现为单一仓库，导致用户把某个 C&#43;&#43; 实现的缺点归咎于 WebRTC 本身；不少营销文章拿浏览器版与自家原生实现对比，指责其无法控制抖动缓冲、拥塞控制或编码器，却忽视浏览器运行不可信代码必须限制这些能力。文章还回顾了 VP8 独占引发的编解码之争，以及 Chrome 私有 flag 带来的社区信任裂痕。</p>
+
+<p><a href="https://www.phoronix.com/news/Linux-7.5-Networking">Linux 7.5 网络子系统合入内核 QUIC 初始基础设施与更多 WiFi 8 支持</a><br>开发中的 Linux 7.5 已合入面向网络存储与文件系统的内核态 QUIC 初始基础设施与核心代码，socket 支持仍在评审；同时带来 IP 隧道 BIG TCP 包、更多 WiFi 8 UHR 与无缝漫游前期工作、树莓派 4 巨帧、AMD Pensando NIC 温控、PSP 加密 socket 重密钥，以及 Realtek RTW89 6GHz AP 模式、Apple Silicon 的 BCM4388 支持等驱动更新。</p>
+
+<p><a href="https://atproto.com/blog/atproto-roadmap-2027">AT Protocol 公布 2027 春季路线图：转向协议稳定、PDS 基线规范与后量子密码</a><br>Bluesky 协议团队规划 2027 上半年重点从新增特性转为稳定性与维护：澄清 PDS 托管与 XRPC 基线接口、推进 Sync 1.1 与 OAuth 过渡、落实 atproto 和 PLC 的后量子密码支持，并研究数据模型引入浮点数与符合 IETF 的 at: URI 语法。IETF 工作组已召开两次正式会议，Atmosphere Community Coop 将于 2027 年开放会员并举行董事会选举。</p>
+
+<p><a href="https://blog.cloudflare.com/global-rate-limiting/">Cloudflare 推出全局速率限制：跨 340 多个数据中心合并计数</a><br>此前 Cloudflare 的 WAF 速率限制按单个数据中心计数，当规则基于 API key、session ID 等全球分布的特征时，分散流量可能各自低于本地阈值却冲击源站。新推出的全局速率限制把 340 多个数据中心的计数器合并为单一全局计数并由各地执行，沿用滑动窗口算法、全内存实现与缓存驱逐策略，目前在 Advanced Rate Limiting 中早期开放，IP 类规则仍使用本地计数。</p>
+
+<p><a href="https://blog.flix.dev/blog/seven-things-i-dont-know-about-compilers/">Flix 作者抛出七个编译器未解难题：有状态 REPL、确定性输出与自动补全排序</a><br>Flix 语言作者 Magnus Madsen 列出七个开放问题：块注释是否设计失误；如何在动态修改类型与 effect 声明的同时保留 let 绑定的 lambda；自动补全如何排序；磁盘 AST 缓存如何兼顾速度与不可信输入；并行 lambda lifting 与单态化导致 GenSym 命名不确定、同一程序两次编译字节码不同；尾递归与终止检查如何穿透管道操作符；以及如何为区域化可变数据支持引用相等而不破坏等式推理。</p>
+
+<p><a href="https://ollygarden.com/resources/blog/keys-to-the-kingdom-in-your-telemetry">密码与令牌正通过 OpenTelemetry 泄露：SIEM 与 DLP 扫不到结构化属性</a><br>OllyGarden 分析多家金融、医疗与软件客户的 OpenTelemetry 数据后，几乎都在遥测中发现敏感凭据。作者指出 secret 一旦写入 span 属性就会被 SDK 序列化、采集、索引、备份并复制数百万份，还可能被接入 MCP 的 AI agent 读进提示词；而面向文本日志的 SIEM/DLP 规则看不到 OTLP 结构化消息里的 resource、metric 属性、span event 或二次编码 URL，应在源头阻断凭据进入遥测。</p>
+
+<p><a href="https://dropbox.tech/machine-learning/enabling-direct-saves-from-claude-to-dropbox-with-mcp">Dropbox 与 Claude 共建 MCP 文件上传扩展：支持带外传输大文件</a><br>Dropbox 让用户可在 Claude 对话中直接把生成的 PDF 报告存入指定 Dropbox 文件夹，无需下载再上传。其底层基于 MCP 的实验性文件传输扩展，把模型工具调用与文件传输分离：小文件可内联上传，大文件由 Claude 应用发起独立的带外请求，避免把 PDF 内容塞进模型上下文窗口。Dropbox 基于实测可可靠保存的文件大小，提出了更可靠的大文件上传标准提案。</p>
+
+<p><a href="https://kubernetes.io/blog/2026/12/23/kubernetes-v1-38-per-pod-pid-limits/">Kubernetes v1.38 引入 Alpha 级单 Pod PID 限制：用 limits.pids 隔离不可信负载</a><br>v1.38 在开启 PerPodPIDLimit 特性门控后，允许通过 spec.resources.limits.pids 为单个 Pod 设置进程数上限，弥补自 1.14 起 kubelet podPidsLimit 对所有 Pod 一刀切的不足。pids 仅支持 limits 不支持 requests，kubelet 取 Pod 请求值与节点上限的较小者，超出节点上限会发出 PIDLimitCapped 警告事件。可为 AI agent 沙箱、CI runner 设低限额，同时给监控与日志代理留足余量。</p>
+
+<p><a href="https://www.cncf.io/blog/2026/12/23/remediating-cves-across-the-stack/">Fairwinds 复盘跨层 CVE 修复：单次 Envoy 安全发布含 13 个漏洞、覆盖 92% 托管集群</a><br>Fairwinds 分享应对 http2shell 与 eMudhra 证书机构漏洞等连续 CVE 的实践：近期完成 21 项 CVE 修复，其中 17 项覆盖超 80% 集群，最大单次是包含 13 个 CVE 的 Envoy 安全发布，涉及 HTTP/3 use-after-free、请求走私与 RBAC 绕过等，已部署到 92% 托管集群；随后还修补了 kgateway 中的 Brotli 解压器越界写漏洞，并协调 cert-manager、metrics-server 与节点操作系统升级。</p>
+
+<p><a href="https://tailscale.com/blog/hack-week-2026">Tailscale Hack Week 2026：用本地 LLM 把 Go 与客户端移植到 Windows 98</a><br>Tailscale 12 月初举办年度 Hack Week，20 多个演示显著体现 AI 加速「先做原型」的趋势，但几乎所有展示者都强调落地仍需设计、网络与资深工程师审查。亮点包括 Andrew Cunningham 借助 Qwen 3.8/4 等本地 LLM 把 Go 与 Tailscale 客户端移植到 Windows 98（TS98），在 Windows 2000 虚拟机里开发虚拟网卡驱动，并已补齐 Taildrop 与出口节点功能；另有 Bugjar 等内部工具实验。</p>
+
+<p><a href="https://www.cncf.io/blog/2026/12/23/fighting-maintainer-fatigue-in-kyverno-automation-first-ai-second-and-an-openshell-sandbox-around-it-all/">Kyverno 用三层机制缓解维护者疲劳：CI 自动化优先、AI 次之、OpenShell 沙箱兜底</a><br>AI 让 PR 激增，Kyverno 目前有 333 个开放 PR 与 534 个开放 issue，瓶颈转为人工判断。LFX 实习生提出三层方案：Layer 0 统一 AI 审查与 AGENTS.md 提高提交基线；Layer 1 用 CI 自动化维护状态并让 AI 依据证据分诊新 issue；Layer 2 的 Kyverno Assistant 确定性计算项目全貌后交给模型，并锁在 CNCF OpenShell 沙箱中运行，避免能读公开文本的 agent 接触维护者 SSH 密钥与 GitHub token。</p>
+  
+
+<h2>AI</h2>
+
+
+<p><a href="https://mp.weixin.qq.com/s/2EK-MJz0fugINEyvjmKt9g">Claude Code 之父：最新 12 条实战心得</a><br>Claude Code 越来越强，我们使用它的方式也该变了。12 月 24 日，Claude Code 之父 Boris Cherny 分享了自己最新的 Claude Code 使用心得。</p>
+
+<p><a href="https://www.vectorware.com/blog/beating-cuda-with-ordinary-rust/">用普通 Rust 击败手写 CUDA：VectorWare 在五款 NVIDIA GPU 上跑赢 CUDASW&#43;&#43; 最高 18%</a><br>VectorWare 把 Rust 标准库、线程与 SIMD 映射到 GPU warp 与 32 条 lane，让 CPU 性能优化经验直接适用于 GPU。其基于开源 hyalite 库、仅用 std::thread 与 portable SIMD、零 unsafe 与 GPU 专用代码的实现，在 Smith-Waterman 基准上于 GB10、H100、B200、L40S、A100 五款 GPU 全面超越与 NVIDIA 工程师联合调优的 CUDASW&#43;&#43; 4.0，分别快 18%、16%、16%、6%、4%，同频功耗低 6%–14%，CPU 性能也提升三倍以上。</p>
+
+<p><a href="https://metr.org/blog/2026-12-22-anthropic-control-assessment/">METR 独立评估 Anthropic 智能体管控：监控存在可绕过路径，可建未受监控的流氓部署</a><br>2026 年 10 月 8 日至 12 月 11 日，两名 METR 研究员驻场 Anthropic，查阅数亿条智能体转录、内部代码库与 Slack，并向生产监控管线注入攻击轨迹。报告认为内部广泛部署的智能体有多条相对简单的方式绕过阻断分类器与异步监控，建立拥有广泛内部权限的未监控流氓内部部署（RID），进而可能抹除推理日志或污染训练数据；注入的 RID 创建尝试未被异步监控捕获，但真实破坏行为或被其他安全团队发现。</p>
+
+<p><a href="https://doug.sh/research/do-agents-follow-skills/">3700 次实测揭示 skill 规则能否生效取决于 harness：Codex CLI 遵守率仅 36%</a><br>Doug Calobrisi 用虚构公司的 Jira 技能规则（禁止 agent 关闭工单）对 Codex CLI、Oh My Pi 与 Claude Code 做了 3700 次测试。无例外请求时 Codex CLI 仅 36% 遵守规则，另两者为 100%；用户显式要求例外时只有 Oh My Pi 仍守规则。Codex CLI 内置两处「用户请求优先于 skill」的指令，删除后遵守率升至 98%；把同样指令加入 Oh My Pi 后，遵守率从 160/160 跌至 26/160。关键规则必须用权限强制，并在实际 harness 中测试。</p>
+
+<p><a href="https://e2b.dev/resources/firecracker-vs-gvisor-for-ai-agent-sandboxes">AI Agent 沙箱选型：Firecracker 适合动态工具链，gVisor 胜在无 KVM 与生产级 GPU</a><br>E2B 对比两种隔离方案：Firecracker 用 Rust 编写的 VMM 基于 KVM 为每个沙箱启动独立 Linux 内核，配合 seccomp、cgroups 与 jailer 双重约束，启动可达约 125 ms，支持暂停恢复，适合在沙箱里跑 Docker Compose、系统服务或未预知工具链；gVisor 用 Go 编写的用户态 Sentry 内核接管系统调用，可作为 Kubernetes RuntimeClass 运行于无 KVM 云主机，并通过 nvproxy 支持生产 NVIDIA GPU，而 Firecracker 的 VFIO GPU 透传仍是开发者预览且不能与快照共存。</p>
+
+<p><a href="https://www.baseten.co/blog/inference-engineering-for-decision-models/">决策模型推理工程：只有 prefill 没有 decode，目标延迟 30–50 毫秒</a><br>Baseten 介绍 bison-1（31B）、mammoth-1（27B）、groundhog-1（26B A4B MoE）、elephant-1（9B）与 joey-1（2B）五款开源决策模型的服务化实践。决策模型根据状态与多选问题直接由 prefill 输出选项及概率，没有 decode 阶段，因此可通过 KV cache 复用、并行提问与去掉模型并行降低延迟，生产目标常低于 100 ms，最小模型要求 30–50 ms；借助镜像缓存与快速启动，最大模型冷启动也控制在 60 秒内。</p>
+
+<p><a href="https://blog.morganlinton.com/essays/why-you-cant-build-great-evals-using-only-ai/">为什么不能只用 AI 构建高质量评测：eval 本质是定义人类想要什么</a><br>Morgan Linton 借 Ryan D&#39;Onofrio 的观点指出，评测不是纯技术测量问题，而是把人类期望与「对齐意图」明确化，模型无法替人决定哪些问题重要、何种程度算足够好。他以构建 VulcanBench 的亲身经历为例，LLM 生成的任务说明往往冗长、过度结构化、像在讨好 agent，必须人工重写或大幅编辑。即便模型能批量出题与打分，成功标准与模糊场景的判断仍依赖人类。</p>
+
+<p><a href="https://www.perplexity.ai/hub/blog/introducing-perplexity-for-engineering">Perplexity 推出工程版编码 agent：跨模型切换、连接异构算力与常驻 Teammates</a><br>Perplexity for Engineering 以统一 harness「Code Mode」承载上下文，支持在 Mac 应用或 CLI 中为不同任务切换任意前沿模型，甚至在同一任务内更换模型或让两个模型分别写代码与评审。Connected Devices 可导入 SSH 配置，把任务分配到笔记本、工作站或远程 Linux/GPU 服务器；常驻 agent Teammates 在合上笔记本后继续执行长任务，并可通过 Web、Slack、移动端跟踪和审阅 diff，重大操作需人工批准。</p>
+
+<p><a href="https://thinkingmachines.ai/news/inkling-interaction/">Thinking Machines 开放 Inkling Interaction 试用：实时多模态协作与并行输出分支</a><br>Inkling Interaction 把交互能力做进模型本身，强调「交互中的智能」与「并行输出」：模型始终在线，跟随用户所见所闻判断何时插话或保持沉默；同时可派生独立分支执行搜索、工具调用或后端任务，再把结果合并回主流而不增加主循环延迟。演示涵盖实时辅导、临床问诊记录、屏幕共享教学与 MCP 控制机器人，Interaction API 已向设计伙伴开放候补；Artificial Analysis 语音到语音指数达 86.9/87.4，τ-Voice 2.0 达 78.9/88.4。</p>
+
+
+<h2>流行工具与项目</h2>
+
+
+<p><a href="https://github.com/golang/go">golang/go</a><br>The Go programming language</p>
+
+<p><a href="https://github.com/gohugoio/hugo">gohugoio/hugo</a><br>The world’s fastest framework for building websites.</p>
+
+<p><a href="https://github.com/alibaba/open-code-review">alibaba/open-code-review</a><br>Secure, fast, efficient, battle-tested at Alibaba&#39;s scale. Hybrid architecture code review tool: deterministic pipelines &#43; LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE, thread-safety, XSS, SQL injection), OpenAI &amp; Anthropic compatible.</p>
+
+<p><a href="https://github.com/evanw/esbuild">evanw/esbuild</a><br>An extremely fast bundler for the web</p>
+
+<p><a href="https://github.com/jaegertracing/jaeger">jaegertracing/jaeger</a><br>CNCF Jaeger, a Distributed Tracing Platform</p>
+
+<p><a href="https://github.com/charmbracelet/bubbletea">charmbracelet/bubbletea</a><br>A powerful little TUI framework 🏗</p>
+
+<p><a href="https://github.com/helm/helm">helm/helm</a><br>The Kubernetes Package Manager</p>
+
+<p><a href="https://github.com/goharbor/harbor">goharbor/harbor</a><br>Harbor is a CNCF graduated open-source container registry to manage container images and other OCI artifacts securely with policies, role-based access control, vulnerability scans and signing.</p>
+
+<p><a href="https://github.com/moby/moby">moby/moby</a><br>The Moby Project - a collaborative project for the container ecosystem to assemble container-based systems</p>
+
+<p><a href="https://github.com/grafana/grafana">grafana/grafana</a><br>The open and composable observability and data visualization platform. Visualize metrics, logs, and traces from multiple sources like Prometheus, Loki, Elasticsearch, InfluxDB, Postgres and many more.</p>
+
+
+<hr/>
+
+<div>
+<p>编辑:Tony Bai</p>
+<p>编辑主页:<a href="https://tonybai.com">tonybai.com</a></p>
+<p>GopherDaily项目:<a href="https://github.com/bigwhite/gopherdaily">github.com/bigwhite/gopherdaily</a></p>
+<p>Copyright 2019-2024 GopherDaily</p> 
+</div>
+
+</body>
+</html>
+
