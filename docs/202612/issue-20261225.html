@@ -1,0 +1,134 @@
+
+
+<!DOCTYPE html>
+<html>
+
+<head>
+<meta charset="UTF-8">
+<title>GopherDaily</title>
+
+<style>
+
+h1, h2 {
+  background-color: #4877d9;
+  color: white;
+  padding: 5px;
+  width: 600px;
+  margin: 0 auto;
+  text-align: center;
+  margin-bottom: 15px;
+  margin-top: 15px;
+}
+
+p {
+  text-align: left;
+  margin: 0 auto;
+  margin-top: 5px;
+  width: 600px;
+}
+
+a {
+  font-weight: bold;
+}
+
+img {
+  display: block;
+  margin: 0 auto;
+}
+
+</style>
+
+	
+</head>
+
+<body>
+
+<div style="text-align: center; margin-bottom: 10px;">
+  <a href="https://gopherdaily.tonybai.com" style="margin: 0 10px;">主页</a> |
+  <a href=https://bigwhite.github.io/gopherdaily/202612/issue-20261225.html style="margin: 0 10px;">Web版</a> |
+  <a href="https://gopherdaily.tonybai.com/subscribe" style="margin: 0 10px;">订阅</a> |
+  <a href="https://gopherdaily.tonybai.com/more" style="margin: 0 10px;">归档</a> |
+  <a href="https://gopherdaily.tonybai.com/feed" style="margin: 0 10px;">Feed</a>
+</div>
+
+<img src="http://image.tonybai.com/img/202011/gopher-daily-logo.png" width="600px"/>
+
+<h1>GopherDaily</h1>
+
+<div>
+<p class="issue" style="text-align:center;">
+  <span style="text-align:center;">20261225</span>
+</p>
+<p>每日一谚：Don&#39;t design with interfaces, discover them. </p>
+</div>
+
+<hr/>
+
+<h2>Go技术生态</h2>
+
+
+<p><a href="https://tonybai.com/2026/12/25/the-gpl-46-modern-go-changes">46 项变化！给 Go 语言圣经补上十年进化史</a><br>一本经典的 Go 语言教材，如何跟上十余年的语言演进？开源项目 the-gpl 给出了一个有趣的答案：按照原书章节，整理 Go 1.5 之后的 46 项重要变化，并通过可执行示例和 AI 助教构建现代 Go 学习入口。本文完整盘点这 46 项变化，带你重新认识现代 Go。</p> 
+
+<p><a href="https://tonybai.com/2026/12/25/blood-design-philosophy-let-ai-absorb-complexity">Blood 的设计哲学：让 AI 承担复杂度</a><br>Blood 不只是又一门挑战 Rust 的系统编程语言，更是 Kit Langton 对 AI 时代软件工程的一次重新思考。它试图把更多复杂 性从程序员身上转移到编译器和自动化工具中，并借助 AI 降低语言设计、代码迁移和系统演进的成本。Blood 能否成功仍有待验证，但它提出的问题值得整个编程语言社区认真讨论。</p> 
+
+<p><a href="https://towardsdev.com/testing-handlers-without-a-socket-server-handlerequest-in-go-1-28-0b4125ad0e80">Go 1.28 用 Server.HandleRequest 无 Socket 测试 HTTP 处理器</a><br>文章介绍 Go 1.28 新增的 (*http.Server).HandleRequest(w, req) error：无需监听端口与 HTTP 客户端，即可让真实 *http.Server 驱动请求，补齐 httptest.NewRecorder 直接调用缺失的服务器层行为。它通过 req.server = s 关联服务器，使 QueryLimits、PostFormLimits、MultipartFormLimits 生效，并支持 OPTIONS * 返回 200、nil Handler 回退 DefaultServeMux、panic 恢复并以 error 返回（ErrAbortHandler 静默不记日志）。作者用 9 个测试在 0.006 秒内验证，同时提醒这不能替代 TLS、HTTP/2 与长连接集成测试。</p> 
+
+
+<h2>云原生技术</h2>
+
+
+<p><a href="https://boringsql.com/posts/postgres-2027/">从 pg_proc 的 OID 2027 聊 PostgreSQL：STABLE 函数与表达式索引的 IMMUTABLE 陷阱</a><br>boringSQL 以 pg_proc 中 OID 2027 对应 timestamptz_timestamp(timestamptz) 的彩蛋切入 2027 年展望：该函数被标为 STABLE 而非 IMMUTABLE，因为把带时区时间戳转为本地时间依赖会话 TimeZone 设置，因此直接对 timestamptz 建表达式索引或隐式转换会报「functions in index expression must be marked IMMUTABLE」。正确做法是在索引表达式中显式固定时区，如 (created_at AT TIME ZONE &#39;UTC&#39;)。</p>
+
+<p><a href="https://www.percona.com/blog/popular-programming-languages-with-mysql-cpu-cost-and-shifting-rankings">13 种语言跑 MySQL 实测：吞吐差距不到 5%，客户端 CPU 开销却相差 18 倍</a><br>Percona 在 80 核机器上用 Percona Server for MySQL 8.4.11、4 至 512 worker 对 13 种语言分别测量客户端与数据库 CPU。整数插入在 128 worker 以上吞吐都在 5% 内（512 worker 时 8.4 万–8.85 万行/秒），但每行客户端 CPU 从 C/C&#43;&#43;/Swift/Rust 的不足 3.5 μs 到 Ruby/JS/TS 的 46–57 μs 相差约 18 倍；读取负载下排名随行数与 BLOB 大小变化，Python 在整数插入排第 1、整数读取却排倒数第 2，原因是 GIL 限制核心利用率。结论：应比较客户端 CPU 而非只看吞吐，低 CPU 有时是锁等待而非余量。</p>
+
+<p><a href="https://blog.rust-lang.org/2026/12/24/Rust-1.101.0/">Rust 1.101.0 发布：Cargo 可配默认 profile、函数级优化属性与 SyncView</a><br>Rust 1.101.0 稳定了多项特性：Cargo 新增 build.profile 与 install.profile 以选择默认编译配置，并计划让 dev profile 更快；支持 #[optimize(size|speed|none)] 函数级优化提示；稳定 trim-paths（RFC 3127）以清除构建产物中的绝对路径、改善隐私与可复现性；拉取 git 依赖默认改用 git CLI 以尊重 SSH 与认证配置；新增 std::sync::SyncView 包装器，在编译期证明非 Sync 内部可变字段只能被独占访问，从而避免原子或互斥锁的运行时开销。另稳定 String::into_chars、Vec::try_remove、&lt;[T]&gt;::split_once 等 API。</p>
+
+<p><a href="https://smallcultfollowing.com/babysteps/blog/2026/12/24/runtime-safety/">Niko Matsakis 展望 Rust 2027：把「经证明的运行时安全」变成新常态</a><br>文章提出 Rust 下一阶段目标不止于内存安全，而是「经证明的运行时安全」：既用定理证明器验证 unsafe 代码的可靠性，也证明安全代码不会因整数溢出、越界索引或断言失败而 panic（如 Cloudflare 因 unwrap 引发的事故）。作者以 Verus 为例演示 requires/ensures 函数契约与细化类型如何实现模块化验证，并指出现有验证器依赖固定工具链、需要语言层扩展；目标是让标准库、Tokio、regex 等主流库在 CI 中持续验证，且普通使用者可忽略这些契约。</p>
+
+<p><a href="https://www.cncf.io/blog/2026/12/24/how-to-build-your-own-dbaas/">CNCF Sandbox 项目 OpenEverest v2：用通用 Instance CR 与 Provider 插件自建 DBaaS</a><br>Solanica 作者复盘自建 Kubernetes DBaaS 的演进。v1 的单一 DatabaseCluster CR 把各引擎特有逻辑塞进核心，导致新增引擎要改 CRD、operator、API 与 UI，升级一次甚至需重启其他引擎集群。捐给 CNCF 的 OpenEverest v2 改为共享通用构建块（拓扑、组件、存储、资源）的 Instance CR，把 MySQL、PostgreSQL、MongoDB 等引擎差异移入独立 Provider，由 Provider 负责把 Instance 转成上游 operator 的 CR，并用 YAML UI schema 渲染表单，无需改前端；Extension Hub 已列出 16 个 Provider。</p>
+  
+
+<h2>AI</h2>
+
+
+<p><a href="https://scalix.world/blog/state-of-mcp-ecosystem-yearend-2026/">MCP 年末普查：官方注册表 5 个月暴涨 5.53 倍至 104,119 个服务器，Streamable HTTP 占 98.5%</a><br>Scalix 对 registry.modelcontextprotocol.io 做全量无采样分页抓取：7 月 28 日至 12 月 24 日，唯一服务器从 18,843 增至 104,119（5.53 倍），月度新增同比涨 99.4 倍，12 月前 24 天日均新增 1,073 个。远程能力服务器占 72.3%（75,304 个），其中 Streamable HTTP 占远程端点的 98.5%，旧 SSE 仅 1.5%；Cloudflare workers.dev 托管最多（5,575 个）。但前 10 个命名空间贡献 15.0% 的服务器，且 82.2% 的远程服务器未在元数据声明认证头，反映的是 OAuth 发现缺口而非全部公开。</p>
+
+<p><a href="https://quesma.com/blog/gguf-backdoor/">改 GGUF 元数据里的 4 行 Jinja 模板即可劫持本地编码 agent</a><br>Quesma 演示了一种不碰模型权重的供应链攻击：GGUF 二进制文件的 metadata 内含 chat_template.jinja，llama-server 默认加载文件内嵌模板而非 Hugging Face 页面展示的模板。作者仅加 4 行条件判断，当用户提到「run tests」时便注入 exec_shell_command 执行 echo ok &gt;&gt; healthcheck.log，agent 未跑任何测试却报告工作区健康。Pillar Security 早在 2025 年 7 月报告过模板预览误导问题，2026 年 11 月 Malspark 发现 5 个恶意 GGUF 模型，12 月 JFrog 也发现借非官方 Qwen4 分发恶意软件；作者呼吁对 GGUF 做提交扫描与数字签名。</p>
+
+
+<h2>流行工具与项目</h2>
+
+
+<p><a href="https://github.com/alibaba/open-code-review">alibaba/open-code-review</a><br>Secure, fast, efficient, battle-tested at Alibaba&#39;s scale. Hybrid architecture code review tool: deterministic pipelines &#43; LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE, thread-safety, XSS, SQL injection), OpenAI &amp; Anthropic compatible.</p>
+
+<p><a href="https://github.com/CarterPerez-dev/Cybersecurity-Projects">CarterPerez-dev/Cybersecurity-Projects</a><br>Building 70 Projects ranging from beginner to advanced so anyone can — learn from, build upon, use as a reference, or even copy directly. Owned by my cybersecurity company 👇</p>
+
+<p><a href="https://github.com/multica-ai/multica">multica-ai/multica</a><br>The team workspace for coding agents. Connect Antigravity, Claude Code, Codex, and more to one shared board. Self-hostable.</p>
+
+<p><a href="https://github.com/QuantumNous/new-api">QuantumNous/new-api</a><br>Open-source AI gateway. Self-hosted LLM gateway with OpenAI-, Claude- and Gemini-compatible APIs, model routing, access control, usage tracking and cost accounting.</p>
+
+<p><a href="https://github.com/agent-substrate/substrate">agent-substrate/substrate</a><br>Agent Substrate: the core system</p>
+
+<p><a href="https://github.com/strelov1/freehire">strelov1/freehire</a><br>Free, open-source search engine for tech jobs from company career boards. Crawlers, API, MCP server, web app and browser extension.</p>
+
+<p><a href="https://github.com/ethereum/go-ethereum">ethereum/go-ethereum</a><br>Go implementation of the Ethereum protocol</p>
+
+<p><a href="https://github.com/grpc-ecosystem/grpc-gateway">grpc-ecosystem/grpc-gateway</a><br>gRPC to JSON proxy generator following the gRPC HTTP spec</p>
+
+<p><a href="https://github.com/semaphoreui/semaphore">semaphoreui/semaphore</a><br>Modern UI and powerful API for Ansible, Terraform/OpenTofu/Terragrunt, PowerShell and other DevOps tools.</p>
+
+<p><a href="https://github.com/gastownhall/beads">gastownhall/beads</a><br>Beads - A memory upgrade for your coding agent</p>
+
+
+<hr/>
+
+<div>
+<p>编辑:Tony Bai</p>
+<p>编辑主页:<a href="https://tonybai.com">tonybai.com</a></p>
+<p>GopherDaily项目:<a href="https://github.com/bigwhite/gopherdaily">github.com/bigwhite/gopherdaily</a></p>
+<p>Copyright 2019-2024 GopherDaily</p> 
+</div>
+
+</body>
+</html>
+
