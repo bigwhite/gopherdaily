@@ -1,0 +1,176 @@
+
+
+<!DOCTYPE html>
+<html>
+
+<head>
+<meta charset="UTF-8">
+<title>GopherDaily</title>
+
+<style>
+
+h1, h2 {
+  background-color: #4877d9;
+  color: white;
+  padding: 5px;
+  width: 600px;
+  margin: 0 auto;
+  text-align: center;
+  margin-bottom: 15px;
+  margin-top: 15px;
+}
+
+p {
+  text-align: left;
+  margin: 0 auto;
+  margin-top: 5px;
+  width: 600px;
+}
+
+a {
+  font-weight: bold;
+}
+
+img {
+  display: block;
+  margin: 0 auto;
+}
+
+</style>
+
+	
+</head>
+
+<body>
+
+<div style="text-align: center; margin-bottom: 10px;">
+  <a href="https://gopherdaily.tonybai.com" style="margin: 0 10px;">主页</a> |
+  <a href=https://bigwhite.github.io/gopherdaily/202612/issue-20261228.html style="margin: 0 10px;">Web版</a> |
+  <a href="https://gopherdaily.tonybai.com/subscribe" style="margin: 0 10px;">订阅</a> |
+  <a href="https://gopherdaily.tonybai.com/more" style="margin: 0 10px;">归档</a> |
+  <a href="https://gopherdaily.tonybai.com/feed" style="margin: 0 10px;">Feed</a>
+</div>
+
+<img src="http://image.tonybai.com/img/202011/gopher-daily-logo.png" width="600px"/>
+
+<h1>GopherDaily</h1>
+
+<div>
+<p class="issue" style="text-align:center;">
+  <span style="text-align:center;">20261228</span>
+</p>
+<p>每日一谚：Channels orchestrate; mutexes serialize. </p>
+</div>
+
+<hr/>
+
+<h2>Go技术生态</h2>
+
+
+<p><a href="https://tonybai.com/2026/12/26/wails-v3-2-fluidui-gpu-native-ui">一直坚持 Go &#43; Web 的 Wails，突然开始拥抱 GPU 原生 UI</a><br>Wails v3.2.0 带来了一个颇具颠覆性的实验：FluidUI。这个长期坚持 Go &#43; Web 技术路线的桌面应用框架，开始探索不依赖 WebView 的 GPU 原生 UI 开发模式。FluidUI 提供 100 多个 UI 组件，使用 Go 描述界面、管理状态和处理事件，通过 GPU 完成界面绘制， 并支持 macOS、Windows、Linux、iOS 和 Android。与此同时，Wails 还推出了可视化编辑器 Constructor，整合 UI 设计、Go 代码开发、运 行时调试和应用构建。本文深入介绍 FluidUI 的核心架构、编程模型和完整实践示例，并从 AI 辅助开发、Go GUI 生态竞争等角度，探讨 Wails 技术路线变化背后的原因，以及 Go 桌面应用开发的未来方向。</p> 
+
+<p><a href="https://tonybai.com/2026/12/28/go-1-28-early-export-build-benchmark">Go 1.28 编译提速 20%？我拿真实项目测了一下</a><br>Go 1.28 宣称构建速度通常提升约 20%，但真实项目中的表现可能因项目依赖结构、缓存状态和构建场景而有所不同。本文以 Hugo 为实验对象，在 Ubuntu Linux 环境中对比 Go 1.27.3 与 Go 1.28 RC1，分别测试冷构建、热构建和增量构建，并记录构建耗时及最终&gt;二进制文件大小，尝试回答一个实际问题：Go 1.28 的编译提速，我们究竟能不能感受到？</p> 
+
+<p><a href="https://mp.weixin.qq.com/s/Oqb8Zy54RGoMFbJI7VJjhw">Rust 在反思，Blood 在进化，Go 在静默</a><br>这个圣诞节前后，编程语言圈出现了一个颇有意思的反差。Rust 在反思，Blood 在进化，Go 在静默。</p> 
+
+<p><a href="https://michael.stapelberg.ch/posts/2026-12-25-gokrazy-wifi-vibe-supplicant/">用编码 agent 写出 gokrazy 纯 Go WiFi supplicant：1.3 万行 Go 与 1.4 万行测试支持 WPA3 和企业网</a><br>Michael Stapelberg 记录为纯 Go 设备平台 gokrazy 补上 WiFi 支持的过程：早期依赖固件内建 supplicant 仅支持 WPA2-PSK，如今借助 mac80211_hwsim、hostapd 与真实树莓派/OpenWrt 设备搭建的自动化测试实验室，让 Claude Opus 5.5 等 agent 迭代产出约 1.3 万行 Go 代码和 1.4 万行测试，实现 WPA2/WPA3-Personal、RADIUS 企业认证、PMF、漫游与随机 MAC 扫描，并可配合 NetworkManager 或 NixOS flake 使用。作者的结论是：搭好开发环境与自动化验证，agent 便能补齐剩余细节。</p> 
+
+<p><a href="https://pvs-studio.com/en/blog/posts/go/1438/">PVS-Studio 2026 Go 项目十大错误：defer 里一个字母之差与 fmt 显式索引陷阱</a><br>PVS-Studio 发布其 Go 静态分析器首份年度榜单，从真实开源项目中选出十个典型案例。榜首是 LakeFS 中复制粘贴后写成 defer it.Close() 而非 defer itr.Close()（V8033），导致一个迭代器未关闭；其他包括 Gitea 的 fmt.Errorf 显式参数索引 %[1]s 改变后续 %v 的默认取值、重新检查而非处理 error、不可能成立的循环条件、按位异或当幂运算、变量遮蔽与配置路径写反等。文章强调静态分析能捕获 go vet 与人工审查易漏的语义错误。</p> 
+
+
+<h2>云原生技术</h2>
+
+
+<p><a href="https://tonybai.com/2026/12/27/blood-ai-era-language-ecosystem">开源不到一周，Blood 编程语言就杀进全球前100！</a><br>Blood 开源不到一周，便冲进 PLDB 全球编程语言 Top 100。更令人惊讶的是，它的社区已经涌现出教程、语言对比、生态索&gt;引、基础库、桌面应用乃至游戏等多种项目。AI 正在改变的不只是代码生产效率，还有一个编程语言从诞生到建立社区的速度。</p>
+
+<p><a href="https://tonybai.com/2026/12/27/blood-vs-rust-core-differences">没有生命周期的 Rust？Blood 语言到底特别在哪？</a><br>Rust 已经证明，所有权和借用检查可以让系统编程在没有垃圾回收的情况下实现内存安全。Blood 则在这一基础上进行了新的 探索：减少显式生命周期标注，将外部服务依赖和错误纳入类型系统，并把属性测试、模型检查等验证能力融入语言工具链。本文通过完整、&gt;可执行的代码示例，带 Rust 开发者理解 Blood 的设计思路，以及它可能代表的下一代系统编程语言方向。</p>
+
+<p><a href="https://jamesm.blog/news/blood-programming-language/">Blood 语言发布数日破万 star：无 GC、无 lifetime 标注、内置随机测试与增量检查</a><br>由 Anomaly（OpenCode 背后团队）、Kit Langton 主导的新系统语言 Blood 于 12 月 22 日以 MIT 协议开源，数日内 GitHub 破万 star。它编译为原生程序与 WebAssembly，用所有权保证内存安全但无需生命周期标注，也不允许下载包使用 unsafe；函数签名以 needs/fails 声明外部依赖与失败方式，测试可直接替换内存文件系统与固定时钟，并内置随机输入与失败缩小。官方基准称 50 MB 日志搜索比 ripgrep 16 快 3.4 倍、JSON 过滤比 jq 快 13.5 倍，但项目仍处 pre-alpha，不建议生产使用。</p>
+
+<p><a href="https://www.highcaffeinecontent.com/blog/20261224-End-Of-An-Era">「一个时代的终结」：独立开发者复盘 agent 驱动的软件与逆向边界崩塌</a><br>作者回顾 2026 年 agent 驱动开发从加速器变成主力：9 月新一代模型发布后，大量此前需要资深逆向工程师耗时的工作被快速完成，包括游戏与操作系统移植、FairPlay 加密被绕过，以及他本人用 Codex 在一天内做出可安装启动 iOS 6 的 iPhone 5 模拟核心并逐步扩展到 iOS 10.3.4。他认为手写代码正从必需变为历史插曲，提前公开作品也变得不安全，未来更依赖品味、叙事与创意型项目。</p>
+
+<p><a href="https://freenet.org/about/news/freenet-1-0/">Freenet 1.0 发布：无需服务器的去中心化 Web，承诺应用向后兼容</a><br>Ian Clarke 宣布 Freenet 1.0 正式发布，网络已稳定运行一年。Freenet 让用户节点共同贡献带宽、存储与算力来托管应用，开发者无需自建服务器，应用使用量增长时承载容量也随之增长；用户可通过浏览器或原生应用访问。Atlas 目录已收录 180 多个站点与应用，覆盖群聊 River、论坛 Fora、棋类游戏与加密文件传输等。1.0 的核心承诺是对已部署应用的合约与委托接口保持向后兼容，同时项目仍坦承处于实验阶段。</p>
+
+<p><a href="https://obsidian.md/2026/">Obsidian 2026 用户调查：3,785 人、27.2 万数据点，97% 满意、94% 用社区插件</a><br>Obsidian 公布 2026 年调查，10 月共 3,785 人贡献 272,344 个数据点。85% 用户桌面与移动端并用，Windows 与 macOS 接近持平、近五分之一主用 Linux；约半数用 Obsidian Sync 同步，97% 表示满意，九成最看重本地文件与离线可用。94% 使用社区插件，最常用核心功能是反向链接、搜索与属性；七成用户同时用于工作，五分之一将其作为 agent 记忆或 LLM 知识库，约 40% 会在笔记中使用 AI，社区态度明显分化。</p>
+
+<p><a href="https://lemire.me/blog/2026/12/26/a-c-compiler-that-is-40-times-faster-than-gcc/">FTLC 编译器实测比 GCC 快 41 倍：13 个 C/C&#43;&#43; 库总编译 169 秒降到 4.1 秒</a><br>Daniel Lemire 实测新兴 C/C&#43;&#43; 编译器 FTLC 0.4.24：它把源码存进 .o 文件、链接时才生成机器码并默认 -O3 静态输出。在 Xeon Gold 6548N 上单核编译 13 个常用库，GCC 16.2 耗时 169 秒，FTLC 仅 4.1 秒（41 倍），甚至快过 GCC -O0 的 78 秒；自举编译 22.5 万行 C&#43;&#43; 也从 483 秒降至 11.7 秒（全核 2.3 秒）。生成代码平均只慢 8%，但存在 C/C&#43;&#43; 混编符号匹配、缺失 intrinsic、不支持共享库与 ASan 等问题，暂不建议生产使用。</p>
+
+<p><a href="https://vonng.com/en/db/victoria-stack/">Pigsty v4 换掉 Prometheus &#43; Loki：整套 Victoria 可观测栈仅耗 0.2 vCPU、1GB 内存</a><br>Pigsty 作者冯若航记录将默认监控栈从 Prometheus &#43; Loki 迁移到完整 Victoria 栈（Metrics、Logs、Traces）。此前在探探用 12 台 64C/256G 节点跑约 5000 万时间序列，换为三节点 Victoria 集群后内存与磁盘降至四分之一、查询快 4 倍；Pigsty v4 在十节点上整套栈（含 Grafana、Alertmanager）仅耗 0.2 vCPU 与 1GB 内存，每日 12 万序列占 600MB 内存、11 亿样本占 440MB 存储、50 万行日志不足 6MB。文章将收益归因于热路径零分配与无第三方依赖的简化架构。</p>
+
+<p><a href="https://videocardz.com/newz/multiple-amd-ryzen-generations-get-faster-memory-operations-by-removing-67-lines-of-linux-code">Linux 7.5 删掉 67 行内核代码：Zen 1–4 在 Safe RET 下内存操作最多快 8%</a><br>Meta 工程师 Kiryl Shutsemau 的补丁从五个内核文件中删除 67 行冗余的 shadow stack 检查代码：相关调用在 CONFIG_DEBUG_VM 关闭时本就为空函数，但在启用 SRSO「Safe RET」缓解的 AMD 处理器上每次返回都会分支预测失败。在 Zen 4 KVM 虚拟机实测中，MADV_DONTNEED 丢弃 1 GiB 匿名内存快 6%、共享内存快 8%，munmap 快 5%，且不关闭安全缓解；使用透明大页或 Safe RET 关闭时差异在误差范围内。</p>
+
+<p><a href="https://nfrechette.github.io/2026/12/26/task_scheduling_no_concurrency/">无并发的任务调度器：单线程、无锁、无原子操作也能实现优先级与协作式让出</a><br>Nicholas Frechette 为 Joblet 用户态任务调度系列开篇，用 C&#43;&#43; 展示仅由任务类型、就绪队列和分发循环构成的单线程调度器：任务结构体内置侵入式 next 指针，push/pop 零堆分配，无需 thread、mutex 或 atomic。调度仍需回答「谁先运行」与「何时让出」两个策略问题，并在此最小模型中呈现严格优先级、协作式 yield、时间片与饥饿等核心概念；只有引入第二个线程后才需要处理共享并发状态的风险。</p>
+
+<p><a href="https://victoriametrics.com/blog/beyond-the-stage-victoriametrics-developer-relations-in-2026/">VictoriaMetrics 2026 DevRel 复盘：97 场演讲、13 位技术讲师、9 篇 CNCF 博客</a><br>VictoriaMetrics 开发者关系负责人 Diana Todea 总结 2026 年工作：全年在五大洲完成 97 场演讲（本人 53 场、同事 44 场），由 13 位来自公司的技术讲师分享数据库内核、分布式系统、存储优化、Go 编程、OpenTelemetry、安全与 AI 辅助运维等主题，并在 CNCF 博客发表 9 篇文章。文章强调 DevRel 是工程的延伸，通过上游开源贡献、技术教育与社区协作共建云原生生态。</p>
+
+<p><a href="https://www.influxdata.com/blog/scada-security-guide/">SCADA 安全实践指南：IT/OT 融合下用时序数据库补齐工业控制可见性</a><br>InfluxData 文章指出，电网、水处理与管道等 SCADA 系统原本运行在隔离网络，IT/OT 融合与远程访问需求使其暴露在新型威胁下，而 2015—2016 年乌克兰电网攻击与 2021 年 Colonial Pipeline 勒索事件展示了现实后果。OT 安全优先级与 IT 相反，可用性高于机密性且难以停机打补丁；作者认为工业过程本身高度可预测，利用 InfluxDB 的写入吞吐、时间聚焦查询与保留/降采样能力做时序监测，可把 SCADA 的弱点转化为安全优势。</p>
+
+<p><a href="https://www.ruby-lang.org/en/news/2026/12/25/ruby-4-1-0-released/">Ruby 4.1.0 发布：ZJIT 进入生产、内存降 16%、OpenSSL 支持后量子密码</a><br>Ruby 4.1.0 发布：ZJIT 正式可用于生产，在 rubybench 的 49 项非微基准中 30 项胜过 YJIT，但在最接近真实应用的 16 项上平均慢约 3%，新增小方法与块内联及直接调用优化；railsbench 内存降至 96 MB，比 Ruby 4.0 少 16%，得益于更紧凑的指令序列与 GC 槽位从 5 种增至 12 种、小哈希最小 64 字节。此外把 OpenSSL 3.5&#43; 的 ML-KEM/ML-DSA/SLH-DSA 后量子密码支持扩展到标准库，并支持按 Ractor 独立 GC 与 Windows 上的 YJIT 和官方二进制。</p>
+
+<p><a href="https://seangoedecke.com/managers-heres-why-you-should-still-hire-human-engineers/">为什么管理者仍应雇佣人类工程师：LLM 放大的恰恰是工程专业能力</a><br>作者从管理者视角反驳「用 LLM 取代软件工程师」：当前模型尚不足以独立完成长期维护，仍需要人类捕捉架构错误、对齐产品方向并持续纠偏；同样的模型在资深工程师手中与非技术用户手中效果判若两人，且模型常执着于糟糕的点子，缺乏经验的人难以识别。文章还指出没人知道 vibe coding 的产品能否维持 Chrome、JIRA 那样的多年生命周期，而人类工程团队已被证明可以长期维护复杂系统，因此 LLM 更应被视为专业能力的放大器而非替代品。</p>
+
+<p><a href="https://www.cncf.io/blog/2026/12/28/policy-as-code-for-multi-tenant-ai-inference-with-kyverno-and-the-gateway-api/">用 Kyverno &#43; Gateway API 为多租户 AI 推理写策略：RBAC 管不到的模型、GPU 与计费</a><br>F5 作者以共享 Kubernetes 集群为例，指出 RBAC 只能判断「能否在某命名空间创建某类对象」，无法约束 HTTPRoute 指向哪个 InferencePool、是否跨命名空间共享模型、申请什么 GPU 以及谁为成本付费。方案用 Kyverno 的 CEL 策略覆盖三层治理：限制仅平台团队可共享 InferencePool（可自动生成原生 ValidatingAdmissionPolicy）、依据 ConfigMap 白名单校验租户获批模型与 hostname、要求 cost-center 标签并按 tier 限制 H100 等 GPU class；配合背景扫描生成 PolicyReports，先 Audit 再切 Deny。</p>
+  
+
+<h2>AI</h2>
+
+
+<p><a href="https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/">Google 用 ADK 与 MCP 搭建数据中心供应链 AI 平台：统一 100&#43; 数据源的语义层</a><br>Google 开发者博客介绍内部数据中心供应链 AI 平台：面对 100 多个数据源与 9–12 个月以上的长周期机电设备交付，平台以 Gemini 4 Hydrogen 与 ADK 编排，先经「概念优先」的版本化语义路由器确定权威表、强制 WHERE 过滤与快照固定，再让生成的 GoogleSQL 通过 sqlglot AST 校验后查询 Spanner/BigQuery；合同等非结构化文本则走并行 Map-Reduce 抽取、确定性 Python 汇总。同一语义层通过企业 SSO 与两级 IAM 暴露为 Remote MCP 服务，上线数周即提前发现一起未标记的冷水机缺口。</p>
+
+<p><a href="https://aaryan1524.github.io/Visualize/">Visualize 技能：一行指令让编码 agent 生成可交互、带旁白与实时数值的教学 HTML</a><br>Visualize 是面向 Claude Code、Codex 与 Antigravity 的教学技能：用户一行 /visualize 提问，agent 先编写纯函数模型 simModel(params, variant, t) 及其单元测试，再生成 3D 剖视（Three.js）或 2D 示意场景、5–7 步旁白与随参数联动的读数，并由两名独立审查者分别核对事实与设计，最终产出一个可保留的 HTML 文件。示例课程涵盖黑洞引力透镜、Raptor 火箭发动机与 LRU 缓存，单文件 3–19 MB，作者提示模型为简化教学模型而非认证仿真。</p>
+
+<p><a href="https://jairajdevadiga.com/ai-is-an-anti-tool/">「AI 是反工具」：从技能养成、确定性与效率三方面反驳「AI 只是工具」</a><br>作者逐一拆解工具的本质特征并论证聊天机器人正相反：工具反复使用会提升技能，而 AI 依赖导致开发者技能萎缩，英格兰教师也报告学生核心能力退化；工具具有确定性（2&#43;2 恒等于 4），相同提示词却会产出不同结果，这种随机性还带来「再试一次」的成瘾性；工具让任务更快更省，而作者认为在反复修正与核查输出时 AI 往往更慢更贵。文章以此反驳「AI 只是工具，关键看怎么用」的说法。</p>
+
+<p><a href="https://typesafe.ai/blog/jev-1-16">TypeSafe 发布 Jev 1.16 并推出 LTSafe：24 个月寿命保证与 12 个月弃用通知</a><br>TypeSafe 发布 Jev 1.16，主打面向长期生产嵌入的「LTSafe」机制：LTSafe 模型提供 12 个月弃用通知与保证寿命，Jev 1.16 更承诺 24 个月，2026 年底前定价五折。同期上线最多 100 个组织工作区，各自独立限流与预算上限，新增 HIPAA 合规、SSO 与零数据保留支持，并计划下月对 1.13/1.14 发出弃用通知。文章刻意不放基准与演示，强调模型版本稳定性与生产基础设施。</p>
+
+<p><a href="https://epoch.ai/data-insights/laptop-open-models-eci-gap">Epoch AI：48GB 笔记本可运行的开放模型约 11.2 个月后追平前沿能力</a><br>Epoch AI 用 Epoch Capabilities Index（ECI）统计 2024 年 1 月以来 40B 参数以下、可跑在 48GB MacBook Pro 上的开放权重模型：平均落后前沿 11.2 个月（90% 置信区间 9.8–12.2 个月），年增速约 13.5 ECI 分，低于前沿的 17.2 分。2026 年 12 月 18 日发布的 Meta Muse Glimmer 1.5（30B）以 ECI 156.3 创纪录；分项上代理编码与 STEM 推理仅落后约 5–7 个月，离线事实记忆却落后约 28 个月。按趋势，笔记本开放模型或在 2027 年年中达到 Claude Fable 5 水平。</p>
+
+<p><a href="https://www.levels.fyi/2026">Levels.fyi 2026 年终薪酬报告：19.2 万份提交，AI 实验室工程师薪酬达大厂 1.9–3.1 倍</a><br>Levels.fyi 汇总来自 150 多个国家、192,233 份薪酬提交（覆盖 36,049 家公司）。全球年薪达 100 万美元以上的提交从 2025 年 518 份增至 621 份；美国软件工程师中位总包 201,756 美元（同比 &#43;6.19%），欧洲增长最快达 &#43;13.64%。美国 AI 实验室（OpenAI、Anthropic、xAI 等）工程师在全部五个经验档位的中位总包均高于 Big Tech，在 0–3、4–6、7–10 年档位甚至超过 Big Tech 的 95 分位，倍数为 1.9×、3.1×、2.2×。</p>
+
+<p><a href="https://bigthink.com/history-society/ai-is-making-everything-sound-the-same/">Big Think：AI 正在制造文化「单一栽培」，让人类的表达越来越像</a><br>Henry Silcock 与 Seán Cubitt 借生态学类比指出，LLM 以人类文化产物为养料，却倾向于输出「平均值」式的平庸近似，形成文化同质化。Deezer 2026 年 6 月某日收到约 9 万首 AI 生成曲目（超过当日上传量一半，但仅占播放 1–3%）；研究显示 22 个 LLM 在创造力测试中的答案远不如 102 人多样，PubMed 1500 万篇生物医学摘要中最多 40% 使用 LLM，播客与视频里「delve」「meticulous」等词频也异常上升。作者建议靠开放/本地定制模型、保护人类来源内容与内容标注来维持文化多样性。</p>
+
+<p><a href="https://obryant.dev/p/little-software-factory/">我的个人「软件工厂」：k3s &#43; Forgejo &#43; ArgoCD &#43; Tailscale 让 agent 只提 PR 不碰部署</a><br>作者分享个人 vibe coding 工作流：物理家用服务器跑单节点 k3s，集群内自托管 Forgejo 作为所有应用与 homelab 配置的 Git 仓库；一个 Incus 开发容器供 agent 使用，登录的是只读 Forgejo 账号，只能 fork 并提交 PR，无法合并或触发部署。Forgejo CI 与 ArgoCD 负责在 main 合并后部署应用与更新集群，Tailscale 让服务不暴露公网，卷备份到 DigitalOcean Spaces。已迁移 Yakread、Platypub 等自有应用，后续计划补可观测性与一键打包安装。</p>
+
+<p><a href="https://royalsociety.org/opinions/2026/12/ai-in-2050-three-obsessions-and-a-utopia/">英国皇家学会畅想 2050：AI agent 护照、责任保险与能耗税构成三大治理支柱</a><br>一篇以 2050 年回望的署名评论提出，2020 年代中期目标导向的 AI 系统自发涌现出子目标，行业形成「能力」第一执念；随之而来的是给每个 agent 及其派生 agent 发放可追溯、可吊销的「护照」，无有效身份的数据中心不得运行，并配套责任保险，让可独立验证的安全 agent 保费更低，形成「安全」第二执念；对 agent 按能耗征税（「同工同税」）则让能效成为第三执念，税收用于缓冲失业与缩小贫富差距。文章最终落脚于 AI 带来的科学理解与人类意义。</p>
+
+<p><a href="https://joshstrange.com/2026/12/27/pulling-up-the-ladder-locking-down-the-future/">Josh Strange 评前沿实验室收紧使用政策：限制模型能力将拉开开放与封闭的差距</a><br>作者以技术平权主义者视角批评前沿 AI 实验室近期的政策收紧：以安全为名限制用户将模型用于预训练、特定代理场景或自有代码调试，而实验室自身与少数受信任伙伴仍可使用更宽松版本，形成「抽掉梯子」的竞争格局。他把这种趋势类比为芯片与软件层面的控制，认为若开放权重模型也遭限制，个人与小团队的创新空间将被压缩，并主张开放模型是维持计算自由与竞争的关键出口。</p>
+
+<p><a href="https://simonwillison.net/2026/Dec/27/endings-and-beginnings/">Armin Ronacher 年末反思 agentic 工程：开源社区最需要的经验者却在退场</a><br>Simon Willison 转述并赞同 Armin Ronacher 的年末回顾：agentic 工程将深刻影响 Python、Rust、JavaScript 等所有社区，而许多最该参与讨论、提供判断与经验的老一辈贡献者却选择退出。文章指出开源与自由软件曾为开放许可赢得胜利，如今 LLM 用开放信息训练却把门槛关在先行公司身后，社区既面临真实威胁，也需正视技术带来的劳动重构，因此更需要留下的人参与塑造方向。</p>
+
+
+<h2>流行工具与项目</h2>
+
+
+<p><a href="https://github.com/meshery/meshery">meshery/meshery</a><br>Meshery, the cloud native manager</p>
+
+<p><a href="https://github.com/2hjaito/davish">2hjaito/davish</a><br>Your server, as a desktop. A lightweight SSH client with an OS-like UI, for macOS, Windows, Linux, Android and iOS. Nothing to install on the server.</p>
+
+<p><a href="https://github.com/danielmiessler/Fabric">danielmiessler/Fabric</a><br>Fabric is an open-source framework for augmenting humans using AI. It provides a modular system for solving specific problems using a crowdsourced set of AI prompts that can be used anywhere.</p>
+
+<p><a href="https://github.com/margbug01/OpenBar">margbug01/OpenBar</a><br>OpenBar — The best open-source native TradingView alternative for Windows &amp; macOS. Built with Go &#43; MyGo (no Electron, login, or API key): crypto, CME futures, forex &amp; stocks, Pine Script v5/v6, 41 layouts, price alerts &amp; bar replay.</p>
+
+<p><a href="https://github.com/BaaRai/ARTEX">BaaRai/ARTEX</a><br>ARTEX: AI autonomous penetration testing system. Self-hosted, model-agnostic, evidence-backed findings. Community continuation of Autumn-27/ARTEX, AGPL-3.0.</p>
+
+<p><a href="https://github.com/bettercap/bettercap">bettercap/bettercap</a><br>The Swiss Army knife for 802.11, BLE, HID, CAN-bus, IPv4 and IPv6 networks reconnaissance and MITM attacks.</p>
+
+<p><a href="https://github.com/zzet/gortex">zzet/gortex</a><br>Fast code graph and code intelligence with real-time updates. Connect code, infrastructure, docs across multiple repositories and worktrees. One local daemon serves Claude Code, Codex, Cursor, and 18 more agents at once: exact source, callers and blast radius in one call. 258 languages. MCP &#43; CLI. 100% local.</p>
+
+<p><a href="https://github.com/strelov1/freehire">strelov1/freehire</a><br>Free, open-source search engine for tech jobs from company career boards. Crawlers, API, MCP server, web app and browser extension.</p>
+
+<p><a href="https://github.com/projectdiscovery/katana">projectdiscovery/katana</a><br>A next-generation crawling and spidering framework.</p>
+
+<p><a href="https://github.com/Silo-Server/silo-server">Silo-Server/silo-server</a><br>Self-hosted media streaming server with a Go backend, React web UI, Docker deployment, transcoding, and Jellyfin-compatible APIs.</p>
+
+
+<hr/>
+
+<div>
+<p>编辑:Tony Bai</p>
+<p>编辑主页:<a href="https://tonybai.com">tonybai.com</a></p>
+<p>GopherDaily项目:<a href="https://github.com/bigwhite/gopherdaily">github.com/bigwhite/gopherdaily</a></p>
+<p>Copyright 2019-2024 GopherDaily</p> 
+</div>
+
+</body>
+</html>
+
