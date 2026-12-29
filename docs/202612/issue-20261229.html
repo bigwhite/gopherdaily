@@ -1,0 +1,146 @@
+
+
+<!DOCTYPE html>
+<html>
+
+<head>
+<meta charset="UTF-8">
+<title>GopherDaily</title>
+
+<style>
+
+h1, h2 {
+  background-color: #4877d9;
+  color: white;
+  padding: 5px;
+  width: 600px;
+  margin: 0 auto;
+  text-align: center;
+  margin-bottom: 15px;
+  margin-top: 15px;
+}
+
+p {
+  text-align: left;
+  margin: 0 auto;
+  margin-top: 5px;
+  width: 600px;
+}
+
+a {
+  font-weight: bold;
+}
+
+img {
+  display: block;
+  margin: 0 auto;
+}
+
+</style>
+
+	
+</head>
+
+<body>
+
+<div style="text-align: center; margin-bottom: 10px;">
+  <a href="https://gopherdaily.tonybai.com" style="margin: 0 10px;">主页</a> |
+  <a href=https://bigwhite.github.io/gopherdaily/202612/issue-20261229.html style="margin: 0 10px;">Web版</a> |
+  <a href="https://gopherdaily.tonybai.com/subscribe" style="margin: 0 10px;">订阅</a> |
+  <a href="https://gopherdaily.tonybai.com/more" style="margin: 0 10px;">归档</a> |
+  <a href="https://gopherdaily.tonybai.com/feed" style="margin: 0 10px;">Feed</a>
+</div>
+
+<img src="http://image.tonybai.com/img/202011/gopher-daily-logo.png" width="600px"/>
+
+<h1>GopherDaily</h1>
+
+<div>
+<p class="issue" style="text-align:center;">
+  <span style="text-align:center;">20261229</span>
+</p>
+<p>每日一谚：Concurrency is not parallelism. </p>
+</div>
+
+<hr/>
+
+<h2>Go技术生态</h2>
+
+
+<p><a href="https://mp.weixin.qq.com/s/hIzE48jY1BEmmnNRudZCZw">Go 开发者的终极幻想：让万物皆 Go</a><br>日本开发者 goccy54 回顾 2026 年代表项目 wasm2go：为绕开 cgo 的交叉编译、构建依赖与段错误风险，先用 WASI SDK 把 C/C&#43;&#43;/Rust 代码编译为 WASM，再经 AOT 转换器直接生成 Go 源码，由 Go 编译器产出原生二进制，运行期无需 WASM 解释器。已转换 GoogleSQL、SpiderMonkey、Python、Perl、llama.cpp 与 Linux；保留线性内存隔离，宿主通过 WASI 按需授予文件与网络能力，可限制内存、执行步数并用 context 取消，作者还以 go-linux 探索单进程内的轻量隔离环境。</p> 
+
+<p><a href="https://tonybai.com/2026/12/29/blood-error-handling-try-catch">Go 和 Rust 都没有的 try/catch，Blood 却加上了</a><br>Blood 并不是简单地在 Go、Rust 的错误处理方式之外，再塞进一个传统的 `try/catch`。它以显式错误类型为基础，用 `fails` 约束错误边界，用 `?` 简化传播，再用 `try/catch` 对错误进行集中匹配和恢复。对于习惯了 Go 显式错误处理、Rust `?` 运算符的开 发者来说，这是一套值得仔细观察的设计。</p> 
+
+<p><a href="https://tonybai.com/2026/12/29/three-stages-of-ai-native-software-engineering">软件工程的三重境界，你走到哪一重了？</a><br>AI 对软件工程的影响，远不只是让程序员写代码更快。它正在改变软件生产的主体、协作方式、质量保障机制，甚至可能改变 我们赖以构建软件的基础设施。软件工程正在经历三重进化：从 AI 辅助的人类主导模式，到 AI 主导但沿用人类工具的 Agent 化模式，再到 为 Agent 重新设计工具和基础设施的 Agent-native 模式。Anthropic 的工程实践展示了第二重的现实可能性，Boris Cherny 对 Software Singularity 的思考则揭示了第三重的方向。而对于模型资源相对受限的开发者，真正需要提前补上的，可能不是模型能力，而是 Agent 时代&gt;的软件工程思维。</p> 
+
+<p><a href="https://lukasschwab.me/glint/">glint v1.0 发布：用 Go 代码定义元 linter，热缓存下比 golangci-lint 快一倍</a><br>基于 go vet 构建的 glint v1.0 主张用 Go 而非 YAML 配置与扩展 linter，把自定义分析器放进 ./tools/lint 子模块随源码版本化管理。在 cobra、chi、gin、prometheus/client_golang、grpc-go 五个项目上，热缓存重跑比 golangci-lint 快 50%–57%，增量检查快 17%–50%，峰值内存少 29%–70%，默认分析器二进制从 50.4 MiB 降到 12.6 MiB（−75%）；冷缓存首次全量检查慢 25%–62%。Go 1.28 草案也加入了 workspace 级自定义 vet 检查。</p> 
+
+<p><a href="https://blog.gitea.com/release-of-29.0.0/">Gitea 29.0.0 发布：合并队列、Actions OIDC 与 150&#43; 安全修复，要求 Git 2.43&#43;</a><br>新增合并队列、评审代码建议、Runner 分组、Actions OpenID Connect 令牌、自动化项目看板、不可变发布、仪表盘总览与支持目录的新 Wiki，并包含 150 多项安全修复（细节约两周后公开）。破坏性变更包括强制 Git ≥ 2.43.0（排除有 bug 的 2.43.1）、默认忽略 URL 中 token/access_token 查询参数、用 [egress] 命名允许/拒绝规则取代旧主机列表，以及移除 mysql/postgres/couchbase/memcache 会话后端并重命名登录 Cookie；升级前须备份并核查 breaking changes。</p> 
+
+
+<h2>云原生技术</h2>
+
+
+<p><a href="https://www.source.dev/journal/beyond-the-git-bottleneck">SourceFS 突破 Git 瓶颈：AOSP 检出提速 26 倍、本地磁盘从 120 GB 降至 307 MB</a><br>面对智能体式编程带来的每日数千万次检出（Anthropic 称 CI 任务增 25 倍、OpenAI 每日提供近 PB 级 Git 数据），Source.dev 提出无需改动 Git 服务端与客户端的虚拟化层 SourceFS：先做浅层部分克隆只取提交与树，再按 blob 哈希从后端缓存创建虚拟文件，首次 open() 才按需下载；同时缓存原始提交对象，在 Merkle 树根哈希校验后本地重建完整检出，可绕过服务端打包。AOSP 实测下载提速 26 倍、网络传输减少 99.9%、本地占用降 99.7%。</p>
+
+<p><a href="https://flexineering.com/posts/lz4-1-0/">lz4_flex 1.0 移除全部 unsafe：安全 Rust 在多数基准上超越 0.14 unsafe 与 LZ4 C90</a><br>作者用 checked_sub/saturating_sub、合并长度检查与直接写入目标 Vec 等手段消除热循环中的 panic 边界检查和额外拷贝，使纯安全 Rust 版本反超含 unsafe 快速路径的 0.14 与 LZ4 C90 1.10：同为 64 KB 块时 7 MB HDFS 在 x86_64 达 3.29 GB/s（C90 为 3.01 GB/s），7 MB HDFS 帧压缩峰值内存从 14.0 MB 降到 1.5 MB；移除 safe-encode/safe-decode 等特性并限制解压膨胀不超过 255 倍，避免 5 字节损坏输入触发 4 GiB 分配。</p>
+
+<p><a href="https://www.robinlinacre.com/duckdb_2_ec2_scaling/">约 500 美元实测 DuckDB 的 EC2 选型：十亿行以上首选 m9gd.16xlarge，超过 64 线程收益骤降</a><br>作者花费约 500 美元在多种 EC2 机型上跑数千次基准。TPC-H SF100（约 6 亿行 lineitem、29.5 GB）下 DuckDB 2.0.1 从 32 线程增至 128 线程，墙钟时间仅从 6.15 s 降到 5.08 s，总 CPU 时间却由 175 s 涨到 426 s；384 线程反退化为 6.75 s、1,059 CPU 秒，扩展效率仅 6%。十亿行以上建议 m9gd.16xlarge（Graviton5、64 核、256 GiB、3.8 TB NVMe），溢盘时优先加内存到 512 GiB 而非加核；64 vCPU 档 AMD 按需最便宜、Graviton5 Spot 最省，Windows 明显慢于 Linux。</p>
+
+<p><a href="https://obeli.sk/blog/group-fsync/">Obelisk 0.43 用 group fsync 让 SQLite synchronous=NORMAL 不丢数据，500 活动扇出快 4 倍</a><br>确定性工作流可重放丢失的内部步骤，只有与外部世界交互的结果必须在确认前落盘。Obelisk 0.43 将 SQLite 设为 synchronous=NORMAL，并在活动执行、写响应、webhook 回复与外部读取返回前主动触发一次共享 WAL fsync，覆盖此前所有提交；写线程给提交编号并等待覆盖该执行最新提交的 fsync，无人等待的提交约 1 秒内同步。作者笔记本上 ZFS 单次 fsync 约 2.4 ms，500 个活动的扇出工作流在批处理之上再提速四倍以上。</p>
+
+<p><a href="https://blog.github.com/engineering/architecture-optimization/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack/">GitHub 重构内部 DNS 为 Excelsior：三套系统统一到 PowerDNS，dnstap 影子流量验证</a><br>旧架构由 Unbound（递归缓存）、NSD（中间权威）与隐藏主 PowerDNS 串联，外加 Route 53/NS1 公共 DNS 同步，一次解析失败可能源自缓存、中间层、权威源或同步链路，故障定位困难。Edge Foundation 团队的 Excelsior 新栈统一采用 PowerDNS Recursor 与 Authoritative Server，并引入 dnsdist，把三套独立系统收敛为每部署单台机器；上线前用 dnstap 复制真实生产查询做影子比对，验证响应与性能后再切流，显著降低运维复杂度。</p>
+
+<p><a href="https://lwn.net/ml/all/ay2sbs7hA4yy04_x@devuan/">Linux man-pages 维护者 Alejandro Colomar 因赞助中断宣布无限期停更 man-pages 与 shadow</a><br>维护者披露，两年前由多家企业赞助的协议金额一直未增长，赞助商从 5 家减至 3 家，叠加通胀后实际收入远低于合理水平，且年度续约耗时数月、前景不明；Google 对其 shadow 项目安全改进的资金支持也因项目不再属于资助范围而停止。他感谢既有赞助方，但表示经济上无法继续，因此暂时且无限期停止 Linux man-pages 与 shadow 的维护，并呼吁有意愿的企业提供赞助；Sovereign Tech Agency 与 Linux 基金会迄今未回应其资助请求。</p>
+
+<p><a href="https://grafana.com/blog/grafana-labs-top-10-moments-of-2026/">Grafana Labs 盘点 2026 十大时刻：Agent 可观测性、Grafana 13 与 Mimir 百亿活跃序列</a><br>年度回顾聚焦「用 AI 做可观测性、为 AI 做可观测性」：Grafana Cloud 推出 Investigations、Watchers 与 Agent Observability（追踪输入输出、token 用量与持续评估），Pages 支持用 Assistant 生成交互式视图，MCP Server 与 gcx 打通外部智能体和命令行。开源侧 Grafana 13 正式提供动态仪表盘与 Git Sync，Mimir 扩展到 100 亿活跃序列（同比 10 倍），Pyroscope 2.0 重构使符号存储最多降 95%，Tempo 3.0 与 Alloy OTel 引擎同步推进。</p>
+
+<p><a href="https://azmth.space/2026">2026 太空年度盘点：300 次入轨发射、4184 颗航天器，Starship 首次被塔架捕获</a><br>截至 12 月 28 日，2026 年共有 300 次获得国际编号的火箭成功入轨（约每 29 小时一次），搭载 4,184 颗卫星与航天器，其中 2,352 颗为 Starlink；另有 7 次发射失败未计入，Starship 第 12/13 次飞行因未完整入轨亦未纳入。11 月 14 日 Starbase 发射塔首次在 Starship 上面级绕地约 22.5 小时返回时将其捕获；4 月 Artemis II 抵达距地 406,771 km 创载人纪录，8 月西班牙迎来百余年来首次本土日全食，Roman 望远镜单幅图像捕捉逾 3 亿颗恒星。</p>
+
+<p><a href="https://www.cncf.io/blog/2026/12/29/running-shared-mcp-memory-for-coding-agents-on-kubernetes-stateless-replicas-lease-coordination-and-guardrails/">在 Kubernetes 上运行共享 MCP 记忆服务：无状态副本、租约选主与默认拦截云元数据</a><br>ClickHouse 工程师分享为编码智能体构建共享 MCP 记忆与代码索引服务的生产模式：MCP Streamable HTTP 边缘无状态，任意 Pod 均可处理请求，配合 maxUnavailable=0 滚动升级、PDB 的 unhealthyPodEvictionPolicy=AlwaysAllow 与 600 秒 HPA 稳定窗口；迁移与后台任务用存储租约保证单实例执行，按副本数分摊限流速率但保留完整突发额度；NetworkPolicy 默认封禁 169.254.169.254 等 IMDS 地址，重编译器分析隔离到 StatefulSet，并以请求 ID 串联操作账本、OTel 与数据库查询注释。</p>
+
+<p><a href="https://engineering.fb.com/2026/12/28/open-source/astryx-building-a-design-system-with-the-community/">Meta 开源设计系统 Astryx 半年成绩：36K Star、1200 万 npm 下载、615 个社区 PR 合并</a><br>Astryx 基于 StyleX 构建，2026 年 6 月开源后截至 12 月 15 日收获超 3.6 万 GitHub Star、2,800&#43; fork，官网访问超 80.8 万，核心包与 CLI 合计 npm 下载超 1,200 万；176 位外部贡献者提交 974 个 PR、合并 615 个，社区提出的阿拉伯语/库尔德语需求推动国际化成为系统能力。项目面向人与 AI 智能体共同构建界面，提供 CLI、版本匹配模板与 vibe-test 评估方法，并发布 RichText 包及移动端响应式与无障碍改进。</p>
+  
+
+<h2>AI</h2>
+
+
+<p><a href="https://duncanmcclean.com/why-i-switched-to-amp">从 Solo、Tower 到 TablePlus 一把梭：开发者详解为何切换到云端智能体工具 Amp</a><br>作者使用 Amp 近两个月后表示，它把原先需要在 Solo、Chrome/Safari、Tower、VS Code/PHPStorm、Laravel Herd 与 TablePlus 之间来回切换的工作合并进一个应用。核心差异是每个线程拥有独立云端沙箱 Orb，通过 portal 暴露站点、Mailpit、Adminer 等服务，团队共享同一开发环境且避免在主机安装依赖的安全风险；Amp 内置端到端验证与截图，用户可通过审阅组件反馈后点击 Ship 直接推 main 或开 PR。Statamic 团队目前约 60/40 使用 Amp 与本地开发。</p>
+
+
+<h2>流行工具与项目</h2>
+
+
+<p><a href="https://github.com/infiniflow/ragflow">infiniflow/ragflow</a><br>RAGFlow is an agent-native database: a Retrieval-Augmented Generation (RAG) engine that grew into context infrastructure.</p>
+
+<p><a href="https://github.com/BaaRai/ARTEX">BaaRai/ARTEX</a><br>ARTEX: AI autonomous penetration testing system. Self-hosted, model-agnostic, evidence-backed findings. Community continuation of Autumn-27/ARTEX, AGPL-3.0.</p>
+
+<p><a href="https://github.com/TencentCloud/CubeSandbox">TencentCloud/CubeSandbox</a><br>Instant, Concurrent, Secure &amp; Lightweight Sandbox for AI Agents.</p>
+
+<p><a href="https://github.com/vxcontrol/pentagi">vxcontrol/pentagi</a><br>Fully autonomous AI Agents system capable of performing complex penetration testing tasks</p>
+
+<p><a href="https://github.com/RuoJi6/ARTEX">RuoJi6/ARTEX</a><br>Autumn-27/ARTEX 原始仓库开发者，现继续维护开源版本。Original repo developer of Autumn-27/ARTEX, now continuing the open-source version.</p>
+
+<p><a href="https://github.com/t8y2/motty">t8y2/motty</a><br>SSH, SFTP, port forwarding, VNC/RDP, AI assistant and MCP in one native window — Go desktop app on Viva, no webview. Also runs in a browser via Docker.</p>
+
+<p><a href="https://github.com/sqlc-dev/sqlc">sqlc-dev/sqlc</a><br>Generate type-safe code from SQL</p>
+
+<p><a href="https://github.com/runkids/skillshare">runkids/skillshare</a><br>📚 Sync skills, agents, MCP, plugins to all AI CLI tools with one command and simplify team sharing.</p>
+
+<p><a href="https://github.com/meshery/meshery">meshery/meshery</a><br>Meshery, the cloud native manager</p>
+
+<p><a href="https://github.com/binwiederhier/ntfy">binwiederhier/ntfy</a><br>Send push notifications to your phone or desktop using PUT/POST</p>
+
+
+<hr/>
+
+<div>
+<p>编辑:Tony Bai</p>
+<p>编辑主页:<a href="https://tonybai.com">tonybai.com</a></p>
+<p>GopherDaily项目:<a href="https://github.com/bigwhite/gopherdaily">github.com/bigwhite/gopherdaily</a></p>
+<p>Copyright 2019-2024 GopherDaily</p> 
+</div>
+
+</body>
+</html>
+
