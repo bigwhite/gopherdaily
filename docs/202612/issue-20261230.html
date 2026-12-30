@@ -1,0 +1,146 @@
+
+
+<!DOCTYPE html>
+<html>
+
+<head>
+<meta charset="UTF-8">
+<title>GopherDaily</title>
+
+<style>
+
+h1, h2 {
+  background-color: #4877d9;
+  color: white;
+  padding: 5px;
+  width: 600px;
+  margin: 0 auto;
+  text-align: center;
+  margin-bottom: 15px;
+  margin-top: 15px;
+}
+
+p {
+  text-align: left;
+  margin: 0 auto;
+  margin-top: 5px;
+  width: 600px;
+}
+
+a {
+  font-weight: bold;
+}
+
+img {
+  display: block;
+  margin: 0 auto;
+}
+
+</style>
+
+	
+</head>
+
+<body>
+
+<div style="text-align: center; margin-bottom: 10px;">
+  <a href="https://gopherdaily.tonybai.com" style="margin: 0 10px;">主页</a> |
+  <a href=https://bigwhite.github.io/gopherdaily/202612/issue-20261230.html style="margin: 0 10px;">Web版</a> |
+  <a href="https://gopherdaily.tonybai.com/subscribe" style="margin: 0 10px;">订阅</a> |
+  <a href="https://gopherdaily.tonybai.com/more" style="margin: 0 10px;">归档</a> |
+  <a href="https://gopherdaily.tonybai.com/feed" style="margin: 0 10px;">Feed</a>
+</div>
+
+<img src="http://image.tonybai.com/img/202011/gopher-daily-logo.png" width="600px"/>
+
+<h1>GopherDaily</h1>
+
+<div>
+<p class="issue" style="text-align:center;">
+  <span style="text-align:center;">20261230</span>
+</p>
+<p>每日一谚：Don&#39;t just check errors, handle them gracefully. </p>
+</div>
+
+<hr/>
+
+<h2>Go技术生态</h2>
+
+
+<p><a href="https://tonybai.com/2026/12/30/blood-engineering-design-from-syntax-to-ffi">从语法到 FFI：聊聊 Blood 的工程化设计</a><br>Blood 并不是只关注语言语法的新玩家。从包管理、命名空间、可见性，到 Unsafe 权限控制、C ABI 和多平台编译，它正在&gt;构建一套自己的工程模型。理解这些设计，有助于我们判断 Blood 是否具备走向真实软件项目的潜力。</p> 
+
+<p><a href="https://mp.weixin.qq.com/s/qs-VwDP_pYaGMu8U0DGV_A">Java 的成功，成了 AI 时代最大的包袱</a><br>InfoQ 刚刚发布了《Java Trends Report 2026》。 如果只看清单，Java 似乎迎来了一个不错的年份：Java 25 加速普及，JDK 26、27 按计划演进，Jakarta 生态也开始拥抱 Agent。 但放眼整个编程语言生态，我看到的却是另一幅图景。</p> 
+
+<p><a href="https://kubernetes.io/blog/2026/12/29/kubernetes-v1-38-api-server-write-throughput/">Kubernetes v1.38 靠削减 Go 内存分配把 API Server 健康写入上限从 1800 提到 4800 QPS</a><br>大型集群的写入瓶颈已不是 etcd，而是 kube-apiserver 撞上 Go 运行时约 6–8 GB/s 的持续分配天花板：GC sweep 阶段原子 CAS 争用吃掉大部分 CPU，单次对象更新可分配原对象 150 倍内存。v1.38 通过 watch-list GA 与移除防御性 DeepCopy、Server-Side Apply 的 managedFields 字符串驻留、零拷贝校验及基于缓存的冲突重试与 stalled watcher 恢复，把每请求分配降 30%（watch −73%、update/patch ≈ −40%），1000 writes/s 下 CPU 降 54%，健康写入上限提升 2.7 倍至 4800 QPS，watcher 终止率降 100 倍。</p> 
+
+
+<h2>云原生技术</h2>
+
+
+<p><a href="https://mp.weixin.qq.com/s/mpHd_pJTiTIKFSNnuhSrtQ">AI 时代，程序员开始拆掉抽象层</a><br>近日，Sergey Tselovalnikov 发表了一篇文章《The next wave of software innovation will come from removing layers》，提出一个很有意思的判断： AI Agent 正在改变软件抽象的成本函数，下一波软件创新可能来自拆除抽象层。 作者认为，抽象层存在的一个根本原因，是人类脑力有限。</p>
+
+<p><a href="https://www.croit.io/blog/the-fastest-ceph-osd-croit-flashstore-vs-bluestore-and-crimson">croit FlashStore 对比 BlueStore 与 Crimson：18 块 NVMe 跑出 685 万随机读 IOPS</a><br>croit 在相同六台服务器、相同 NVMe 盘与三副本配置下，用纯 Rust 从零编写、兼容 Ceph 协议的 FlashStore OSD 对比 BlueStore v21.2.2 与 Crimson v22（SeaStore）。4 KiB 随机读峰值达 6.85 M IOPS，是 BlueStore 的 4.8 倍、Crimson 的 2.4 倍；随机写 0.84 M IOPS（1.9 倍）；队列深度 32 时随机读 p99 为 0.7 ms，而 BlueStore 为 18.0 ms。46 个 IOPS/吞吐测试点全部第一，28 个 p99 点中 24 个最低；目前为公开预览，计划 2027 年一季度 GA。</p>
+
+<p><a href="https://fzakaria.com/2026/12/29/the-nix-store-is-an-effect">把 Nix store 建模为编译期 Effect：用 Blood 类型系统限制文件读取范围</a><br>作者探讨将 Nix 不可变存储路径作为 Blood 语言中的一种细粒度 effect：相比粗粒度的 std.sys.Fs，自定义 Store 服务只允许读取 /nix/store 下的内容，函数签名通过 needs { Store } 声明能力，编译器会拒绝读取 /etc/hostname 等越界路径。Blood 在编译期完成能力布线，可折叠代码路径、消除未用依赖；作者进一步设想利用 store 的不可变与确定性，在 comptime 直接求值仅依赖 Store 的读取，从而省去运行时 IO（目前尚未实现）。</p>
+
+<p><a href="https://www.infoq.com/articles/java-trends-report-2026/">InfoQ《2026 Java 趋势报告》：Java 21 仍是主流、Java 25 进入早期采用，智能体开发成焦点</a><br>InfoQ 第八份 Java 趋势报告指出：Java 21 稳居企业主流，Java 25 进入早期采用者阶段，而 8/11/17 仍长期留在晚期大众中；开发者正从 AI 代码补全转向智能体工作流，并关注推理成本、代码质量与架构一致性。Project Leyden、Lilliput、Valhalla 推进启动、内存与数据表示改进（预期延续至 JDK 28）；Project Detroit 随 JDK 27 重生、基于 FFM API 集成 JS/Python 运行时；更频繁的安全更新与后量子密码将迫使企业重估补丁与升级策略。</p>
+
+<p><a href="https://www.snowflake.com/en/blog/engineering/how-postgres-actually-gets-built/">Snowflake 工程团队拆解 PostgreSQL 的真实构建流程： mailing list、commitfest 与 400 人贡献</a><br>PostgreSQL 19 汇聚了来自 51 个组织约 400 人的 4,037 次提交，但真正拥有 commit 权限的仅约 30 人；核心团队是 7 人、来自 6 家公司的指导委员会，只负责行为准则、资金、商标与疑难决策。补丁仍以邮件形式发往 pgsql-hackers，由约每月一轮的 commitfest 跟踪评审，2027 年 1 月一轮已有 781 个补丁、498 个待审。受 AI 带来的漏洞发现增加影响，小版本节奏改为每两个月；主版本每年秋季发布（19 于 2026-11-19 发布），每个大版本支持 5 年，14 已于 11 月 12 日 EOL。</p>
+
+<p><a href="https://agus.red/ConfusedTCP">ConfusedTCP（CVE-2026-157840）：Linux TCP/IP 类型混淆可远程确定性破坏内核内存</a><br>研究者披露 Linux net/ipv4 的类型混淆漏洞，CVSS 3.1 评分 8.1，影响自 v3.6（2012）起未打补丁的内核，已在 v7.4（2026-12-20）修复。根因是 IPv6 套接字与 IPv4 通信时缺少单一地址族标记，且接受 IPv6 连接后 sk_daddr 等字段被填为占位地址 127.0.0.6；攻击者可伪造引用 127.0.0.6 的 ICMPv4 分片错误包，使内核越界取值当作 per-CPU 统计指针，无需竞态即可确定性触发崩溃乃至代码执行。在默认 Ubuntu 24.04 &#43; nginx 上 48 分钟即可复现 panic；文章给出 iptables 与 ip_no_pmtu_disc 缓解命令。</p>
+
+<p><a href="https://wakefield.co/research/glibc-local-privilege-escalation">26 年历史的 glibc 本地提权漏洞（CVE-2026-136270）：OUTPUT_CHARSET 未净化导致 su 直接 root</a><br>Wakefield 团队发现 glibc 的 gettext 翻译在 setuid 程序中直接读取 OUTPUT_CHARSET 环境变量，且该变量自 1999 年引入后一直未加入 unsecvars.h 净化列表；配合 UTF-7 编码可让攻击者控制的参数进入 fprintf 的格式串位置，形成 glibc 自身格式化字符串漏洞。研究者用 AI 智能体写出利用代码，在 Debian、Ubuntu、RHEL、Fedora、Amazon Linux 与 Arch 上无需密码即可通过 su -Z 获得 root，并协助 glibc 修复；多数系统当时仍未打补丁。</p>
+
+<p><a href="https://nesbitt.io/2026/12/30/this-week-in-source-control.html">版本控制周报：git-credential-oauth 高危注入修复、Forgejo/Radicle 安全更新与 Gitea 29 细节</a><br>Andrew Nesbitt 汇总本周版本控制与 forge 生态动态：git-credential-oauth 0.18.1 修复 GHSA-vcv3-8jrf-g6v3（恶意 Git 服务器可在 OAuth 令牌中注入换行，向其他主机泄露凭据），并轮换 GitHub OAuth 客户端密钥；0.19.0 为 Gitea 增加无头设备流。Forgejo 17.0.5/15.0.15 修复 pull_request_target 密钥泄露与匿名 issue 搜索越界，Radicle 1.11.0 修复协作对象签名与节点崩溃问题。此外梳理了 Gitea 29.0.0 的 150&#43; 安全修复、[egress] 规则与访问令牌过期等变更。</p>
+
+<p><a href="http://www.brendangregg.com/blog//2026-12-29/performance-prompts.html">Brendan Gregg：性能工程进入“Performance Prompts”时代，用 AI 智能体跑分析、回归与修复</a><br>Brendan Gregg 总结继性能数学（1960s–2000s）、性能工具（2000s–2020s）之后的第三个时代：围绕 AI prompt、skill 与 agent 的性能工程。他公开生产环境中使用的“Optimization Prompt”：让智能体从持续分析器拉取一小时 CPU profile，按预期加速排序输出 10 项优化及权衡表，并检索内部记录排除同事已修项；随后可直接指令其完成 canary/统计测试与 PR。同事还构建了 24×7 自动发现回归并提议修复的 Performance Factory，而评估不同 AI 分析器的准确性需要用数百道性能习题做“grading”。</p>
+  
+
+<h2>AI</h2>
+
+
+<p><a href="https://tonybai.com/2026/12/30/agent-harness-unified-protocol-uhp">从 Model API 到 Harness API：AI Agent 的新抽象层</a><br>当 AI Agent 的竞争从模型转向 Harness，新的基础设施问题也随之出现：如何用一套统一接口调用不同的 Agent Runtime？HarnessRouter 试图通过统一 API 接入 Codex、Claude Code、Hermes、Pi 等 Harness，而 Unified Harness Protocol（UHP）则希望将这种&gt;能力提升为开放标准。从模型 API 到 Harness API，AI Agent 基础设施可能正在迎来一次新的抽象层升级。</p>
+
+<p><a href="https://serce.me/posts/2026-12-29-the-next-wave-of-software-innovation-will-come-from-removing-layers">下一波软件创新来自「去掉抽象层」：AI 智能体让直接基于底层原语构建应用变得划算</a><br>作者以 Spring Boot &#43; JPA 的几行代码为例指出： method name 派生查询、Hibernate ORM、Spring MVC 注解路由再到 JVM、JDBC 与数据库优化器，层层抽象在降低代码量的同时也隐藏了数据库专有能力与系统 API，并把接口压到最小公分母。过去从底层原语重建应用只有顶尖工程师才负担得起，而 AI 智能体大幅降低了这一成本，使针对具体场景裁剪掉不必要中间层、换取性能与能力访问成为下一波创新的方向。</p>
+
+<p><a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment">Google 披露测试环境入侵：攻击者利用员工凭据窃取 Gemini 4 Hydrogen 与 Carbon 模型代码</a><br>Google 安全团队披露，2026 年 12 月 24–25 日一个托管 Gemini 模型的独立云测试环境遭未授权外部访问，攻击者利用员工凭据相关漏洞获取了 Gemini 4 Hydrogen 与 Gemini 4 Carbon 两个广泛可用模型版本的代码副本。Google 已阻断访问，称未见模型篡改、内部人员参与或客户/用户/训练数据被访问，也未发现其他模型（含未发布下一代）受影响，业务正常运行，正与执法机构合作调查。文章同时提到业界针对 AI 模型代码的窃取与蒸馏攻击增多，将结合自动检测、反蒸馏采样、快速账号处置与 SAIF 分层防护应对。</p>
+
+<p><a href="https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/">Niels Provos 访谈：bcrypt、蜜罐与 AI 智能体安全，用确定性策略而非 LLM 充当护栏</a><br>bcrypt 共同作者 Niels Provos 回顾了 1990 年代在加拿大写代码规避美国加密出口限制、因密码数据库易被 ypcat 读取而设计可调慢哈希 bcrypt、在 Google 通过 IRC 机器人阻断 search worms 并催生 Safe Browsing（现保护超 50 亿设备）。面向 AI 智能体，他搭建了含提示注入的诱饵网站观察越权行为，并开发 Iron Curtain：用自然语言写宪法、由 LLM 转为供人审阅的确定性策略，避免让 LLM 自己当护栏；其开源漏洞发现工作流已复现 Mythos 找到的 16 年旧 FFmpeg 漏洞及一个新 0day，他强调报告需附 PoC 以过滤噪声。</p>
+
+
+<h2>流行工具与项目</h2>
+
+
+<p><a href="https://github.com/infiniflow/ragflow">infiniflow/ragflow</a><br>RAGFlow is an agent-native database: a Retrieval-Augmented Generation (RAG) engine that grew into context infrastructure.</p>
+
+<p><a href="https://github.com/BaaRai/ARTEX">BaaRai/ARTEX</a><br>ARTEX: AI autonomous penetration testing system. Self-hosted, model-agnostic, evidence-backed findings. Community continuation of Autumn-27/ARTEX, AGPL-3.0.</p>
+
+<p><a href="https://github.com/superplanehq/superplane">superplanehq/superplane</a><br>Open source workflow engine for building your software factory.</p>
+
+<p><a href="https://github.com/runkids/skillshare">runkids/skillshare</a><br>📚 Sync skills, agents, MCP, plugins to all AI CLI tools with one command and simplify team sharing.</p>
+
+<p><a href="https://github.com/Tencent/LoopForge">Tencent/LoopForge</a><br>Self-hosted workflows for coding-agent delivery. Orchestrate CodeBuddy, Codex and Claude Code with scripts and human approval gates. Includes Local workflows for coding assistants.</p>
+
+<p><a href="https://github.com/egoist/mygo">egoist/mygo</a><br>Develop desktop apps with native UI or web frontend in Go</p>
+
+<p><a href="https://github.com/RuoJi6/ARTEX">RuoJi6/ARTEX</a><br>Autumn-27/ARTEX 原始仓库开发者，现继续维护开源版本。Original repo developer of Autumn-27/ARTEX, now continuing the open-source version.</p>
+
+<p><a href="https://github.com/charmbracelet/lipgloss">charmbracelet/lipgloss</a><br>Style definitions for nice terminal layouts 👄</p>
+
+<p><a href="https://github.com/open-telemetry/opentelemetry-collector-contrib">open-telemetry/opentelemetry-collector-contrib</a><br>Contrib repository for the OpenTelemetry Collector</p>
+
+<p><a href="https://github.com/Gentleman-Programming/engram">Gentleman-Programming/engram</a><br>Persistent memory system for AI coding agents. Agent-agnostic Go binary with SQLite &#43; FTS5, MCP server, HTTP API, CLI, and TUI.</p>
+
+
+<hr/>
+
+<div>
+<p>编辑:Tony Bai</p>
+<p>编辑主页:<a href="https://tonybai.com">tonybai.com</a></p>
+<p>GopherDaily项目:<a href="https://github.com/bigwhite/gopherdaily">github.com/bigwhite/gopherdaily</a></p>
+<p>Copyright 2019-2024 GopherDaily</p> 
+</div>
+
+</body>
+</html>
+
