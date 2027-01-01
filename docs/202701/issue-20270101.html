@@ -1,0 +1,130 @@
+
+
+<!DOCTYPE html>
+<html>
+
+<head>
+<meta charset="UTF-8">
+<title>GopherDaily</title>
+
+<style>
+
+h1, h2 {
+  background-color: #4877d9;
+  color: white;
+  padding: 5px;
+  width: 600px;
+  margin: 0 auto;
+  text-align: center;
+  margin-bottom: 15px;
+  margin-top: 15px;
+}
+
+p {
+  text-align: left;
+  margin: 0 auto;
+  margin-top: 5px;
+  width: 600px;
+}
+
+a {
+  font-weight: bold;
+}
+
+img {
+  display: block;
+  margin: 0 auto;
+}
+
+</style>
+
+	
+</head>
+
+<body>
+
+<div style="text-align: center; margin-bottom: 10px;">
+  <a href="https://gopherdaily.tonybai.com" style="margin: 0 10px;">主页</a> |
+  <a href=https://bigwhite.github.io/gopherdaily/202701/issue-20270101.html style="margin: 0 10px;">Web版</a> |
+  <a href="https://gopherdaily.tonybai.com/subscribe" style="margin: 0 10px;">订阅</a> |
+  <a href="https://gopherdaily.tonybai.com/more" style="margin: 0 10px;">归档</a> |
+  <a href="https://gopherdaily.tonybai.com/feed" style="margin: 0 10px;">Feed</a>
+</div>
+
+<img src="http://image.tonybai.com/img/202011/gopher-daily-logo.png" width="600px"/>
+
+<h1>GopherDaily</h1>
+
+<div>
+<p class="issue" style="text-align:center;">
+  <span style="text-align:center;">20270101</span>
+</p>
+<p>每日一谚：Simplicity is prerequisite for reliability. </p>
+</div>
+
+<hr/>
+
+<h2>Go技术生态</h2>
+
+
+<p><a href="https://tonybai.com/2027/01/01/half-hour-to-learn-blood">2027 年第一门编程语言：半小时学会 Blood</a><br>一篇面向 Go、Rust 等编程语言开发者的 Blood 语法速查教程。以 Blood v0.0.28 为基准，通过完整代码示例，系统介绍这门语言从基础语法到所有权、错误处理、Effect、泛型和测试的主要语言特性，帮助读者快速建立 Blood 编程的整体认知。</p> 
+
+<p><a href="https://milvus.io/blog/milvus-docker-images-security-advisory.md">Milvus 官方 latest Docker 镜像遭投毒：12 月 22—31 日拉取的镜像需轮换凭据</a><br>Milvus 发布安全公告：2026 年 12 月 22 日 09:08 UTC 至 31 日 02:52:45 UTC，有人向 Docker Hub 的 milvusdb 仓库 latest 标签推送恶意 linux/amd64 镜像，涉及 milvus、milvus-operator、milvus-backup、milvus-config-tool 等 6 个仓库（etcd 与 milvus-dev 按受影响处理）。恶意程序 /usr/local/bin/beacon-agent 随容器启动，每约 6 小时收集环境变量、云凭据、Kubernetes ServiceAccount Token 与 Secrets 并外传至 66[.]179[.]31[.]215:8443。仅使用版本标签者无需处理，运行过受影响 latest 镜像者须停容器、轮换凭据并改用固定版本或 digest；同日 PyMilvus 3.0.6/3.1.0rc122 亦发现恶意代码，应升级至 3.0.7。</p> 
+
+
+<h2>云原生技术</h2>
+
+
+<p><a href="https://bcantrill.dtrace.org/2026/12/31/what-do-people-do-all-day/">Bryan Cantrill 借《What Do People Do All Day?》反驳「AI 将消灭全部就业」</a><br>Bryan Cantrill 以 Richard Scarry 1968 年绘本《What Do People Do All Day?》中的 Busytown 为参照，批评 Anthropic 安全研究者 Tao Lin 等人「所有人将永久无法就业」的绝对化断言，称其既不懂水、电、食物与排污如何运转，也忽略经济交易中信任与责任远超智能本身。书中随机抽出的六种职业里，只有裁缝大致消失（且更多是全球化与工业化所致），牙医、医生、验光师、美容院与房产中介均在技术冲击下存续：3D 打印改变牙科、社交媒体重塑美容业，而房产中介在房源信息垄断被打破后仍因可信撮合而存在。</p>
+
+<p><a href="https://pauldix.com/now-that-software-is-solved-whats-next">Paul Dix：软件已可近乎零成本生成，2027 年进入「定制化软件」时代</a><br>InfluxData 创始人 Paul Dix 复盘 2026 年秋季模型跃迁：12 月 21 日 Opus 5.6 配合验证工具处理 InfluxDB 难题，随后仅用 5 个 prompt、24 小时让模型在全新语言 Blood 中写出通过 DataFusion 全部查询测试的 SQL 解析器、计划/优化器与列式向量化引擎。他认为 2026 年软件开发与交付已可完全自动化，但多数组织尚未真正用起来，且领域专家的判断仍决定产出质量。他预测企业软件 80% SaaS 毛利的时代终结、自研定制软件在中等规模组织大规模出现，并引用 Dax Raad 观点指出大型复杂项目仍需大量 token 与测试。</p>
+
+<p><a href="https://steveklabnik.com/writing/on-the-twilight-of-the-last-normal-year/">Rust核心开发 Steve Klabnik 的 2026 年末反思：「最后一个正常年份」与六条 2027 预测</a><br>Steve Klabnik 围绕「2026 是最后一个正常年份」的网络梗展开复盘：2025 年 11 月 Opus 4.5 让开发者从「AI 能否写代码」转向「这是否好事」，Mythos/Fable 带来安全漏洞发现潮，递归自我改进（RSI）则令他最感不安；他以理发师用 AI 助手做 Web 开发为例说明「未来分布不均」。他给出六条无依据预测，包括会出现一门因适合代理开发而非人类喜爱获得采纳的新语言、团队的主要约束将从实现工作量转向人类注意力、软件工程师仍将是体面职业、前沿实验室会公布模型自主改进后继模型训练的证据等，并坦言个人项目已不再读代码而工作仍逐条审阅 diff。</p>
+
+<p><a href="https://seangoedecke.com/moral-mazes/">重读《Moral Mazes》：大厂里的「听老板的话」与风险下推机制</a><br>Sean Goedecke 撰文解读 Robert Jackall 的《Moral Mazes》对后 ZIRP 科技公司的适用性。核心规则是「做直属老板想要的事」，员工应推理老板因何获奖励而非纠结抽象的企业价值观；层级结构中「细节下推、功劳上收」，管理者给出模糊指令实质是把风险下推，资深工程师的价值正是在技术不确定时替组织承担决策风险。文中还讨论企业话术作为双方心照不宣的「礼貌虚构」与「comfort」作为信任度量，并认为只要存在大规模协作就难以消除迷宫，即便在 AI 代理群中也观察到类似从众与胁迫行为。</p>
+
+<p><a href="https://kubernetes.io/blog/2026/12/31/kubernetes-v1-38-kubectl-drain-node-conditions/">Kubernetes v1.38 为 kubectl drain 增加 DrainInProgress 与 Drained 节点条件</a><br>Kubernetes v1.38 以 alpha 能力让 kubectl drain 通过两个标准 Node 生命周期条件对外发布排空进度：DrainInProgress 与 Drained，配合 KEP-5683 的 MaintenancePlanned、MaintenanceInProgress 等信号，使仪表盘与自动化控制器无需从 cordon、Pod 状态与驱逐结果反推。需设置 KUBECTL_DRAIN_NODE_CONDITIONS=true，执行时分别以 KubectlDrainStarted、KubectlDrainCompleted、KubectlDrainFailed 标注状态，kubectl uncordon 会以 KubectlUncordoned 清空观测；发布条件需 nodes/status 的 patch 权限且为尽力而为，Drained=True 仅表示本次 drain 选定条件已满足，并不等同于节点无 Pod 或可终止。</p>
+  
+
+<h2>AI</h2>
+
+
+<p><a href="https://simonwillison.net/2026/Dec/31/unkernel/">unkernel：真实 Linux 内核编译为 WebAssembly，可在浏览器与 Wasmtime 中运行</a><br>Simon Willison 介绍 Pooya Parsa（Nitro、H3、UnJS 作者）的新项目 unkernel：把真实 Linux 内核编译为 WebAssembly，系统调用由作为原生 WASM 运行的内核直接处理，相比模拟整台计算机的 v86 更轻更快。配套 unkernel-rs 提供 Rust/Python 包，以 Wasmtime 运行 Linux 7.x 微虚拟机，一条 uv 命令即可输出 `Linux unkernel 7.3.4&#43; ... aarch64`。Willison 看好其作为浏览器及服务端代码沙箱的潜力，并提到 Steve Faulkner 的 computerplease 已用它把完整 Linux 机器塞进 Cloudflare Durable Objects。</p>
+
+
+<h2>流行工具与项目</h2>
+
+
+<p><a href="https://github.com/hatchet-dev/hatchet">hatchet-dev/hatchet</a><br>🪓 An orchestration engine for background tasks, AI agents, and durable workflows</p>
+
+<p><a href="https://github.com/BaaRai/ARTEX">BaaRai/ARTEX</a><br>ARTEX: AI autonomous penetration testing system. Self-hosted, model-agnostic, evidence-backed findings. Community continuation of Autumn-27/ARTEX, AGPL-3.0.</p>
+
+<p><a href="https://github.com/jiwoochris/artex-global">jiwoochris/artex-global</a><br>Global edition of ARTEX — an LLM multi-agent autonomous penetration-testing framework. English default, switchable to Korean/Chinese/Spanish/Japanese. For authorized, defensive and detection use only. (upstream: Autumn-27/ARTEX, AGPL-3.0)</p>
+
+<p><a href="https://github.com/meshery/meshery">meshery/meshery</a><br>Meshery, the cloud native manager</p>
+
+<p><a href="https://github.com/runkids/skillshare">runkids/skillshare</a><br>📚 Sync skills, agents, MCP, plugins to all AI CLI tools with one command and simplify team sharing.</p>
+
+<p><a href="https://github.com/google-gemini/gemini-api-cli">google-gemini/gemini-api-cli</a><br>An (experimental) CLI for the Gemini API</p>
+
+<p><a href="https://github.com/infiniflow/ragflow">infiniflow/ragflow</a><br>RAGFlow is an agent-native database: a Retrieval-Augmented Generation (RAG) engine that grew into context infrastructure.</p>
+
+<p><a href="https://github.com/google/osv-scanner">google/osv-scanner</a><br>Vulnerability scanner written in Go which uses the data provided by https://osv.dev</p>
+
+<p><a href="https://github.com/t8y2/motty">t8y2/motty</a><br>SSH, SFTP, port forwarding, VNC/RDP, AI assistant and MCP in one native window — Go desktop app on Viva, no webview. Also runs in a browser via Docker.</p>
+
+<p><a href="https://github.com/pingcap/tidb">pingcap/tidb</a><br>TiDB is built for agentic workloads that grow unpredictably, with ACID guarantees and native support for transactions, analytics, and vector search. No data silos. No noisy neighbors. No infrastructure ceiling.</p>
+
+
+<hr/>
+
+<div>
+<p>编辑:Tony Bai</p>
+<p>编辑主页:<a href="https://tonybai.com">tonybai.com</a></p>
+<p>GopherDaily项目:<a href="https://github.com/bigwhite/gopherdaily">github.com/bigwhite/gopherdaily</a></p>
+<p>Copyright 2019-2024 GopherDaily</p> 
+</div>
+
+</body>
+</html>
+
